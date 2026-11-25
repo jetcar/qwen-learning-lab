@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.env
+.env.*
+!.env.example
+private/
+runs/
+data/
+*.log
+graphify-out/
+.pytest_cache/

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "percent-order-v1",
+    "status": "curated",
+    "kind": "procedure",
+    "tags": ["percent"],
+    "content": "A percentage p% of x is x*p/100. A discount d% followed by tax t% is x*(1-d/100)*(1+t/100). Preserve all intermediate precision; round only the final result.",
+    "source": "Human-readable arithmetic rule supplied by the coordinator, not learned by Qwen.",
+    "verification": "tests.test_lab.KnowledgeTests.test_percentage_rule",
+    "limitations": "Only sequential percentage calculations without intermediate rounding. Not financial advice or jurisdiction-specific tax logic."
+  },
+  {
+    "id": "division-precision-v1",
+    "status": "curated",
+    "kind": "procedure",
+    "tags": ["division", "rounding", "decimal"],
+    "content": "Express the full arithmetic in a single expression. The calculator uses decimal arithmetic and rounds once, at the end, to two decimal places using ROUND_HALF_UP. Do not replace division by a rounded intermediate number.",
+    "source": "Calculator contract supplied by the coordinator, not learned by Qwen.",
+    "verification": "tests.test_lab.CalculatorTests",
+    "limitations": "The tool accepts only numbers, parentheses, +, -, *, /. No code, functions or exponentiation."
+  }
+]
