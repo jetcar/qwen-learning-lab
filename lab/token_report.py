@@ -56,12 +56,16 @@ def ollama_usage(root):
         except (json.JSONDecodeError, UnicodeDecodeError):
             continue
         result = record.get('result') if isinstance(record, dict) else None
+        # Harness preserves the raw Ollama response once per attempt.
+        if (path.name == 'response.json' and isinstance(record, dict)
+                and isinstance(record.get('message'), dict)):
+            result = record
         if not isinstance(result, dict) or 'eval_count' not in result:
             continue
         totals['calls'] += 1
         totals['input_tokens'] += result.get('prompt_eval_count', 0)
         totals['output_tokens'] += result['eval_count']
-        totals['seconds'] += record.get('seconds', 0)
+        totals['seconds'] += record.get('seconds', result.get('total_duration', 0) / 1_000_000_000)
     return totals
 
 

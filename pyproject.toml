@@ -7,6 +7,7 @@ dependencies = []
 
 [project.scripts]
 qwen-lab = "lab.evaluate:main"
+qwen-harness = "lab.harness:main"
 
 [build-system]
 requires = ["setuptools>=68"]

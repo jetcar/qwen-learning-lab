@@ -32,3 +32,14 @@ class TokenReportTests(unittest.TestCase):
             (root / 'partial.json').write_text('{')
             self.assertEqual(ollama_usage(root), {
                 'calls': 1, 'input_tokens': 100, 'output_tokens': 20, 'seconds': 2})
+
+    def test_harness_raw_response_not_summary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'response.json').write_text(json.dumps({
+                'message': {'content': 'private'}, 'prompt_eval_count': 9, 'eval_count': 4,
+                'total_duration': 2_000_000_000}))
+            (root / 'state.json').write_text(json.dumps({'input_tokens': 9, 'output_tokens': 4}))
+            self.assertEqual(ollama_usage(root)['calls'], 1)
+            self.assertEqual(ollama_usage(root)['output_tokens'], 4)
+            self.assertEqual(ollama_usage(root)['seconds'], 2)

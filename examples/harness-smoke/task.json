@@ -1,0 +1,10 @@
+{
+  "id": "bank-stable-unique",
+  "prompt": "Implement stable_unique_transactions(rows) in solution.py. rows is a list of dictionaries with a string id and arbitrary other fields. Return a new list keeping the first dictionary for each id, preserving input order, including nonadjacent duplicate ids. Do not mutate the input or its dictionaries. Empty input returns []. Standard library only.",
+  "target_file": "solution.py",
+  "test_file": "test_solution.py",
+  "context_files": [],
+  "docker_image": "python:3.12-alpine",
+  "max_attempts": 3,
+  "test_timeout_seconds": 30
+}
