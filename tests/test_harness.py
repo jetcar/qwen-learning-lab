@@ -24,6 +24,57 @@ class HarnessTests(unittest.TestCase):
     def write_task(self):
         self.path.write_text(json.dumps(self.task), encoding='utf-8')
 
+    def test_database_mode_is_restricted_to_one_internal_postgres(self):
+        self.task['database'] = {'network': 'bank-qwen-isolated-20261125',
+                                 'container': 'bank-qwen-postgres-20261125'}
+        self.write_task()
+        network = {'Name': 'bank-qwen-isolated-20261125', 'Internal': True,
+                   'Containers': {'123': {'Name': 'bank-qwen-postgres-20261125'}}}
+        db = {'Name': '/bank-qwen-postgres-20261125', 'State': {'Running': True,
+              'Health': {'Status': 'healthy'}}, 'Config': {'Image': 'postgres:15.20-bookworm',
+              'Env': ['POSTGRES_USER=test user', 'POSTGRES_PASSWORD=p@ss/word',
+                      'POSTGRES_DB=synthetic']}, 'HostConfig': {'PortBindings': {}},
+              'NetworkSettings': {'Networks': {'bank-qwen-isolated-20261125': {}}}}
+        with patch.object(harness.subprocess, 'run', side_effect=[
+                type('Completed', (), {'returncode': 0, 'stdout': json.dumps(network)})(),
+                type('Completed', (), {'returncode': 0, 'stdout': json.dumps(db)})()]) as run:
+            options = harness.database_runtime(self.task['database'])
+        self.assertEqual(options['network'], 'bank-qwen-isolated-20261125')
+        self.assertIn('test%20user:p%40ss%2Fword@bank-qwen-postgres-20261125',
+                      options['url'])
+        self.assertEqual(run.call_count, 2)
+
+    def test_database_mode_rejects_public_or_shared_network(self):
+        config = {'network': 'bank-qwen-isolated-20261125',
+                  'container': 'bank-qwen-postgres-20261125'}
+        network = {'Name': config['network'], 'Internal': False,
+                   'Containers': {'123': {'Name': config['container']}}}
+        with patch.object(harness.subprocess, 'run', return_value=
+                type('Completed', (), {'returncode': 0, 'stdout': json.dumps(network)})()):
+            with self.assertRaisesRegex(RuntimeError, 'internal'):
+                harness.database_runtime(config)
+
+    def test_database_mode_rejects_published_ports_and_extra_members(self):
+        config = {'network': 'bank-qwen-isolated-20261125',
+                  'container': 'bank-qwen-postgres-20261125'}
+        network = {'Name': config['network'], 'Internal': True, 'Containers': {
+            '123': {'Name': config['container']}, '456': {'Name': 'unexpected'}}}
+        with patch.object(harness.subprocess, 'run', return_value=
+                type('Completed', (), {'returncode': 0, 'stdout': json.dumps(network)})()):
+            with self.assertRaisesRegex(RuntimeError, 'only the declared'):
+                harness.database_runtime(config)
+        network['Containers'] = {'123': {'Name': config['container']}}
+        db = {'Name': '/' + config['container'], 'State': {'Running': True,
+              'Health': {'Status': 'healthy'}}, 'Config': {'Image': 'postgres:15.20-bookworm',
+              'Env': ['POSTGRES_USER=u', 'POSTGRES_PASSWORD=p', 'POSTGRES_DB=d']},
+              'HostConfig': {'PortBindings': {'5432/tcp': [{'HostPort': '5432'}]}},
+              'NetworkSettings': {'Networks': {config['network']: {}}}}
+        with patch.object(harness.subprocess, 'run', side_effect=[
+                type('Completed', (), {'returncode': 0, 'stdout': json.dumps(network)})(),
+                type('Completed', (), {'returncode': 0, 'stdout': json.dumps(db)})()]):
+            with self.assertRaisesRegex(RuntimeError, 'published'):
+                harness.database_runtime(config)
+
     def endpoint(self, route, payload=None, timeout=120):
         if route == '/api/tags':
             return {'models': [{'name': harness.MODEL, 'digest': 'synthetic'}]}

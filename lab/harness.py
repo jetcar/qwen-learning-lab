@@ -9,6 +9,7 @@ import re
 import subprocess
 import threading
 import uuid
+from urllib.parse import quote
 
 from .evaluate import MODEL, ROOT, request_json
 
@@ -29,6 +30,16 @@ def load_task(path):
         raise ValueError('A prompt is required')
     if not isinstance(task.get('docker_image'), str) or task['docker_image'].startswith('-'):
         raise ValueError('An installed Docker image is required')
+    database = task.get('database')
+    if database is not None:
+        if not isinstance(database, dict) or set(database) != {'network', 'container'}:
+            raise ValueError('database must declare only network and container')
+        if not isinstance(database.get('network'), str) or not re.fullmatch(
+                r'bank-qwen-isolated-[A-Za-z0-9_-]+', database['network']):
+            raise ValueError('database network must be a bank-qwen isolated network')
+        if not isinstance(database.get('container'), str) or not re.fullmatch(
+                r'bank-qwen-postgres-[A-Za-z0-9_-]+', database['container']):
+            raise ValueError('database container must be a bank-qwen PostgreSQL container')
     task.setdefault('max_attempts', 3)
     task.setdefault('test_timeout_seconds', 30)
     if type(task['max_attempts']) is not int or not 1 <= task['max_attempts'] <= 5:
@@ -106,15 +117,23 @@ def docker_test(task, attempt):
     nonce = uuid.uuid4().hex
     save(attempt / 'container.json', {'name': name, 'receipt_nonce': nonce})
     (attempt / 'checks' / 'runner.py').write_text(RUNNER.replace('__RECEIPT_NONCE__', nonce), encoding='utf-8')
-    args = ['docker', 'run', '--pull=never', '--name', name, '--network=none', '--read-only',
+    database = task.get('_database_runtime')
+    network = database['network'] if database else 'none'
+    args = ['docker', 'run', '--pull=never', '--name', name, '--network=' + network, '--read-only',
             '--cap-drop=ALL', '--security-opt=no-new-privileges', '--memory=256m', '--memory-swap=256m',
             '--cpus=1', '--pids-limit=64', '--user=65534:65534', '--log-driver=none',
             '--tmpfs=/tmp:rw,noexec,nosuid,size=32m',
             '--mount', f'type=bind,source={attempt / "candidate"},target=/candidate,readonly',
             '--mount', f'type=bind,source={attempt / "checks"},target=/checks,readonly',
-            '--workdir=/tmp', '--entrypoint=python', task['docker_image'], '-I', '-B', '/checks/runner.py']
+            '--workdir=/tmp']
+    environment = None
+    if database:
+        args += ['--env=BANK_TEST_DATABASE_URL']
+        environment = __import__('os').environ.copy()
+        environment['BANK_TEST_DATABASE_URL'] = database['url']
+    args += ['--entrypoint=python', task['docker_image'], '-I', '-B', '/checks/runner.py']
     chunks = deque(maxlen=16)
-    process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=environment)
     def drain():
         while True:
             chunk = process.stdout.read(1024)
@@ -139,6 +158,54 @@ def docker_test(task, attempt):
     output = b''.join(chunks).decode('utf-8', errors='replace')[-12000:]
     return {'passed': code == 0 and not timed_out and valid_receipt(output, nonce), 'blocked': code in (125, 126, 127),
             'returncode': code, 'timeout': timed_out, 'output': output, 'container': name}
+
+
+def database_runtime(database):
+    """Allow one healthy, unpublished Postgres on a Docker internal network."""
+    if not isinstance(database, dict) or set(database) != {'network', 'container'}:
+        raise RuntimeError('Database mode requires a declared internal Postgres target')
+    network_name, container_name = database['network'], database['container']
+    if not re.fullmatch(r'bank-qwen-isolated-[A-Za-z0-9_-]+', network_name):
+        raise RuntimeError('Database network must be a bank-qwen isolated network')
+    if not re.fullmatch(r'bank-qwen-postgres-[A-Za-z0-9_-]+', container_name):
+        raise RuntimeError('Database target must be a bank-qwen PostgreSQL container')
+
+    def inspect(args):
+        result = subprocess.run(args, capture_output=True, text=True, timeout=15, check=False)
+        if result.returncode != 0:
+            raise RuntimeError('Could not inspect the declared internal test database')
+        try:
+            return json.loads(result.stdout)
+        except (TypeError, json.JSONDecodeError) as exc:
+            raise RuntimeError('Docker returned invalid test database metadata') from exc
+
+    network = inspect(['docker', 'network', 'inspect', '--format={{json .}}', network_name])
+    if network.get('Name') != network_name or network.get('Internal') is not True:
+        raise RuntimeError('Database network must be internal')
+    members = network.get('Containers') or {}
+    if len(members) != 1 or any(item.get('Name') != container_name for item in members.values()):
+        raise RuntimeError('Database network must contain only the declared PostgreSQL container')
+
+    container = inspect(['docker', 'inspect', '--format={{json .}}', container_name])
+    config = container.get('Config') or {}
+    state = container.get('State') or {}
+    ports = (container.get('HostConfig') or {}).get('PortBindings') or {}
+    networks = (container.get('NetworkSettings') or {}).get('Networks') or {}
+    if (container.get('Name') != '/' + container_name or config.get('Image') != 'postgres:15.20-bookworm'
+            or not state.get('Running') or (state.get('Health') or {}).get('Status') != 'healthy'
+            or network_name not in networks or any(bindings for bindings in ports.values())):
+        raise RuntimeError('Database must be healthy Postgres on the declared network with no published ports')
+    values = {}
+    for entry in config.get('Env') or []:
+        if '=' in entry:
+            key, value = entry.split('=', 1)
+            values[key] = value
+    if not all(values.get(key) for key in ('POSTGRES_USER', 'POSTGRES_PASSWORD', 'POSTGRES_DB')):
+        raise RuntimeError('Declared PostgreSQL container lacks test credentials')
+    url = 'postgresql+asyncpg://{}:{}@{}/{}'.format(
+        quote(values['POSTGRES_USER'], safe=''), quote(values['POSTGRES_PASSWORD'], safe=''),
+        container_name, quote(values['POSTGRES_DB'], safe=''))
+    return {'network': network_name, 'url': url}
 
 
 def execute(task_path, run_dir=None):
@@ -178,6 +245,8 @@ def execute(task_path, run_dir=None):
             save(state_path, state)
             return state, run_dir
         preflight(task['docker_image'])
+        if task.get('database') is not None:
+            task['_database_runtime'] = database_runtime(task['database'])
         tags = request_json('/api/tags', timeout=5).get('models', [])
         model = next((m for m in tags if m.get('name') == MODEL), None)
         if model is None:
@@ -192,7 +261,9 @@ def execute(task_path, run_dir=None):
             (attempt / 'checks').mkdir()
             (attempt / 'checks' / 'test_contract.py').write_text(task['test_source'], encoding='utf-8')
             (attempt / 'checks' / 'runner.py').write_text(RUNNER, encoding='utf-8')
-            prompt = 'Write a complete Python module. Return JSON with exactly one string field "code". Only standard library.\n' + task['prompt']
+            dependencies = ('Only standard library.' if task.get('database') is None else
+                             'Use Python and SQLAlchemy; asyncpg is available for the isolated PostgreSQL test.')
+            prompt = 'Write a complete Python module. Return JSON with exactly one string field "code". ' + dependencies + '\n' + task['prompt']
             for context in task['contexts']:
                 prompt += '\nReference ' + context['name'] + ':\n' + context['text']
             if state['attempts']:
