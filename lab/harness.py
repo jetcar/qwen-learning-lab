@@ -12,6 +12,7 @@ import uuid
 from urllib.parse import quote
 
 from .evaluate import MODEL, ROOT, request_json
+from .interfaces import extract_interface, static_diagnostic, failure_signature
 
 
 def save(path, value):
@@ -53,7 +54,13 @@ def load_task(path):
         return resolved.read_text(encoding='utf-8')
     task['test_source'] = read(task['test_file'])
     task['contexts'] = [{'name': name, 'text': read(name)} for name in task.get('context_files', [])]
-    if len(task['prompt']) + sum(len(x['text']) for x in task['contexts']) > 12000:
+    interface_files = task.get('interface_files', [])
+    if not isinstance(interface_files, list) or any(not isinstance(name, str) or not name.endswith('.py') for name in interface_files):
+        raise ValueError('interface_files must be a list of relative Python files')
+    if 'interface_files' in task:
+        task['interfaces'] = [extract_interface(name, read(name)) for name in interface_files]
+    if (len(task['prompt']) + sum(len(x['text']) for x in task['contexts'])
+            + sum(len(x['contract']) for x in task.get('interfaces', []))) > 12000:
         raise ValueError('Prompt and context exceed v1 limit of 12000 characters')
     return task
 
@@ -235,7 +242,7 @@ def execute(task_path, run_dir=None):
             'input_tokens': 0, 'output_tokens': 0, 'scope': 'Staged code only; no automatic installation or learned memory.'}
         if state['task_sha256'] != fingerprint:
             raise ValueError('Cannot resume with changed task or tests')
-        if state['status'] in ('passed', 'exhausted'):
+        if state['status'] in ('passed', 'exhausted', 'needs_teacher'):
             return state, run_dir
         save(run_dir / 'task.json', task)
         validated = True
@@ -266,6 +273,8 @@ def execute(task_path, run_dir=None):
             prompt = 'Write a complete Python module. Return JSON with exactly one string field "code". ' + dependencies + '\n' + task['prompt']
             for context in task['contexts']:
                 prompt += '\nReference ' + context['name'] + ':\n' + context['text']
+            for interface in task.get('interfaces', []):
+                prompt += '\nInterface contract ' + interface['name'] + ':\n' + interface['contract']
             if state['attempts']:
                 prior = state['attempts'][-1]
                 previous = run_dir / prior['directory'] / 'candidate' / task['target_file']
@@ -289,16 +298,31 @@ def execute(task_path, run_dir=None):
                 if not isinstance(code, str) or not code.strip() or len(code) > 24000:
                     raise ValueError('code must be a nonempty string up to 24000 characters')
                 (attempt / 'candidate' / task['target_file']).write_text(code, encoding='utf-8')
-                result = docker_test(task, attempt)
+                result = static_diagnostic(code, task.get('interfaces', [])) or docker_test(task, attempt)
             except (ValueError, KeyError, TypeError) as exc:
-                result = {'passed': False, 'blocked': False, 'output': 'Invalid model response: ' + str(exc)}
+                result = {'passed': False, 'blocked': False, 'diagnostic_type': 'response_format',
+                          'output': 'Invalid model response: ' + str(exc)}
+            result = dict(result)
+            result.setdefault('diagnostic_type', 'passed' if result['passed'] else
+                              'infrastructure' if result.get('blocked') else
+                              'timeout' if result.get('timeout') else 'test_failure')
+            if result['passed']:
+                result['artifact_sha256'] = hashlib.sha256((attempt / 'candidate' / task['target_file']).read_bytes()).hexdigest()
+            elif not result.get('blocked'):
+                result['failure_signature'] = failure_signature(result)
             save(attempt / 'result.json', result)
             entry['result'] = result
             if result['passed']:
                 state['status'] = 'passed'
                 state['artifact'] = str(attempt / 'candidate' / task['target_file'])
+                state['artifact_sha256'] = result['artifact_sha256']
             elif result.get('blocked'):
                 state['status'] = 'blocked'
+            elif (len(state['attempts']) >= 2 and result.get('failure_signature')
+                  == state['attempts'][-2]['result'].get('failure_signature')):
+                state['status'] = 'needs_teacher'
+                state['reason'] = 'Two consecutive equivalent failures; revise context or split the task before a new run.'
+                state['failure_signature'] = result['failure_signature']
             elif len(state['attempts']) >= task['max_attempts']:
                 state['status'] = 'exhausted'
             save(state_path, state)

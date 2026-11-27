@@ -1,0 +1,9 @@
+{
+  "id": "callback-contract",
+  "prompt": "Implement async def save_records(records, format_record, store_record). For each record in order call the supplied format_record collaborator, pass its returned text to supplied store_record, and collect the returned integer identifiers in a list. Return that list. No replacement or redefinition of collaborators. Do not mutate records. Do not execute anything at module import. Collaborator interfaces, if supplied, describe their call behavior.",
+  "target_file": "solution.py",
+  "test_file": "test_solution.py",
+  "interface_files": ["interfaces.py"],
+  "docker_image": "python:3.12-alpine",
+  "max_attempts": 3
+}

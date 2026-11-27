@@ -97,9 +97,9 @@ class HarnessTests(unittest.TestCase):
             self.assertEqual(check.call_count, 2)
 
     def test_exhausted_is_finite(self):
-        failure = {'passed': False, 'blocked': False, 'output': 'bad'}
+        failures = [{'passed': False, 'blocked': False, 'output': f'bad {i}'} for i in range(3)]
         with patch.object(harness, 'preflight'), patch.object(harness, 'request_json', self.endpoint), \
-                patch.object(harness, 'docker_test', return_value=failure) as check:
+                patch.object(harness, 'docker_test', side_effect=failures) as check:
             state, _ = harness.execute(self.path, self.root / 'run')
             self.assertEqual(state['status'], 'exhausted')
             self.assertEqual(check.call_count, 3)

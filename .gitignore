@@ -10,4 +10,6 @@ runs/
 data/
 *.log
 graphify-out/
+harness-tasks/
+experiment-executor.lock
 .pytest_cache/

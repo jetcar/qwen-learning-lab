@@ -1,0 +1,45 @@
+{
+  "scope": "Two synthetic interface-contract tasks, same model and checks. Baseline lacks explicit interfaces; no general coding-quality inference.",
+  "rows": [
+    {
+      "task": "callbacks",
+      "mode": "baseline",
+      "status": "needs_teacher",
+      "attempts": 2,
+      "first_attempt_passed": false,
+      "input_tokens": 671,
+      "output_tokens": 138,
+      "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    },
+    {
+      "task": "callbacks",
+      "mode": "interfaces",
+      "status": "passed",
+      "attempts": 1,
+      "first_attempt_passed": true,
+      "input_tokens": 156,
+      "output_tokens": 68,
+      "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    },
+    {
+      "task": "records",
+      "mode": "interfaces",
+      "status": "passed",
+      "attempts": 1,
+      "first_attempt_passed": true,
+      "input_tokens": 131,
+      "output_tokens": 37,
+      "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    },
+    {
+      "task": "records",
+      "mode": "baseline",
+      "status": "needs_teacher",
+      "attempts": 2,
+      "first_attempt_passed": false,
+      "input_tokens": 639,
+      "output_tokens": 235,
+      "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  ]
+}

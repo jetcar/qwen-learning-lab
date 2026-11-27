@@ -1,0 +1,9 @@
+{
+  "id": "record-fields-contract",
+  "prompt": "Implement total_posted(rows). rows is a list of LedgerRow objects. Return the sum of minor-unit amounts for posted rows, or integer zero when empty. Use the provided objects, never redefine the class or mutate inputs. The interface reference, if supplied, describes the fields. No module-level execution.",
+  "target_file": "solution.py",
+  "test_file": "test_solution.py",
+  "interface_files": ["interfaces.py"],
+  "docker_image": "python:3.12-alpine",
+  "max_attempts": 3
+}
