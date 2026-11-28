@@ -60,13 +60,13 @@ class AgentToolsTests(unittest.TestCase):
         (self.root / 'test_web.py').write_text('import unittest\n')
         capture.side_effect = lambda argv, timeout: self._test_receipt(argv)
         self.box.execute('run_tests', {})
-        self.assertIn('qwen-test-web:4', capture.call_args.args[0])
+        self.assertIn('qwen-test-web:5', capture.call_args.args[0])
         self.assertIn('--network=none', capture.call_args.args[0])
         capture.side_effect = None
         capture.return_value = {'exit_code': 0, 'output': '1', 'truncated': False}
         self.box.execute('run_python', {'code':'print(1)'})
         self.assertIn('python:3.12-alpine', capture.call_args.args[0])
-        self.assertNotIn('qwen-test-web:4', capture.call_args.args[0])
+        self.assertNotIn('qwen-test-web:5', capture.call_args.args[0])
 
     def test_web_test_image_includes_sqlalchemy_dependency(self):
         dockerfile = Path(__file__).parents[1] / 'sandbox' / 'web' / 'Dockerfile'
