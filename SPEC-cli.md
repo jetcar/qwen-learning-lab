@@ -58,3 +58,12 @@ Repeat `--protect-path reference` for owner-defined read-only subtrees. Reads
 remain available, but write_file rejects changes before creating directories or
 backups. Model instructions and tool arguments cannot remove these restrictions.
 This prevents future writes; it does not repair prior unauthorized changes.
+
+`restore_file` is denied in every profile unless explicitly granted with
+`--allow-tool restore_file`. It restores the last meaningful recorded CLI
+overwrite from the same workspace's saved session backup, including protected
+paths. It accepts only a relative path, never replacement content or a backup
+location. No-op writes are skipped. Newer differing content is refused; both
+versions are retained and restored bytes verified. This recovers a preimage,
+not proof that the preimage is the canonical upstream version. Journals remain
+private; recovery does not expose arbitrary session files to the model.

@@ -13,6 +13,7 @@ import uuid
 MAX_BYTES = 64 * 1024
 MAX_OUTPUT = 16 * 1024
 TOOLS = {
+    "restore_file": "Undo the latest recorded CLI overwrite using its saved backup, including protected files. Refuses newer changes. Args: {path: relative file}. No replacement content accepted.",
     "list_files": "List up to 200 immediate visible entries. Args: {path?: relative directory, default '.'}.",
     "read_file": "Read a UTF-8 file up to 64 KiB. Args: {path: relative file}.",
     "write_file": "Write up to 64 KiB of UTF-8, backing up an existing file. Args: {path: relative file, content: string}.",
@@ -135,9 +136,12 @@ class ToolBox:
         try:
             if name not in TOOLS or not isinstance(args, dict):
                 raise ValueError("Unknown tool or invalid arguments")
-            allowed = {"list_files": {"path"}, "read_file": {"path"}, "write_file": {"path", "content"}, "run_python": {"code"}, "run_tests": {"start_dir", "pattern", "python_path"}}[name]
+            allowed = {"restore_file": {"path"}, "list_files": {"path"}, "read_file": {"path"}, "write_file": {"path", "content"}, "run_python": {"code"}, "run_tests": {"start_dir", "pattern", "python_path"}}[name]
             if set(args) - allowed:
                 raise ValueError("Unexpected tool arguments")
+            if name == 'restore_file':
+                from .agent_recovery import restore
+                return restore(self, args['path'])
             if name == "run_python":
                 return self._run_python(args["code"])
             if name == "run_tests":

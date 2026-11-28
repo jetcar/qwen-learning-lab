@@ -15,6 +15,7 @@ PROFILES = {
     'edit': {'list_files': 'allow', 'read_file': 'allow', 'write_file': 'allow', 'run_python': 'ask'},
 }
 for _profile in PROFILES.values():
+    _profile['restore_file'] = 'deny'
     _profile['run_tests'] = 'deny' if _profile['write_file'] == 'deny' else 'ask'
 
 
@@ -150,7 +151,7 @@ class Agent:
             result = self.invoke(action['name'], action['arguments'])
             if isinstance(result, dict) and result.get('ok') is True:
                 successful.add(action['name'])
-                if action['name'] == 'write_file' and str(action['arguments'].get('path', '')).endswith('.py'):
+                if action['name'] in ('write_file', 'restore_file') and str(action['arguments'].get('path', '')).endswith('.py'):
                     successful.discard('run_tests')
             elif isinstance(result, dict) and result.get('error'):
                 successful.discard(action['name'])
