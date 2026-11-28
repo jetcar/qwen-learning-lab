@@ -24,6 +24,21 @@ class HarnessTests(unittest.TestCase):
     def write_task(self):
         self.path.write_text(json.dumps(self.task), encoding='utf-8')
 
+    def test_repetition_preserves_attempt_and_stops_as_needs_teacher(self):
+        def endpoint(route, payload=None, timeout=120):
+            if route == '/api/tags':
+                return {'models': [{'name': harness.MODEL, 'digest': 'test'}]}
+            raise harness.ModelGenerationError('token repeat limit reached')
+        with patch.object(harness, 'preflight'), patch.object(harness, 'request_json', side_effect=endpoint) as api:
+            state, run = harness.execute(self.path, self.root / 'repetition')
+            self.assertEqual(state['status'], 'needs_teacher')
+            self.assertEqual(len(state['attempts']), 1)
+            self.assertTrue(state['attempts'][0]['result']['usage_unavailable'])
+            self.assertFalse(state['attempts'][0]['result']['blocked'])
+            count = api.call_count
+            harness.execute(self.path, run)
+            self.assertEqual(api.call_count, count)
+
     def test_database_mode_is_restricted_to_one_internal_postgres(self):
         self.task['database'] = {'network': 'bank-qwen-isolated-20261125',
                                  'container': 'bank-qwen-postgres-20261125'}

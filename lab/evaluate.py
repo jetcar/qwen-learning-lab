@@ -36,13 +36,27 @@ def prompt_for(task, mode, records):
     return instruction + "Task: " + task["text"], [r["id"] for r in selected]
 
 
+class ModelGenerationError(RuntimeError):
+    """The server explicitly stopped a degenerating model response."""
+
+
 def request_json(route, payload=None, timeout=120):
     data = json.dumps(payload).encode() if payload is not None else None
     request = urllib.request.Request(ENDPOINT + route, data=data, headers={"Content-Type": "application/json"})
     # Do not send localhost data through a configured system proxy.
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    with opener.open(request, timeout=timeout) as response:
-        return json.load(response)
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as exc:
+        detail = exc.read(4096).decode('utf-8', errors='replace')
+        try:
+            repetition = json.loads(detail).get('error') == 'prediction aborted, token repeat limit reached'
+        except (ValueError, AttributeError):
+            repetition = False
+        if repetition:
+            raise ModelGenerationError('Ollama stopped repetitive generation: token repeat limit reached. Simplify the contract; service restart is not indicated.') from exc
+        raise RuntimeError(f'Ollama HTTP {exc.code} on {route}: {detail}') from exc
 
 
 def grade(content, task, mode):

@@ -11,7 +11,7 @@ import threading
 import uuid
 from urllib.parse import quote
 
-from .evaluate import MODEL, ROOT, request_json
+from .evaluate import MODEL, ROOT, request_json, ModelGenerationError
 from .interfaces import extract_interface, static_diagnostic, failure_signature
 
 
@@ -328,6 +328,14 @@ def execute(task_path, run_dir=None):
             save(state_path, state)
             if state['status'] != 'running':
                 break
+    except ModelGenerationError as exc:
+        result = {'passed': False, 'blocked': False, 'diagnostic_type': 'model_repetition',
+                  'output': str(exc), 'usage_unavailable': True}
+        save(attempt / 'result.json', result)
+        entry['result'] = result
+        state['status'] = 'needs_teacher'
+        state['reason'] = str(exc)
+        save(state_path, state)
     except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         if not acquired:
             raise RuntimeError('Run is already locked or lock unavailable') from exc
