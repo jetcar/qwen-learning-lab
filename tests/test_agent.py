@@ -8,6 +8,22 @@ from lab.agent import Agent, visible
 
 
 class AgentTests(unittest.TestCase):
+    def test_model_sees_only_currently_callable_tools(self):
+        self.agent.descriptions = {'read_file':'read', 'run_python':'python', 'run_tests':'tests'}
+        self.agent.interactive = False
+        self.agent.policy.update({'read_file':'allow', 'run_python':'deny', 'run_tests':'ask'})
+        self.agent.transport = Mock(return_value={'message':{'content':'{"type":"message","text":"ok"}'}})
+        self.agent.turn('Hello')
+        system = self.agent.transport.call_args.args[1]['messages'][0]['content']
+        self.assertIn('read_file', system)
+        self.assertNotIn('run_python', system)
+        self.assertNotIn('run_tests', system)
+        self.agent.policy['run_tests'] = 'allow'
+        self.agent.turn('Hello again')
+        system = self.agent.transport.call_args.args[1]['messages'][0]['content']
+        self.assertIn('run_tests', system)
+        self.assertNotIn('run_python', system)
+
     def test_task_cli_dispatches_existing_harness_and_status(self):
         from lab.agent import main
         state = {'status': 'needs_teacher', 'attempts': [1, 2], 'input_tokens': 10, 'output_tokens': 4}

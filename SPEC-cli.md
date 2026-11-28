@@ -72,3 +72,8 @@ Python writes are parsed before modifying the destination. Syntax errors return
 line/column feedback and preserve the previous file. Parsing does not execute
 model code and is not a substitute for isolated tests. The host Python grammar
 is used, so compatibility with the sandbox version still requires testing.
+
+Each model request advertises only currently callable tools. Denied tools and
+noninteractive ask-only tools are omitted; interactive ask tools remain visible.
+Permission changes refresh the next request. Controller checks still reject any
+unavailable tool even if the model invents its name or recalls it from history.
