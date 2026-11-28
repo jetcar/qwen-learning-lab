@@ -6,6 +6,8 @@ import re
 import stat
 import subprocess
 import threading
+import tempfile
+import shutil
 import uuid
 
 MAX_BYTES = 64 * 1024
@@ -296,12 +298,21 @@ class ToolBox:
         run.mkdir()
         source = run / "main.py"
         source.write_bytes(data)
+        # Docker Desktop may not expose the application-data session directory.
+        # Retain original evidence and mount a short, private temporary snapshot.
+        staging = Path(tempfile.mkdtemp(prefix='qwen-sandbox-'))
+        mount_source = staging / 'main.py'
+        mount_source.write_bytes(data)
+        if project is not None:
+            shutil.copytree(project, staging / 'project')
+            project = staging / 'project'
+        (run / 'staging.json').write_text(json.dumps({'path': str(staging)}), encoding='utf-8')
         container = "qwen-agent-" + uuid.uuid4().hex
         argv = [docker, "run", "--pull=never", "--name", container, "--network=none", "--read-only",
                 "--user=65534:65534", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--memory=256m",
                 "--cpus=1", "--pids-limit=64", "--ulimit", "fsize=1048576:1048576",
                 "--log-driver=none",
-                "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m", "--mount", f"type=bind,src={source},dst=/main.py,readonly",
+                "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m", "--mount", f"type=bind,src={mount_source},dst=/main.py,readonly",
                 ]
         if project is not None:
             argv.extend(["--mount", f"type=bind,src={project},dst=/project,readonly", "--workdir=/project"])

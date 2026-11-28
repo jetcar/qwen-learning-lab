@@ -89,3 +89,42 @@ class AgentTests(unittest.TestCase):
 
     def test_terminal_escape_sanitized(self):
         self.assertNotIn('\x1b', visible('\x1b[2Jhello'))
+
+    def test_empty_promises_are_bounded_and_not_success(self):
+        self.agent.transport = Mock(return_value={'message': {'content': json.dumps({'type':'message','text':'Please create the progress file yourself'})}})
+        result = self.agent.turn('Do work', required_tools=['write_file'])
+        self.assertEqual(result['status'], 'incomplete')
+        self.assertEqual(self.agent.transport.call_count, 3)
+        self.tools.execute.assert_not_called()
+
+    def test_correction_causes_real_tool_then_completion(self):
+        actions = [{'type':'message','text':'Please create it'},
+                   {'type':'tool','name':'write_file','arguments':{'path':'PROGRESS.md','content':'Done'}},
+                   {'type':'message','text':'Created'}]
+        self.agent.policy['write_file'] = 'allow'
+        self.tools.execute.return_value = {'ok':True}
+        self.agent.transport = Mock(side_effect=[{'message':{'content':json.dumps(a)}} for a in actions])
+        result = self.agent.turn('Create progress', required_tools=['write_file'])
+        self.assertEqual(result['status'], 'completed')
+        self.tools.execute.assert_called_once()
+
+    def test_failed_tool_does_not_fulfil_requirement(self):
+        actions = [{'type':'tool','name':'write_file','arguments':{}}, {'type':'blocked','text':'Disk unavailable'}]
+        self.agent.policy['write_file'] = 'allow'
+        self.tools.execute.return_value = {'ok':False,'error':'disk'}
+        self.agent.transport = Mock(side_effect=[{'message':{'content':json.dumps(a)}} for a in actions])
+        result = self.agent.turn('Create progress', required_tools=['write_file'])
+        self.assertEqual(result['status'], 'blocked')
+        self.assertEqual(result['missing_tools'], ['write_file'])
+
+    def test_unsubstantiated_blocker_cannot_complete(self):
+        self.agent.transport = Mock(return_value={'message':{'content':json.dumps({'type':'blocked','text':'Progress file missing'})}})
+        result = self.agent.turn('Create progress', required_tools=['write_file'])
+        self.assertEqual(result['status'], 'incomplete')
+        self.assertEqual(self.agent.transport.call_count, 3)
+
+    def test_shorthand_still_respects_permissions(self):
+        self.agent.transport = Mock(return_value={'message':{'content':json.dumps({'type':'write_file','path':'x','content':'x'})}})
+        result = self.agent.turn('Write x', required_tools=['write_file'])
+        self.assertEqual(result['status'], 'denied')
+        self.tools.execute.assert_not_called()

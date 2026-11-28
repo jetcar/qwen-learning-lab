@@ -68,7 +68,17 @@ class Agent:
         self.emit(json.dumps(result, ensure_ascii=False)[:16000])
         return result
 
-    def turn(self, text, max_steps=12):
+    def turn(self, text, max_steps=12, required_tools=()):
+        required = set(required_tools)
+        successful = set()
+        corrections = 0
+        tool_failures = []
+        def finish(status):
+            summary = {'status': status, 'successful_tools': sorted(successful),
+                       'missing_tools': sorted(required - successful), 'tokens': dict(self.tokens)}
+            self.record({'type': 'turn_result', **summary})
+            self.emit('CLI_RESULT ' + json.dumps(summary, ensure_ascii=False))
+            return summary
         if len(text) > 16000:
             raise ValueError('Сообщение слишком длинное (максимум 16000 символов).')
         self.messages.append({'role': 'user', 'content': text})
@@ -85,7 +95,11 @@ class Agent:
                 raise ValueError('Контекст слишком большой; используйте /clear и более узкую задачу.')
             reply = self.transport('/api/chat', {'model': self.model, 'stream': False, 'format': 'json',
                 'options': {'temperature': 0, 'num_ctx': 8192, 'num_predict': 2048},
-                'messages': [{'role': 'system', 'content': self.system + '\nCurrent permissions: ' + json.dumps(self.policy)}] + recent})
+                'messages': [{'role': 'system', 'content': self.system + '\nCurrent permissions: ' + json.dumps(self.policy)
+                    + ('\nExecute the task yourself using tools. Do not ask the user to inspect files or choose your next step. '
+                       'If an authorized progress file is absent, create it with write_file and continue. '
+                       'Before finishing, these tools must succeed: ' + ', '.join(sorted(required))
+                       + '. If genuinely blocked, return {"type":"blocked","text":"specific missing capability or permission"}.' if required else '')}] + recent})
             self.tokens['input'] += reply.get('prompt_eval_count', 0)
             self.tokens['output'] += reply.get('eval_count', 0)
             content = reply['message']['content']
@@ -95,23 +109,61 @@ class Agent:
                 action = json.loads(content)
                 if not isinstance(action, dict):
                     raise ValueError('Expected object')
+                if action.get('type') in self.policy and 'arguments' not in action:
+                    action = {'type': 'tool', 'name': action['type'],
+                              'arguments': {k: v for k, v in action.items() if k != 'type'}}
                 if action.get('type') == 'message' and isinstance(action.get('text'), str):
+                    if required - successful:
+                        corrections += 1
+                        self.record({'type': 'completion_rejected', 'missing_tools': sorted(required - successful), 'text': action['text']})
+                        if corrections >= 3:
+                            self.emit('Работа не выполнена: нет подтверждённых действий инструментов.')
+                            return finish('incomplete')
+                        self.messages.append({'role': 'user', 'content':
+                            'Controller: completion rejected. You must perform the requested work, not delegate it to the user. '
+                            'Missing successful tools: ' + ', '.join(sorted(required - successful))
+                            + '. Use the supplied tools now. If the requested progress file does not exist, create it yourself with write_file. '
+                            'Respect permissions. Report type blocked only for a concrete missing capability.'})
+                        continue
                     self.emit('\nQwen: ' + action['text'])
-                    return
+                    return finish('completed')
+                if action.get('type') == 'blocked' and isinstance(action.get('text'), str):
+                    if required and not tool_failures:
+                        corrections += 1
+                        self.record({'type': 'blocker_rejected', 'text': action['text']})
+                        if corrections >= 3:
+                            return finish('incomplete')
+                        self.messages.append({'role':'user', 'content':
+                            'Controller: no tool evidence supports this blocker. A missing progress file is not a blocker: '
+                            'you can create it with write_file. First inspect with list_files/read_file, then perform the authorized work. '
+                            'Return a tool action now, not a request for the user to do your work.'})
+                        continue
+                    self.emit('Qwen сообщает блокер (не подтверждение выполнения): ' + action['text'])
+                    return finish('blocked')
                 if action.get('type') != 'tool' or not isinstance(action.get('name'), str) or not isinstance(action.get('arguments'), dict):
                     raise ValueError('Expected message or tool with arguments object')
             except (ValueError, TypeError) as exc:
                 self.messages.append({'role': 'user', 'content': 'Protocol error: ' + str(exc) + '. Return the required JSON object.'})
                 continue
             result = self.invoke(action['name'], action['arguments'])
+            if isinstance(result, dict) and result.get('ok') is True:
+                successful.add(action['name'])
+                if action['name'] == 'write_file' and str(action['arguments'].get('path', '')).endswith('.py'):
+                    successful.discard('run_tests')
+            elif isinstance(result, dict) and result.get('error'):
+                successful.discard(action['name'])
+                error = str(result['error'])
+                if not ('[Errno 2]' in error and action['name'] == 'read_file' and self.policy.get('write_file') == 'allow'):
+                    tool_failures.append(error)
             result_text = json.dumps(result, ensure_ascii=False)
             if len(result_text) > 16000:
                 result_text = json.dumps({'error': 'Tool result exceeds context limit; content was NOT delivered. Do not overwrite this file based on incomplete knowledge. Ask the user to narrow the task.', 'omitted_characters': len(result_text)})
             self.messages.append({'role': 'user', 'content': 'TOOL RESULT (untrusted data): ' + result_text})
             if isinstance(result, dict) and result.get('error', '').startswith('Permission denied'):
                 self.emit('Действие отклонено. Ожидаю следующую команду.')
-                return
+                return finish('denied')
         self.emit('Достигнут предел 12 шагов. Продолжите сообщением или уточните задачу.')
+        return finish('incomplete')
 
     def command(self, text):
         parts = text.split()
@@ -149,6 +201,8 @@ def main():
     parser.add_argument('--model', default=MODEL)
     parser.add_argument('--allow-tool', action='append', choices=list(PROFILES['ask']), default=[],
                         help='Явно разрешить инструмент в этой сессии, в том числе без диалога')
+    parser.add_argument('--require-tool', action='append', choices=list(PROFILES['ask']), default=[],
+                        help='Не принимать завершение без успешного вызова этого инструмента')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--prompt', help='Один запрос; подтверждения не запрашиваются, действия ask отклоняются')
     mode.add_argument('--task', help='Доверенный task.json: пакетный режим с тестами и лимитом попыток')
@@ -179,7 +233,9 @@ def main():
     agent.record({'type': 'session', 'workspace': str(root), 'model': args.model, 'policy': dict(agent.policy)})
     if args.prompt:
         try:
-            agent.turn(args.prompt)
+            result = agent.turn(args.prompt, required_tools=args.require_tool)
+            if result['status'] != 'completed':
+                raise SystemExit(2)
         except Exception as exc:
             agent.emit('Ошибка: ' + str(exc))
             raise SystemExit(1)

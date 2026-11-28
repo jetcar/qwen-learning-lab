@@ -89,7 +89,7 @@ class AgentToolsTests(unittest.TestCase):
         self.assertIn("--log-driver=none", argv)
         self.assertNotIn("--log-opt", argv)
         mount = argv[argv.index("--mount") + 1]
-        self.assertIn(str(self.session), mount)
+        self.assertIn('qwen-sandbox-', mount)
         self.assertNotIn(str(self.root), mount)
         self.assertTrue(mount.endswith(",dst=/main.py,readonly"))
         self.assertEqual(list(self.session.glob("python-*/main.py"))[0].read_text(), "print(1+1)")
@@ -125,7 +125,13 @@ class AgentToolsTests(unittest.TestCase):
         for flag in ("--network=none", "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
                      "--memory=256m", "--pids-limit=64", "--pull=never", "--workdir=/project"):
             self.assertIn(flag, argv)
-        self.assertIn(f"type=bind,src={snapshot},dst=/project,readonly", argv)
+        staging = Path(json.loads(next(self.session.glob("python-*/staging.json")).read_text())["path"])
+        staged_project = staging / "project"
+        self.assertIn(f"type=bind,src={staged_project},dst=/project,readonly", argv)
+        self.assertEqual(sorted(p.relative_to(staged_project).as_posix() for p in staged_project.rglob("*")),
+                         sorted(p.relative_to(snapshot).as_posix() for p in snapshot.rglob("*")))
+        for source in snapshot.rglob("*.py"):
+            self.assertEqual(source.read_bytes(), (staged_project / source.relative_to(snapshot)).read_bytes())
         self.assertIn("'/project/candidate'", next(self.session.glob("python-*/main.py")).read_text())
 
     @patch("lab.agent_tools._capture")
