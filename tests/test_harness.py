@@ -111,6 +111,18 @@ class HarnessTests(unittest.TestCase):
             harness.execute(self.path, run)
             self.assertEqual(check.call_count, 2)
 
+    def test_observed_missing_name_guidance_reaches_retry(self):
+        results = [{'passed': False, 'output': "NameError: name 'Callable' is not defined"},
+                   {'passed': True, 'output': 'OK'}]
+        with patch.object(harness, 'preflight'), patch.object(harness, 'request_json', self.endpoint), \
+                patch.object(harness, 'docker_test', side_effect=results):
+            state, run = harness.execute(self.path, self.root / 'hint-run')
+        self.assertEqual(state['status'], 'passed')
+        self.assertIn("Name 'Callable' is undefined", self.calls[1]['messages'][0]['content'])
+        first = json.loads((run / state['attempts'][0]['directory'] / 'result.json').read_text())
+        self.assertEqual(first['output'], results[0]['output'])
+        self.assertIn('repair_hint', first)
+
     def test_exhausted_is_finite(self):
         failures = [{'passed': False, 'blocked': False, 'output': f'bad {i}'} for i in range(3)]
         with patch.object(harness, 'preflight'), patch.object(harness, 'request_json', self.endpoint), \

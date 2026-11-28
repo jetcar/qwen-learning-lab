@@ -1,0 +1,9 @@
+{
+  "scope": "Two new synthetic collaborator contracts, paired local evaluation; no between-attempt teacher",
+  "tasks": ["sync badge formatting", "async price collection"],
+  "attempt_budget_per_task": 2,
+  "baseline": {"passed": 2, "tasks": 2, "attempts": 2, "input_tokens": 294, "output_tokens": 207},
+  "guidance": {"passed": 2, "tasks": 2, "attempts": 2, "input_tokens": 434, "output_tokens": 166},
+  "checks": "Each of four runs passed three isolated Docker tests",
+  "conclusion": "No success-rate or attempt improvement measured. Guidance costs 99 more total tokens on this tiny sample. Error-specific regression tests verify diagnostic behavior, not general coding quality."
+}
