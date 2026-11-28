@@ -11,6 +11,13 @@ from lab.agent_tools import ToolBox, MAX_BYTES, _capture, _docker_executable
 
 
 class AgentToolsTests(unittest.TestCase):
+    def test_missing_path_has_recovery_code(self):
+        for tool in ('list_files', 'read_file'):
+            result = self.box.execute(tool, {'path':'nonexistent'})
+            self.assertFalse(result['ok'])
+            self.assertEqual(result['error_code'], 'path_not_found')
+            self.assertIn('list_files', result['recovery'])
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

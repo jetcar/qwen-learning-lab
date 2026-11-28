@@ -128,3 +128,15 @@ class AgentTests(unittest.TestCase):
         result = self.agent.turn('Write x', required_tools=['write_file'])
         self.assertEqual(result['status'], 'denied')
         self.tools.execute.assert_not_called()
+
+    def test_missing_path_requires_discovery_not_user_help(self):
+        actions = [{'type':'tool','name':'list_files','arguments':{'path':'imaginary'}},
+                   {'type':'blocked','text':'User must locate service'},
+                   {'type':'tool','name':'list_files','arguments':{'path':'.'}},
+                   {'type':'message','text':'Located project'}]
+        self.tools.execute.side_effect = [{'ok':False,'error':'missing','error_code':'path_not_found'},
+                                          {'ok':True,'entries':[]}]
+        self.agent.transport = Mock(side_effect=[{'message':{'content':json.dumps(a)}} for a in actions])
+        result = self.agent.turn('Find project', required_tools=['list_files'])
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(self.tools.execute.call_count, 2)

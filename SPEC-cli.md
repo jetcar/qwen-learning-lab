@@ -41,3 +41,8 @@ same permission and argument checks. No new tool permissions are inferred.
 Docker mounts a retained temporary staging copy of the already filtered snapshot,
 avoiding Desktop session-directory mount failures. The session records its path;
 neither staging nor evidence is automatically deleted.
+
+Missing filesystem paths return `error_code: path_not_found` and a discovery hint.
+They do not justify ending a required-action turn as blocked: the model should
+list existing directories and recover within its existing permissions and step
+budget. Exhausting that budget remains incomplete, never successful.

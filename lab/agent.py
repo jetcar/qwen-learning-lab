@@ -153,7 +153,7 @@ class Agent:
             elif isinstance(result, dict) and result.get('error'):
                 successful.discard(action['name'])
                 error = str(result['error'])
-                if not ('[Errno 2]' in error and action['name'] == 'read_file' and self.policy.get('write_file') == 'allow'):
+                if result.get('error_code') != 'path_not_found' and not ('[Errno 2]' in error and action['name'] == 'read_file' and self.policy.get('write_file') == 'allow'):
                     tool_failures.append(error)
             result_text = json.dumps(result, ensure_ascii=False)
             if len(result_text) > 16000:

@@ -180,7 +180,11 @@ class ToolBox:
             os.replace(temporary, path)
             return {"ok": True, "path": str(path.relative_to(self.root)), "bytes": len(data), "backup": str(backup) if backup else None}
         except (ValueError, OSError, KeyError, TypeError, UnicodeError, subprocess.SubprocessError) as exc:
-            return {"ok": False, "error": str(exc)[:2000]}
+            result = {"ok": False, "error": str(exc)[:2000]}
+            if name in ('list_files', 'read_file', 'write_file') and isinstance(exc, (FileNotFoundError, NotADirectoryError)):
+                result['error_code'] = 'path_not_found'
+                result['recovery'] = 'Use list_files starting at . and discover existing paths. Do not guess paths or ask the user to locate project files.'
+            return result
 
     @staticmethod
     def _text(value):
