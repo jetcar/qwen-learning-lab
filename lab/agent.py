@@ -14,6 +14,8 @@ PROFILES = {
     'ask': {'list_files': 'allow', 'read_file': 'allow', 'write_file': 'ask', 'run_python': 'ask'},
     'edit': {'list_files': 'allow', 'read_file': 'allow', 'write_file': 'allow', 'run_python': 'ask'},
 }
+for _profile in PROFILES.values():
+    _profile['run_tests'] = 'deny' if _profile['write_file'] == 'deny' else 'ask'
 
 
 def visible(text):
@@ -118,7 +120,7 @@ class Agent:
         if parts == ['/help']:
             self.emit('/permissions — доступы; /mode read-only|ask|edit — профиль;\n'
                       '/tool ИМЯ allow|ask|deny — правило; /clear — очистить контекст; /exit — выход.\n'
-                      'Инструменты: list_files, read_file, write_file, run_python. Правила действуют до выхода.')
+                      'Инструменты: list_files, read_file, write_file, run_python, run_tests. Правила действуют до выхода.')
         elif parts == ['/permissions']:
             self.emit(json.dumps(self.policy, ensure_ascii=False, indent=2))
         elif len(parts) == 2 and parts[0] == '/mode' and parts[1] in PROFILES:
@@ -145,6 +147,8 @@ def main():
     parser.add_argument('--workspace', default='.', help='Рабочая папка')
     parser.add_argument('--profile', choices=PROFILES, default='ask')
     parser.add_argument('--model', default=MODEL)
+    parser.add_argument('--allow-tool', action='append', choices=list(PROFILES['ask']), default=[],
+                        help='Явно разрешить инструмент в этой сессии, в том числе без диалога')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--prompt', help='Один запрос; подтверждения не запрашиваются, действия ask отклоняются')
     mode.add_argument('--task', help='Доверенный task.json: пакетный режим с тестами и лимитом попыток')
@@ -169,6 +173,8 @@ def main():
     session.mkdir(parents=True)
     agent = Agent(ToolBox(root, session), TOOLS, session, args.profile, args.model,
                   interactive=args.prompt is None and sys.stdin.isatty())
+    for name in args.allow_tool:
+        agent.policy[name] = 'allow'
     agent.emit(f'Qwen CLI | {args.model}\nПапка: {root}\nДоступ: {args.profile} | /help\nЖурнал: {session}')
     agent.record({'type': 'session', 'workspace': str(root), 'model': args.model, 'policy': dict(agent.policy)})
     if args.prompt:

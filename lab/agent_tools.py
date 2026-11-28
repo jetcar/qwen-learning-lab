@@ -1,5 +1,6 @@
 """Restricted tools for the interactive agent; authorization belongs to the CLI."""
 from pathlib import Path, PureWindowsPath
+import json
 import os
 import re
 import stat
@@ -14,6 +15,7 @@ TOOLS = {
     "read_file": "Read a UTF-8 file up to 64 KiB. Args: {path: relative file}.",
     "write_file": "Write up to 64 KiB of UTF-8, backing up an existing file. Args: {path: relative file, content: string}.",
     "run_python": "Run Python in isolated Docker for up to 30 seconds, without network or project files. Args: {code: Python source string up to 64 KiB}.",
+    "run_tests": "Run Python unittest discovery against a readonly snapshot of project Python files in isolated Docker, without network or installed dependencies. Requires at least one test. Args: {start_dir?: relative directory default '.', pattern?: filename pattern default 'test*.py', python_path?: list of up to 8 relative import directories}.",
 }
 
 
@@ -129,11 +131,13 @@ class ToolBox:
         try:
             if name not in TOOLS or not isinstance(args, dict):
                 raise ValueError("Unknown tool or invalid arguments")
-            allowed = {"list_files": {"path"}, "read_file": {"path"}, "write_file": {"path", "content"}, "run_python": {"code"}}[name]
+            allowed = {"list_files": {"path"}, "read_file": {"path"}, "write_file": {"path", "content"}, "run_python": {"code"}, "run_tests": {"start_dir", "pattern", "python_path"}}[name]
             if set(args) - allowed:
                 raise ValueError("Unexpected tool arguments")
             if name == "run_python":
                 return self._run_python(args["code"])
+            if name == "run_tests":
+                return self._run_tests(args)
             path = self._path(args.get("path", ".") if name == "list_files" else args["path"])
             if name == "list_files":
                 entries = []
@@ -185,7 +189,107 @@ class ToolBox:
             raise ValueError("Text exceeds 64 KiB limit")
         return data
 
-    def _run_python(self, code):
+    def _run_tests(self, args):
+        start = self._path(args.get("start_dir", "."))
+        if not start.is_dir():
+            raise ValueError("Test start_dir must be an existing directory")
+        import_dirs = args.get("python_path", [])
+        if not isinstance(import_dirs, list) or len(import_dirs) > 8:
+            raise ValueError("python_path must be a list of up to 8 relative directories")
+        import_paths = []
+        snapshot_roots = [start]
+        for entry in import_dirs:
+            directory = self._path(entry)
+            if not directory.is_dir():
+                raise ValueError("python_path entries must be existing directories")
+            import_paths.append("/project/" + directory.relative_to(self.root).as_posix())
+            snapshot_roots.append(directory)
+        pattern = args.get("pattern", "test*.py")
+        if (not isinstance(pattern, str) or len(pattern) > 128
+                or not re.fullmatch(r"[A-Za-z0-9_.*?\[\]-]+\.py", pattern)):
+            raise ValueError("Test pattern must be a Python filename glob without directories")
+        snapshot = self.session_dir / ("tests-" + uuid.uuid4().hex)
+        project = snapshot / "project"
+        project.mkdir(parents=True)
+        count = total = visited = 0
+        excluded = {".venv", "venv", "node_modules", "__pycache__", "sessions"}
+        roots = []
+        for directory in sorted(set(snapshot_roots), key=lambda path: len(path.parts)):
+            if not any(directory.is_relative_to(parent) for parent in roots):
+                roots.append(directory)
+        walks = (entry for root in roots for entry in os.walk(root, followlinks=False))
+        for directory, dirs, files in walks:
+            allowed_dirs = []
+            for name in dirs:
+                visited += 1
+                if visited > 5000:
+                    raise ValueError("Project snapshot traversal exceeds 5000 entries")
+                if name.casefold() in excluded:
+                    continue
+                try:
+                    self._path(str((Path(directory) / name).relative_to(self.root)))
+                except ValueError:
+                    continue
+                allowed_dirs.append(name)
+            dirs[:] = allowed_dirs
+            for name in files:
+                visited += 1
+                if visited > 5000:
+                    raise ValueError("Project snapshot traversal exceeds 5000 entries")
+                if not name.endswith(".py"):
+                    continue
+                relative = (Path(directory) / name).relative_to(self.root)
+                try:
+                    source = self._path(str(relative))
+                except ValueError:
+                    continue
+                if not stat.S_ISREG(source.stat().st_mode):
+                    continue
+                count += 1
+                if count > 200:
+                    raise ValueError("Project snapshot exceeds 200 Python files")
+                with source.open("rb") as stream:
+                    data = stream.read(8 * 1024 * 1024 - total + 1)
+                total += len(data)
+                if total > 8 * 1024 * 1024:
+                    raise ValueError("Project snapshot exceeds 8 MiB")
+                target = project / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+        relative_start = start.relative_to(self.root).as_posix()
+        if not (project / relative_start).is_dir():
+            raise ValueError("Test start_dir contains no included Python files")
+        nonce = uuid.uuid4().hex
+        marker = "QWEN_TEST_RECEIPT_" + nonce + ":"
+        code = (
+            "import sys, unittest, json\n"
+            f"sys.path[:0] = {['/project', *import_paths]!r}\n"
+            f"suite = unittest.defaultTestLoader.discover({relative_start!r}, pattern={pattern!r})\n"
+            "result = unittest.TextTestRunner(verbosity=2).run(suite)\n"
+            f"print({marker!r} + json.dumps({{'tests_run': result.testsRun, 'skipped': len(result.skipped), 'successful': result.wasSuccessful()}}), flush=True)\n"
+            "sys.exit(0 if result.testsRun > len(result.skipped) and result.wasSuccessful() else 1)\n"
+        )
+        result = self._run_python(code, project=project)
+        receipts = re.findall(re.escape(marker) + r"([^\r\n]+)", result.get("output", ""))
+        receipt = None
+        if len(receipts) == 1:
+            try:
+                receipt = json.loads(receipts[0])
+            except ValueError:
+                pass
+        valid = (isinstance(receipt, dict) and type(receipt.get("tests_run")) is int
+                 and type(receipt.get("skipped")) is int
+                 and receipt["tests_run"] > receipt["skipped"] >= 0 and receipt.get("successful") is True)
+        result["ok"] = bool(result.get("ok") and valid)
+        result["tests_run"] = receipt.get("tests_run") if isinstance(receipt, dict) else None
+        result["skipped"] = receipt.get("skipped") if isinstance(receipt, dict) else None
+        result["snapshot_files"] = count
+        result["snapshot_bytes"] = total
+        if not valid and "error" not in result:
+            result["error"] = "No successful positive test-count receipt; inspect test output"
+        return result
+
+    def _run_python(self, code, project=None):
         data = self._text(code)
         docker = _docker_executable(self.root)
         run = self.session_dir / ("python-" + uuid.uuid4().hex)
@@ -198,7 +302,10 @@ class ToolBox:
                 "--cpus=1", "--pids-limit=64", "--ulimit", "fsize=1048576:1048576",
                 "--log-driver=none",
                 "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m", "--mount", f"type=bind,src={source},dst=/main.py,readonly",
-                "python:3.12-alpine", "python", "-I", "-B", "/main.py"]
+                ]
+        if project is not None:
+            argv.extend(["--mount", f"type=bind,src={project},dst=/project,readonly", "--workdir=/project"])
+        argv.extend(["python:3.12-alpine", "python", "-I", "-B", "/main.py"])
         try:
             result = _capture(argv, 30)
         except KeyboardInterrupt:

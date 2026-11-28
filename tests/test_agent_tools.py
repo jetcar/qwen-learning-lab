@@ -1,5 +1,7 @@
 from pathlib import Path
 import os
+import json
+import re
 import subprocess
 import tempfile
 import unittest
@@ -91,6 +93,78 @@ class AgentToolsTests(unittest.TestCase):
         self.assertNotIn(str(self.root), mount)
         self.assertTrue(mount.endswith(",dst=/main.py,readonly"))
         self.assertEqual(list(self.session.glob("python-*/main.py"))[0].read_text(), "print(1+1)")
+
+    def _test_receipt(self, argv, count=1, exit_code=0, skipped=0):
+        source = next(self.session.glob("python-*/main.py")).read_text()
+        marker = re.search(r"QWEN_TEST_RECEIPT_[a-f0-9]+:", source).group()
+        return {"exit_code": exit_code, "output": marker + json.dumps({"tests_run": count, "skipped": skipped, "successful": True}), "truncated": False}
+
+    @patch("lab.agent_tools._capture")
+    def test_run_tests_snapshot_filters_and_sandbox(self, capture):
+        (self.root / "test_example.py").write_text("import unittest\n")
+        (self.root / "candidate").mkdir()
+        (self.root / "candidate" / "app.py").write_text("VALUE=2\n")
+        for folder in (".secrets", ".git", "sessions", ".venv"):
+            (self.root / folder).mkdir()
+            (self.root / folder / "private.py").write_text("SECRET='no'\n")
+        (self.root / ".env.py").write_text("SECRET='no'\n")
+        (self.root / "data.json").write_text("sensitive")
+        outside = Path(self.temp.name) / "private.py"
+        outside.write_text("SECRET='no'\n")
+        os.link(outside, self.root / "hardlinked.py")
+        capture.side_effect = lambda argv, timeout: self._test_receipt(argv)
+        result = self.box.execute("run_tests", {"python_path": ["candidate"]})
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["tests_run"], 1)
+        snapshot = next(self.session.glob("tests-*/project"))
+        self.assertEqual(sorted(p.relative_to(snapshot).as_posix() for p in snapshot.rglob("*.py")),
+                         ["candidate/app.py", "test_example.py"])
+        argv, timeout = capture.call_args.args
+        self.assertEqual(argv[0], self.docker)
+        self.assertEqual(timeout, 30)
+        for flag in ("--network=none", "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
+                     "--memory=256m", "--pids-limit=64", "--pull=never", "--workdir=/project"):
+            self.assertIn(flag, argv)
+        self.assertIn(f"type=bind,src={snapshot},dst=/project,readonly", argv)
+        self.assertIn("'/project/candidate'", next(self.session.glob("python-*/main.py")).read_text())
+
+    @patch("lab.agent_tools._capture")
+    def test_run_tests_zero_or_missing_receipt_never_passes(self, capture):
+        (self.root / "test_empty.py").write_text("pass\n")
+        capture.side_effect = lambda argv, timeout: self._test_receipt(argv, count=0)
+        result = self.box.execute("run_tests", {})
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["tests_run"], 0)
+        capture.side_effect = lambda argv, timeout: self._test_receipt(argv, count=2, skipped=2)
+        self.assertFalse(self.box.execute("run_tests", {})["ok"])
+        capture.side_effect = None
+        capture.return_value = {"exit_code": 0, "output": "all fine", "truncated": False}
+        self.assertFalse(self.box.execute("run_tests", {})["ok"])
+
+    @patch("lab.agent_tools._capture")
+    def test_run_tests_bounds_and_paths_fail_before_execution(self, capture):
+        for args in ({"start_dir": "../other"}, {"pattern": "../test*.py"},
+                     {"python_path": ["../other"]}, {"python_path": "."}):
+            self.assertFalse(self.box.execute("run_tests", args)["ok"])
+        for index in range(201):
+            (self.root / f"module_{index}.py").write_text("pass\n")
+        self.assertIn("200 Python files", self.box.execute("run_tests", {})["error"])
+        capture.assert_not_called()
+
+    @patch("lab.agent_tools._capture")
+    def test_explicit_test_and_import_roots_exclude_history(self, capture):
+        for name in ("checks", "candidate", "history"):
+            (self.root / name).mkdir()
+        (self.root / "checks/test_app.py").write_text("pass\n")
+        (self.root / "candidate/app.py").write_text("VALUE=1\n")
+        for index in range(201):
+            (self.root / "history" / f"old_{index}.py").write_text("pass\n")
+        capture.side_effect = lambda argv, timeout: self._test_receipt(argv)
+        result = self.box.execute("run_tests", {"start_dir": "checks", "python_path": ["candidate", "candidate"]})
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["snapshot_files"], 2)
+        snapshot = next(self.session.glob("tests-*/project"))
+        self.assertFalse((snapshot / "history").exists())
 
     @patch("lab.agent_tools._capture")
     def test_timeout_stops_exact_container_without_removing(self, capture):
