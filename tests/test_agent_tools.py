@@ -43,7 +43,7 @@ class AgentToolsTests(unittest.TestCase):
         dockerfile = Path(__file__).parents[1] / 'sandbox' / 'web' / 'Dockerfile'
         requirements = dockerfile.read_text(encoding='utf-8')
         self.assertIn('mcp==2.3.0', requirements)
-        self.assertIn('SQLAlchemy==2.1.9', requirements)
+        self.assertIn("SQLAlchemy[asyncio]==2.1.9", requirements)
 
     def test_missing_path_has_recovery_code(self):
         for tool in ('list_files', 'read_file'):
