@@ -39,6 +39,10 @@ class AgentToolsTests(unittest.TestCase):
         self.assertIn('python:3.12-alpine', capture.call_args.args[0])
         self.assertNotIn('qwen-test-web:4', capture.call_args.args[0])
 
+    def test_web_test_image_includes_sqlalchemy_dependency(self):
+        dockerfile = Path(__file__).parents[1] / 'sandbox' / 'web' / 'Dockerfile'
+        self.assertIn('SQLAlchemy==2.1.9', dockerfile.read_text(encoding='utf-8'))
+
     def test_missing_path_has_recovery_code(self):
         for tool in ('list_files', 'read_file'):
             result = self.box.execute(tool, {'path':'nonexistent'})
