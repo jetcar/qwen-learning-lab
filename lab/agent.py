@@ -201,6 +201,8 @@ def main():
     parser.add_argument('--workspace', default='.', help='Рабочая папка')
     parser.add_argument('--profile', choices=PROFILES, default='ask')
     parser.add_argument('--model', default=MODEL)
+    parser.add_argument('--test-runtime', choices=('stdlib', 'web'), default='stdlib',
+                        help='Предустановленная среда проверок: stdlib или web (FastAPI/httpx)')
     parser.add_argument('--allow-tool', action='append', choices=list(PROFILES['ask']), default=[],
                         help='Явно разрешить инструмент в этой сессии, в том числе без диалога')
     parser.add_argument('--require-tool', action='append', choices=list(PROFILES['ask']), default=[],
@@ -227,7 +229,7 @@ def main():
         parser.error('Рабочая папка должна быть каталогом')
     session = Path(os.environ.get('LOCALAPPDATA', str(Path.home() / '.local' / 'share'))) / 'qwen-agent' / 'sessions' / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8])
     session.mkdir(parents=True)
-    agent = Agent(ToolBox(root, session), TOOLS, session, args.profile, args.model,
+    agent = Agent(ToolBox(root, session, test_runtime=args.test_runtime), TOOLS, session, args.profile, args.model,
                   interactive=args.prompt is None and sys.stdin.isatty())
     for name in args.allow_tool:
         agent.policy[name] = 'allow'

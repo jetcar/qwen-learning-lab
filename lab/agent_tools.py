@@ -90,7 +90,8 @@ def _capture(argv, timeout):
 
 
 class ToolBox:
-    def __init__(self, root: Path, session_dir: Path):
+    def __init__(self, root: Path, session_dir: Path, test_runtime='stdlib'):
+        self.test_image = {'stdlib': 'python:3.12-alpine', 'web': 'qwen-test-web:1'}[test_runtime]
         self.root = Path(root).absolute()
         self.session_dir = Path(session_dir).absolute()
         for base in (self.root, self.session_dir):
@@ -320,7 +321,7 @@ class ToolBox:
                 ]
         if project is not None:
             argv.extend(["--mount", f"type=bind,src={project},dst=/project,readonly", "--workdir=/project"])
-        argv.extend(["python:3.12-alpine", "python", "-I", "-B", "/main.py"])
+        argv.extend([self.test_image if project is not None else "python:3.12-alpine", "python", "-I", "-B", "/main.py"])
         try:
             result = _capture(argv, 30)
         except KeyboardInterrupt:

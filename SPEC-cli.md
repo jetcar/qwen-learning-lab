@@ -46,3 +46,10 @@ Missing filesystem paths return `error_code: path_not_found` and a discovery hin
 They do not justify ending a required-action turn as blocked: the model should
 list existing directories and recover within its existing permissions and step
 budget. Exhausting that budget remains incomplete, never successful.
+
+`--test-runtime web` explicitly selects the locally built `qwen-test-web:1`
+image for run_tests only. Build with `docker build -t qwen-test-web:1 sandbox/web`.
+It provides FastAPI and httpx; other dependencies may still be missing. The
+default and run_python keep the standard-library image. Model tool arguments
+cannot select an image or install packages. Test isolation and network denial
+remain unchanged. Building the trusted image requires network access.

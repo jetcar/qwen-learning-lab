@@ -11,6 +11,20 @@ from lab.agent_tools import ToolBox, MAX_BYTES, _capture, _docker_executable
 
 
 class AgentToolsTests(unittest.TestCase):
+    @patch('lab.agent_tools._capture')
+    def test_web_runtime_applies_only_to_tests(self, capture):
+        self.box.test_image = 'qwen-test-web:1'
+        (self.root / 'test_web.py').write_text('import unittest\n')
+        capture.side_effect = lambda argv, timeout: self._test_receipt(argv)
+        self.box.execute('run_tests', {})
+        self.assertIn('qwen-test-web:1', capture.call_args.args[0])
+        self.assertIn('--network=none', capture.call_args.args[0])
+        capture.side_effect = None
+        capture.return_value = {'exit_code': 0, 'output': '1', 'truncated': False}
+        self.box.execute('run_python', {'code':'print(1)'})
+        self.assertIn('python:3.12-alpine', capture.call_args.args[0])
+        self.assertNotIn('qwen-test-web:1', capture.call_args.args[0])
+
     def test_missing_path_has_recovery_code(self):
         for tool in ('list_files', 'read_file'):
             result = self.box.execute(tool, {'path':'nonexistent'})
