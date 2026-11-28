@@ -6,6 +6,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
+qwen = "lab.agent:main"
 qwen-lab = "lab.evaluate:main"
 qwen-harness = "lab.harness:main"
 

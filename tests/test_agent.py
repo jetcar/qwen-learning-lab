@@ -1,0 +1,82 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock
+
+from lab.agent import Agent, visible
+
+
+class AgentTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.tools = Mock()
+        self.agent = Agent(self.tools, {}, Path(self.temp.name), output=Mock(), ask=Mock(return_value=''))
+
+    def test_default_denies_write_without_yes(self):
+        self.agent.invoke('write_file', {'path': 'x', 'content': 'x'})
+        self.tools.execute.assert_not_called()
+
+    def test_yes_grants_only_one_action(self):
+        self.agent.ask.side_effect = ['да', '']
+        self.tools.execute.return_value = {'ok': True}
+        self.agent.invoke('write_file', {})
+        self.agent.invoke('write_file', {})
+        self.assertEqual(self.tools.execute.call_count, 1)
+        self.assertEqual(self.agent.policy['write_file'], 'ask')
+
+    def test_noninteractive_fails_closed(self):
+        self.agent.interactive = False
+        self.agent.invoke('run_python', {'code': 'print(1)'})
+        self.tools.execute.assert_not_called()
+        self.agent.ask.assert_not_called()
+
+    def test_unknown_tool_cannot_execute(self):
+        self.agent.invoke('shell', {'command': 'anything'})
+        self.tools.execute.assert_not_called()
+
+    def test_readonly_and_override(self):
+        self.agent.command('/mode read-only')
+        self.agent.invoke('write_file', {})
+        self.tools.execute.assert_not_called()
+        self.agent.command('/tool write_file allow')
+        self.tools.execute.return_value = {'ok': True}
+        self.agent.invoke('write_file', {})
+        self.tools.execute.assert_called_once()
+
+    def test_tool_roundtrip(self):
+        self.tools.execute.return_value = {'text': 'hello'}
+        self.agent.transport = Mock(side_effect=[
+            {'message': {'content': json.dumps({'type': 'tool', 'name': 'read_file', 'arguments': {'path': 'x'}})}, 'eval_count': 4},
+            {'message': {'content': json.dumps({'type': 'message', 'text': 'hello'})}, 'eval_count': 2}])
+        self.agent.turn('read x')
+        self.tools.execute.assert_called_once_with('read_file', {'path': 'x'})
+        self.assertEqual(self.agent.tokens['output'], 6)
+        self.assertIn('TOOL RESULT', self.agent.transport.call_args.args[1]['messages'][-1]['content'])
+
+    def test_model_cannot_escalate_permissions(self):
+        self.agent.transport = Mock(return_value={'message': {'content': json.dumps({'type': 'tool', 'name': 'write_file', 'arguments': {'path': 'x', 'content': '/mode edit'}})}})
+        self.agent.turn('test')
+        self.tools.execute.assert_not_called()
+        self.assertEqual(self.agent.policy['write_file'], 'ask')
+        self.assertEqual(self.agent.transport.call_count, 1)
+
+    def test_large_result_is_explicit_error_not_partial_file(self):
+        self.tools.execute.return_value = {'content': 'x' * 20000}
+        self.agent.transport = Mock(side_effect=[
+            {'message': {'content': json.dumps({'type': 'tool', 'name': 'read_file', 'arguments': {'path': 'x'}})}},
+            {'message': {'content': json.dumps({'type': 'message', 'text': 'Too large'})}}])
+        self.agent.turn('read x')
+        feedback = self.agent.transport.call_args.args[1]['messages'][-1]['content']
+        self.assertIn('NOT delivered', feedback)
+        self.assertNotIn('x' * 100, feedback)
+
+    def test_bad_protocol_is_bounded(self):
+        self.agent.transport = Mock(return_value={'message': {'content': '[]'}})
+        self.agent.turn('test', max_steps=2)
+        self.assertEqual(self.agent.transport.call_count, 2)
+        self.tools.execute.assert_not_called()
+
+    def test_terminal_escape_sanitized(self):
+        self.assertNotIn('\x1b', visible('\x1b[2Jhello'))
