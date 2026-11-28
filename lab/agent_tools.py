@@ -90,8 +90,8 @@ def _capture(argv, timeout):
 
 
 class ToolBox:
-    def __init__(self, root: Path, session_dir: Path, test_runtime='stdlib'):
-        self.test_image = {'stdlib': 'python:3.12-alpine', 'web': 'qwen-test-web:1'}[test_runtime]
+    def __init__(self, root: Path, session_dir: Path, test_runtime='stdlib', protected_paths=()):
+        self.test_image = {'stdlib': 'python:3.12-alpine', 'web': 'qwen-test-web:2'}[test_runtime]
         self.root = Path(root).absolute()
         self.session_dir = Path(session_dir).absolute()
         for base in (self.root, self.session_dir):
@@ -101,6 +101,7 @@ class ToolBox:
         if not self.root.is_dir():
             raise ValueError("Workspace must be an existing directory")
         self.session_dir.mkdir(parents=True, exist_ok=True)
+        self.protected_paths = tuple(self._path(p) for p in protected_paths)
 
     def _path(self, value):
         if not isinstance(value, str) or not value or len(value) > 1024:
@@ -165,6 +166,8 @@ class ToolBox:
                     raise ValueError("File exceeds 64 KiB limit")
                 return {"ok": True, "content": data.decode("utf-8")}
             content = args["content"]
+            if any(path == protected or path.is_relative_to(protected) for protected in self.protected_paths):
+                raise ValueError('Permission denied: path is protected by the CLI owner')
             data = self._text(content)
             if path.exists() and (not path.is_file() or path.stat().st_size > MAX_BYTES):
                 raise ValueError("Existing target must be a regular file up to 64 KiB")
