@@ -11,6 +11,16 @@ from lab.agent_tools import ToolBox, MAX_BYTES, _capture, _docker_executable
 
 
 class AgentToolsTests(unittest.TestCase):
+    def test_invalid_python_write_preserves_existing_file(self):
+        target = self.root / 'module.py'
+        target.write_text('value = 1\n')
+        result = self.box.execute('write_file', {'path':'module.py', 'content':"value = 'line\nbreak'"})
+        self.assertFalse(result['ok'])
+        self.assertIn('syntax rejected', result['error'])
+        self.assertEqual(target.read_text(), 'value = 1\n')
+        self.assertEqual(list(self.session.glob('backup-*')), [])
+        self.assertTrue(self.box.execute('write_file', {'path':'module.py', 'content':'value = chr(10)'})['ok'])
+
     def test_protected_reference_is_readable_but_never_writable(self):
         (self.root / 'reference').mkdir()
         original = self.root / 'reference' / 'requirements.txt'

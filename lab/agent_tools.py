@@ -9,6 +9,7 @@ import threading
 import tempfile
 import shutil
 import uuid
+import ast
 
 MAX_BYTES = 64 * 1024
 MAX_OUTPUT = 16 * 1024
@@ -173,6 +174,12 @@ class ToolBox:
             if any(path == protected or path.is_relative_to(protected) for protected in self.protected_paths):
                 raise ValueError('Permission denied: path is protected by the CLI owner')
             data = self._text(content)
+            if path.suffix.lower() == '.py':
+                try:
+                    ast.parse(content)
+                except SyntaxError as exc:
+                    return {'ok': False, 'error': f'Python syntax rejected before writing: {exc.msg}, line {exc.lineno}, column {exc.offset}. File unchanged.',
+                            'recovery': 'Correct the source before retrying. For a newline inside a quoted string use an escaped backslash-n in Python source (double-escaped in JSON), or chr(10). Do not repeat identical content.'}
             if path.exists() and (not path.is_file() or path.stat().st_size > MAX_BYTES):
                 raise ValueError("Existing target must be a regular file up to 64 KiB")
             backup = None

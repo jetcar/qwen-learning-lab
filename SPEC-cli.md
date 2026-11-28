@@ -67,3 +67,8 @@ location. No-op writes are skipped. Newer differing content is refused; both
 versions are retained and restored bytes verified. This recovers a preimage,
 not proof that the preimage is the canonical upstream version. Journals remain
 private; recovery does not expose arbitrary session files to the model.
+
+Python writes are parsed before modifying the destination. Syntax errors return
+line/column feedback and preserve the previous file. Parsing does not execute
+model code and is not a substitute for isolated tests. The host Python grammar
+is used, so compatibility with the sandbox version still requires testing.
