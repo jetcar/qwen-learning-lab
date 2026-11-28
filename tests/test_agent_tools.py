@@ -243,6 +243,24 @@ class AgentToolsTests(unittest.TestCase):
         self.assertFalse((snapshot / "history").exists())
 
     @patch("lab.agent_tools._capture")
+    def test_run_tests_adds_discovery_parent_for_sibling_test_package_imports(self, capture):
+        (self.root / "checks" / "tests").mkdir(parents=True)
+        (self.root / "checks" / "tests" / "__init__.py").write_text("")
+        (self.root / "checks" / "tests" / "test_helper.py").write_text("VALUE = 1\n")
+        (self.root / "checks" / "tests" / "test_contract.py").write_text(
+            "from tests.test_helper import VALUE\n"
+        )
+        (self.root / "candidate").mkdir()
+        capture.side_effect = lambda argv, timeout: self._test_receipt(argv)
+        result = ToolBox(self.root, self.session, test_python_path=["candidate"]).execute(
+            "run_tests",
+            {"start_dir": "checks/tests", "pattern": "test_contract.py"},
+        )
+        self.assertTrue(result["ok"])
+        generated = next(self.session.glob("python-*/main.py")).read_text()
+        self.assertIn("sys.path[:0] = ['/project', '/project/checks', '/project/candidate']", generated)
+
+    @patch("lab.agent_tools._capture")
     def test_timeout_stops_exact_container_without_removing(self, capture):
         capture.side_effect = [subprocess.TimeoutExpired("docker", 30), {"exit_code": 0, "output": "", "truncated": False}]
         result = self.box.execute("run_python", {"code": "while True: pass"})

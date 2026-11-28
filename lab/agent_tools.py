@@ -286,11 +286,16 @@ class ToolBox:
         relative_start = start.relative_to(self.root).as_posix()
         if not (project / relative_start).is_dir():
             raise ValueError("Test start_dir contains no included Python files")
+        discovery_parent = ("." if relative_start == "."
+                            else start.parent.relative_to(self.root).as_posix())
+        discovery_import = ("/project" if discovery_parent == "."
+                            else "/project/" + discovery_parent)
+        test_import_paths = list(dict.fromkeys(["/project", discovery_import, *import_paths]))
         nonce = uuid.uuid4().hex
         marker = "QWEN_TEST_RECEIPT_" + nonce + ":"
         code = (
             "import sys, unittest, json\n"
-            f"sys.path[:0] = {['/project', *import_paths]!r}\n"
+            f"sys.path[:0] = {test_import_paths!r}\n"
             f"suite = unittest.defaultTestLoader.discover({relative_start!r}, pattern={pattern!r})\n"
             "result = unittest.TextTestRunner(verbosity=2).run(suite)\n"
             f"print({marker!r} + json.dumps({{'tests_run': result.testsRun, 'skipped': len(result.skipped), 'successful': result.wasSuccessful()}}), flush=True)\n"
