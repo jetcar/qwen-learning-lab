@@ -92,7 +92,7 @@ def _capture(argv, timeout):
 
 class ToolBox:
     def __init__(self, root: Path, session_dir: Path, test_runtime='stdlib', protected_paths=()):
-        self.test_image = {'stdlib': 'python:3.12-alpine', 'web': 'qwen-test-web:2'}[test_runtime]
+        self.test_image = {'stdlib': 'python:3.12-alpine', 'web': 'qwen-test-web:3'}[test_runtime]
         self.root = Path(root).absolute()
         self.session_dir = Path(session_dir).absolute()
         for base in (self.root, self.session_dir):
