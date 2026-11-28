@@ -145,8 +145,23 @@ def main():
     parser.add_argument('--workspace', default='.', help='Рабочая папка')
     parser.add_argument('--profile', choices=PROFILES, default='ask')
     parser.add_argument('--model', default=MODEL)
-    parser.add_argument('--prompt', help='Один запрос; подтверждения не запрашиваются, действия ask отклоняются')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--prompt', help='Один запрос; подтверждения не запрашиваются, действия ask отклоняются')
+    mode.add_argument('--task', help='Доверенный task.json: пакетный режим с тестами и лимитом попыток')
+    parser.add_argument('--run-dir', help='Checkpoint пакетного режима --task')
     args = parser.parse_args()
+    if args.run_dir and not args.task:
+        parser.error('--run-dir используется только вместе с --task')
+    if args.task:
+        from .harness import execute
+        try:
+            state, directory = execute(args.task, args.run_dir)
+        except (OSError, ValueError, RuntimeError) as exc:
+            parser.exit(2, str(exc) + '\n')
+        print(json.dumps({'cli': 'qwen', 'mode': 'task', 'status': state['status'],
+                          'run_dir': str(directory), 'attempts': len(state['attempts']),
+                          'input_tokens': state['input_tokens'], 'output_tokens': state['output_tokens']}))
+        raise SystemExit(0 if state['status'] == 'passed' else 2)
     root = Path(args.workspace).resolve(strict=True)
     if not root.is_dir():
         parser.error('Рабочая папка должна быть каталогом')

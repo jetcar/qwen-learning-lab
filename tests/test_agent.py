@@ -2,12 +2,21 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from lab.agent import Agent, visible
 
 
 class AgentTests(unittest.TestCase):
+    def test_task_cli_dispatches_existing_harness_and_status(self):
+        from lab.agent import main
+        state = {'status': 'needs_teacher', 'attempts': [1, 2], 'input_tokens': 10, 'output_tokens': 4}
+        with patch('sys.argv', ['qwen', '--task', 'task.json', '--run-dir', 'run']), patch('lab.harness.execute', return_value=(state, Path('run'))) as execute, patch('builtins.print'):
+            with self.assertRaises(SystemExit) as result:
+                main()
+        self.assertEqual(result.exception.code, 2)
+        execute.assert_called_once_with('task.json', 'run')
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
