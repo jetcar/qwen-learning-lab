@@ -77,3 +77,9 @@ Each model request advertises only currently callable tools. Denied tools and
 noninteractive ask-only tools are omitted; interactive ask tools remain visible.
 Permission changes refresh the next request. Controller checks still reject any
 unavailable tool even if the model invents its name or recalls it from history.
+
+Repeat `--test-python-path candidate` to supply default relative import roots
+for run_tests when the model omits python_path. Roots must exist within the
+workspace and obey the same snapshot limits and path checks. An explicitly
+provided python_path overrides defaults, including an empty list. No host
+interpreter path or additional filesystem access is granted.

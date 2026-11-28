@@ -11,6 +11,25 @@ from lab.agent_tools import ToolBox, MAX_BYTES, _capture, _docker_executable
 
 
 class AgentToolsTests(unittest.TestCase):
+    @patch('lab.agent_tools._capture')
+    def test_default_import_roots_are_snapshotted_and_can_be_overridden(self, capture):
+        (self.root/'candidate').mkdir()
+        (self.root/'candidate/app.py').write_text('value=1')
+        (self.root/'checks').mkdir()
+        (self.root/'checks/test_app.py').write_text('import unittest\n')
+        box = ToolBox(self.root, self.session, test_python_path=['candidate'])
+        capture.side_effect = lambda argv, timeout: self._test_receipt(argv)
+        self.assertTrue(box.execute('run_tests', {'start_dir':'checks'})['ok'])
+        self.assertIn("'/project/candidate'", next(self.session.glob('python-*/main.py')).read_text())
+        self.assertTrue(next(self.session.glob('tests-*/project/candidate/app.py')).is_file())
+        with self.assertRaises(ValueError):
+            ToolBox(self.root, self.session, test_python_path=['../outside'])
+        other = ToolBox(self.root, self.session/'override', test_python_path=['candidate'])
+        capture.side_effect = None
+        capture.return_value = {'exit_code':1,'output':'no receipt','truncated':False}
+        other.execute('run_tests', {'start_dir':'checks', 'python_path':[]})
+        self.assertNotIn('/project/candidate', next(other.session_dir.glob('python-*/main.py')).read_text())
+
     def test_invalid_python_write_preserves_existing_file(self):
         target = self.root / 'module.py'
         target.write_text('value = 1\n')

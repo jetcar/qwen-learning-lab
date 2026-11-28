@@ -92,7 +92,7 @@ def _capture(argv, timeout):
 
 
 class ToolBox:
-    def __init__(self, root: Path, session_dir: Path, test_runtime='stdlib', protected_paths=()):
+    def __init__(self, root: Path, session_dir: Path, test_runtime='stdlib', protected_paths=(), test_python_path=()):
         self.test_image = {'stdlib': 'python:3.12-alpine', 'web': 'qwen-test-web:4'}[test_runtime]
         self.root = Path(root).absolute()
         self.session_dir = Path(session_dir).absolute()
@@ -104,6 +104,12 @@ class ToolBox:
             raise ValueError("Workspace must be an existing directory")
         self.session_dir.mkdir(parents=True, exist_ok=True)
         self.protected_paths = tuple(self._path(p) for p in protected_paths)
+        self.test_python_path = list(test_python_path)
+        if len(self.test_python_path) > 8:
+            raise ValueError('At most 8 default test import directories are permitted')
+        for entry in self.test_python_path:
+            if not self._path(entry).is_dir():
+                raise ValueError('Default test import directories must exist inside workspace')
 
     def _path(self, value):
         if not isinstance(value, str) or not value or len(value) > 1024:
@@ -214,7 +220,7 @@ class ToolBox:
         start = self._path(args.get("start_dir", "."))
         if not start.is_dir():
             raise ValueError("Test start_dir must be an existing directory")
-        import_dirs = args.get("python_path", [])
+        import_dirs = args.get("python_path", self.test_python_path)
         if not isinstance(import_dirs, list) or len(import_dirs) > 8:
             raise ValueError("python_path must be a list of up to 8 relative directories")
         import_paths = []
