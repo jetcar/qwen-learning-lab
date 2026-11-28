@@ -224,7 +224,7 @@ class AgentToolsTests(unittest.TestCase):
             self.assertFalse(self.box.execute("run_tests", args)["ok"])
         for index in range(201):
             (self.root / f"module_{index}.py").write_text("pass\n")
-        self.assertIn("200 Python files", self.box.execute("run_tests", {})["error"])
+        self.assertIn("200 Python/HTML files", self.box.execute("run_tests", {})["error"])
         capture.assert_not_called()
 
     @patch("lab.agent_tools._capture")
@@ -259,6 +259,23 @@ class AgentToolsTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         generated = next(self.session.glob("python-*/main.py")).read_text()
         self.assertIn("sys.path[:0] = ['/project', '/project/checks', '/project/candidate']", generated)
+
+    @patch("lab.agent_tools._capture")
+    def test_snapshot_preserves_html_but_excludes_private_and_other_files(self, capture):
+        (self.root / "test_template.py").write_text("pass\n")
+        (self.root / "templates").mkdir()
+        (self.root / "templates/login.html").write_text("<h1>Sign in</h1>")
+        (self.root / ".secrets").mkdir()
+        (self.root / ".secrets/private.html").write_text("private")
+        (self.root / "data.db").write_bytes(b"private")
+        capture.side_effect = lambda argv, timeout: self._test_receipt(argv)
+        result = self.box.execute("run_tests", {})
+        self.assertTrue(result["ok"])
+        snapshot = next(self.session.glob("tests-*/project"))
+        self.assertEqual((snapshot / "templates/login.html").read_text(), "<h1>Sign in</h1>")
+        self.assertFalse((snapshot / ".secrets/private.html").exists())
+        self.assertFalse((snapshot / "data.db").exists())
+        self.assertEqual(result["snapshot_files"], 2)
 
     @patch("lab.agent_tools._capture")
     def test_timeout_stops_exact_container_without_removing(self, capture):

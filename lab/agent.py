@@ -153,7 +153,7 @@ class Agent:
             result = self.invoke(action['name'], action['arguments'])
             if isinstance(result, dict) and result.get('ok') is True:
                 successful.add(action['name'])
-                if action['name'] in ('write_file', 'restore_file') and str(action['arguments'].get('path', '')).endswith('.py'):
+                if action['name'] in ('write_file', 'restore_file') and str(action['arguments'].get('path', '')).lower().endswith(('.py', '.html')):
                     successful.discard('run_tests')
             elif isinstance(result, dict) and result.get('error'):
                 successful.discard(action['name'])

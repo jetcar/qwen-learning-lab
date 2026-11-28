@@ -29,7 +29,7 @@ passes. `python -m unittest discover -s tests -v` is the regression command.
 
 Task execution can require evidence: repeat `--require-tool write_file
 --require-tool run_tests` alongside `--prompt`. Required tools must return
-`ok: true` before a final message is accepted. Python writes invalidate earlier
+`ok: true` before a final message is accepted. Python and HTML writes invalidate earlier
 test success. Unsupported completion or blocker claims receive bounded corrective
 feedback; a missing progress file is recoverable when writes are allowed.
 `CLI_RESULT` records completed, incomplete, blocked or denied, successful/missing
@@ -39,7 +39,9 @@ Permissions remain authoritative; shorthand tool JSON is normalized before the
 same permission and argument checks. No new tool permissions are inferred.
 
 Docker mounts a retained temporary staging copy of the already filtered snapshot,
-avoiding Desktop session-directory mount failures. The session records its path;
+including Python files and HTML templates within the selected roots. Both count
+toward the shared 200-file and 8-MiB limits; private paths remain excluded.
+This avoids Desktop session-directory mount failures. The session records its path;
 neither staging nor evidence is automatically deleted.
 
 Missing filesystem paths return `error_code: path_not_found` and a discovery hint.

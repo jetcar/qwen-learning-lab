@@ -263,7 +263,7 @@ class ToolBox:
                 visited += 1
                 if visited > 5000:
                     raise ValueError("Project snapshot traversal exceeds 5000 entries")
-                if not name.endswith(".py"):
+                if Path(name).suffix.lower() not in {".py", ".html"}:
                     continue
                 relative = (Path(directory) / name).relative_to(self.root)
                 try:
@@ -274,7 +274,7 @@ class ToolBox:
                     continue
                 count += 1
                 if count > 200:
-                    raise ValueError("Project snapshot exceeds 200 Python files")
+                    raise ValueError("Project snapshot exceeds 200 Python/HTML files")
                 with source.open("rb") as stream:
                     data = stream.read(8 * 1024 * 1024 - total + 1)
                 total += len(data)
