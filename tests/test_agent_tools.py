@@ -1,7 +1,9 @@
 from pathlib import Path
 import os
 import json
+import hashlib
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -11,6 +13,136 @@ from lab.agent_tools import ToolBox, MAX_BYTES, _capture, _docker_executable
 
 
 class AgentToolsTests(unittest.TestCase):
+    def test_git_source_root_must_exist(self):
+        with self.assertRaisesRegex(ValueError, "Git source root must be an existing directory"):
+            ToolBox(self.root, self.session, git_source_root=self.root / 'missing')
+        with self.assertRaisesRegex(ValueError, "Git source root must be an absolute path"):
+            ToolBox(self.root, self.session, git_source_root='relative-source')
+
+    @unittest.skipUnless(shutil.which('git'), "Git unavailable")
+    def test_explicit_git_source_restores_only_into_workspace_target(self):
+        source_root = Path(self.temp.name) / 'source-repo'
+        (source_root / 'candidate').mkdir(parents=True)
+        source = source_root / 'candidate' / 'module.py'
+        source.write_text("value = 'trusted source'\n")
+        git = shutil.which('git')
+        subprocess.run([git, '-C', str(source_root), 'init', '-q'], check=True, capture_output=True)
+        subprocess.run([git, '-C', str(source_root), 'add', '--', 'candidate/module.py'],
+                       check=True, capture_output=True)
+        subprocess.run([git, '-C', str(source_root), '-c', 'user.name=Harness Test',
+                        '-c', 'user.email=harness@example.invalid', 'commit', '-qm', 'source version'],
+                       check=True, capture_output=True)
+        commit = subprocess.run([git, '-C', str(source_root), 'rev-parse', 'HEAD'], check=True,
+                                capture_output=True, text=True).stdout.strip()
+
+        (self.root / 'candidate').mkdir()
+        target = self.root / 'candidate' / 'module.py'
+        target.write_text("value = 'current workspace copy'\n")
+        box = ToolBox(self.root, self.session, git_source_root=source_root)
+        history = box.execute('git_file_history', {'path': 'candidate/module.py'})
+        self.assertTrue(history['ok'], history)
+        self.assertEqual(history['commits'][0]['commit'], commit)
+        restored = box.execute('restore_git_file', {
+            'path': 'candidate/module.py', 'commit': commit,
+            'expected_current_sha256': history['current_sha256'],
+        })
+        self.assertTrue(restored['ok'], restored)
+        self.assertEqual(target.read_text(), "value = 'trusted source'\n")
+        self.assertEqual(Path(restored['backup']).read_text(), "value = 'current workspace copy'\n")
+        self.assertEqual(source.read_text(), "value = 'trusted source'\n")
+
+    @unittest.skipUnless(shutil.which('git'), "Git unavailable")
+    def test_git_file_history_reads_and_restores_one_exact_candidate_file(self):
+        repo = self.root
+        (repo / 'candidate').mkdir()
+        target = repo / 'candidate' / 'assemble_login.py'
+        other = repo / 'candidate' / 'unrelated.py'
+        original = b"def assemble_login():\n    return 'original'\n"
+        target.write_bytes(original)
+        other.write_text("value = 'committed'\n")
+        git = shutil.which('git')
+        subprocess.run([git, '-C', str(repo), 'init', '-q'], check=True, capture_output=True)
+        subprocess.run([git, '-C', str(repo), 'add', '--', 'candidate/assemble_login.py', 'candidate/unrelated.py'],
+                       check=True, capture_output=True)
+        subprocess.run([git, '-C', str(repo), '-c', 'user.name=Harness Test',
+                        '-c', 'user.email=harness@example.invalid', 'commit', '-qm', 'baseline sources'],
+                       check=True, capture_output=True)
+        commit = subprocess.run([git, '-C', str(repo), 'rev-parse', 'HEAD'], check=True,
+                                capture_output=True, text=True).stdout.strip()
+        other.write_text("value = 'unrelated committed change'\n")
+        subprocess.run([git, '-C', str(repo), 'add', '--', 'candidate/unrelated.py'],
+                       check=True, capture_output=True)
+        subprocess.run([git, '-C', str(repo), '-c', 'user.name=Harness Test',
+                        '-c', 'user.email=harness@example.invalid', 'commit', '-qm', 'unrelated change'],
+                       check=True, capture_output=True)
+        unrelated_commit = subprocess.run([git, '-C', str(repo), 'rev-parse', 'HEAD'], check=True,
+                                          capture_output=True, text=True).stdout.strip()
+        target.write_bytes(b"# erroneous replacement\n")
+        other.write_text("value = 'uncommitted unrelated change'\n")
+
+        history = self.box.execute('git_file_history', {'path': 'candidate/assemble_login.py'})
+        self.assertTrue(history['ok'], history)
+        self.assertTrue(history['tracked'])
+        self.assertEqual(history['commits'][0]['commit'], commit)
+        self.assertIn('candidate/assemble_login.py', history['worktree_status'])
+        self.assertEqual(history['current_sha256'], hashlib.sha256(target.read_bytes()).hexdigest())
+
+        source = self.box.execute('read_git_file', {'path': 'candidate/assemble_login.py', 'commit': commit})
+        self.assertTrue(source['ok'], source)
+        self.assertEqual(source['content'].encode(), original)
+        self.assertEqual(source['sha256'], hashlib.sha256(original).hexdigest())
+        unrelated_version = self.box.execute('read_git_file', {
+            'path': 'candidate/assemble_login.py', 'commit': unrelated_commit,
+        })
+        self.assertFalse(unrelated_version['ok'])
+        self.assertIn("not in the selected file's Git history", unrelated_version['error'])
+
+        restored = self.box.execute('restore_git_file', {
+            'path': 'candidate/assemble_login.py', 'commit': commit,
+            'expected_current_sha256': history['current_sha256'],
+        })
+        self.assertTrue(restored['ok'], restored)
+        self.assertTrue(restored['verified'])
+        self.assertEqual(target.read_bytes(), original)
+        self.assertEqual(Path(restored['backup']).read_bytes(), b"# erroneous replacement\n")
+        provenance = json.loads(Path(restored['backup_manifest']).read_text())
+        self.assertEqual(provenance['path'], 'candidate/assemble_login.py')
+        self.assertEqual(provenance['restored_commit'], commit)
+        self.assertEqual(other.read_text(), "value = 'uncommitted unrelated change'\n")
+        status = subprocess.run([git, '-C', str(repo), 'status', '--short'], check=True,
+                                capture_output=True, text=True).stdout
+        self.assertIn('candidate/unrelated.py', status)
+        self.assertNotIn('candidate/assemble_login.py', status)
+
+    @unittest.skipUnless(shutil.which('git'), "Git unavailable")
+    def test_git_restore_rejects_stale_inspection_and_non_candidate_paths(self):
+        repo = self.root
+        (repo / 'candidate').mkdir()
+        target = repo / 'candidate' / 'source.py'
+        target.write_text("value = 'original'\n")
+        git = shutil.which('git')
+        subprocess.run([git, '-C', str(repo), 'init', '-q'], check=True, capture_output=True)
+        subprocess.run([git, '-C', str(repo), 'add', '--', 'candidate/source.py'], check=True, capture_output=True)
+        subprocess.run([git, '-C', str(repo), '-c', 'user.name=Harness Test',
+                        '-c', 'user.email=harness@example.invalid', 'commit', '-qm', 'baseline'],
+                       check=True, capture_output=True)
+        commit = subprocess.run([git, '-C', str(repo), 'rev-parse', 'HEAD'], check=True,
+                                capture_output=True, text=True).stdout.strip()
+        history = self.box.execute('git_file_history', {'path': 'candidate/source.py'})
+        target.write_text("value = 'changed after inspection'\n")
+        before = target.read_bytes()
+        stale = self.box.execute('restore_git_file', {
+            'path': 'candidate/source.py', 'commit': commit,
+            'expected_current_sha256': history['current_sha256'],
+        })
+        self.assertFalse(stale['ok'])
+        self.assertIn('changed after inspection', stale['error'])
+        self.assertEqual(target.read_bytes(), before)
+        self.assertFalse(self.box.execute('git_file_history', {'path': 'reference/secret.py'})['ok'])
+        self.assertFalse(self.box.execute('read_git_file', {
+            'path': 'candidate/source.py', 'commit': '../HEAD',
+        })['ok'])
+
     @patch('lab.agent_tools._capture')
     def test_default_import_roots_are_snapshotted_and_can_be_overridden(self, capture):
         (self.root/'candidate').mkdir()

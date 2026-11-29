@@ -10,11 +10,16 @@ import tempfile
 import shutil
 import uuid
 import ast
+import hashlib
+import datetime
 
 MAX_BYTES = 64 * 1024
 MAX_OUTPUT = 16 * 1024
 TOOLS = {
     "restore_file": "Undo the latest recorded CLI overwrite using its saved backup, including protected files. Refuses newer changes. Args: {path: relative file}. No replacement content accepted.",
+    "git_file_history": "Read-only Git history for one candidate/*.py file. Returns up to 20 commits, tracked status, worktree status, and current SHA-256. Args: {path: relative file}.",
+    "read_git_file": "Read one exact committed version of a candidate/*.py file from Git. Commit must be a full hash returned by git_file_history. Args: {path: relative file, commit: full hash}.",
+    "restore_git_file": "Restore one candidate/*.py file from an exact Git commit, only if its current SHA-256 still matches the inspected value. Saves current bytes and provenance in the session before atomic replacement. Args: {path: relative file, commit: full hash, expected_current_sha256: hash}.",
     "list_files": "List up to 200 immediate visible entries. Args: {path?: relative directory, default '.'}.",
     "read_file": "Read a UTF-8 file up to 64 KiB. Args: {path: relative file}.",
     "write_file": "Write up to 64 KiB of UTF-8, backing up an existing file. Args: {path: relative file, content: string}.",
@@ -57,6 +62,45 @@ def _docker_executable(root):
     raise ValueError("Docker executable was not found on absolute PATH entries outside the workspace")
 
 
+def _git_executable(root):
+    """Resolve Git from absolute PATH entries, never from the workspace."""
+    root = root.resolve()
+    for directory in os.get_exec_path():
+        base = Path(directory)
+        if not base.is_absolute():
+            continue
+        names = ("git.exe", "git.cmd", "git.bat") if os.name == "nt" else ("git",)
+        for name in names:
+            candidate = base / name
+            if candidate.resolve().is_relative_to(root):
+                continue
+            try:
+                if any(_linked(part) for part in (candidate, *candidate.parents)):
+                    continue
+                if candidate.is_file() and os.access(candidate, os.X_OK):
+                    return str(candidate)
+            except OSError:
+                continue
+    raise ValueError("Git executable was not found on absolute PATH entries outside the workspace")
+
+
+def _git_process(root, arguments, timeout=5):
+    """Run a fixed Git subcommand without shell, pagers, hooks, or user config."""
+    git = _git_executable(root)
+    env = {key: value for key, value in os.environ.items()
+           if key.upper() in {"PATH", "SYSTEMROOT", "WINDIR", "HOME", "USERPROFILE", "TEMP", "TMP"}}
+    env.update({"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
+                "GIT_TERMINAL_PROMPT": "0", "GIT_PAGER": "cat", "GIT_OPTIONAL_LOCKS": "0"})
+    argv = [git, "--no-pager", "--no-replace-objects", "-C", str(root),
+            "-c", "core.fsmonitor=false", *arguments]
+    result = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            timeout=timeout, check=False, env=env)
+    if result.returncode:
+        message = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ValueError((message or "Git operation failed")[:1000])
+    return result.stdout
+
+
 def _capture(argv, timeout):
     """Drain output continuously, retaining only a bounded prefix."""
     process = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -92,16 +136,28 @@ def _capture(argv, timeout):
 
 
 class ToolBox:
-    def __init__(self, root: Path, session_dir: Path, test_runtime='stdlib', protected_paths=(), test_python_path=()):
+    def __init__(self, root: Path, session_dir: Path, test_runtime='stdlib', protected_paths=(),
+                 test_python_path=(), git_source_root=None):
         self.test_image = {'stdlib': 'python:3.12-alpine', 'web': 'qwen-test-web:5'}[test_runtime]
         self.root = Path(root).absolute()
         self.session_dir = Path(session_dir).absolute()
-        for base in (self.root, self.session_dir):
+        if git_source_root and not Path(git_source_root).is_absolute():
+            raise ValueError("Git source root must be an absolute path")
+        configured_git_root = Path(git_source_root) if git_source_root else self.root
+        if not configured_git_root.is_dir():
+            raise ValueError("Git source root must be an existing directory")
+        for part in (configured_git_root, *configured_git_root.parents):
+            if part.exists() and _linked(part):
+                raise ValueError("Git source path cannot contain links or junctions")
+        self.git_root = configured_git_root.resolve(strict=True)
+        for base in (self.root, self.session_dir, self.git_root):
             for part in (base, *base.parents):
                 if part.exists() and _linked(part):
                     raise ValueError("Workspace and session paths cannot contain links or junctions")
         if not self.root.is_dir():
             raise ValueError("Workspace must be an existing directory")
+        if not self.git_root.is_dir():
+            raise ValueError("Git source root must be an existing directory")
         self.session_dir.mkdir(parents=True, exist_ok=True)
         self.protected_paths = tuple(self._path(p) for p in protected_paths)
         self.test_python_path = list(test_python_path)
@@ -143,12 +199,25 @@ class ToolBox:
         try:
             if name not in TOOLS or not isinstance(args, dict):
                 raise ValueError("Unknown tool or invalid arguments")
-            allowed = {"restore_file": {"path"}, "list_files": {"path"}, "read_file": {"path"}, "write_file": {"path", "content"}, "run_python": {"code"}, "run_tests": {"start_dir", "pattern", "python_path"}}[name]
+            allowed = {
+                "restore_file": {"path"}, "git_file_history": {"path"},
+                "read_git_file": {"path", "commit"},
+                "restore_git_file": {"path", "commit", "expected_current_sha256"},
+                "list_files": {"path"}, "read_file": {"path"},
+                "write_file": {"path", "content"}, "run_python": {"code"},
+                "run_tests": {"start_dir", "pattern", "python_path"},
+            }[name]
             if set(args) - allowed:
                 raise ValueError("Unexpected tool arguments")
             if name == 'restore_file':
                 from .agent_recovery import restore
                 return restore(self, args['path'])
+            if name == "git_file_history":
+                return self._git_file_history(args["path"])
+            if name == "read_git_file":
+                return self._read_git_file(args["path"], args["commit"])
+            if name == "restore_git_file":
+                return self._restore_git_file(args["path"], args["commit"], args["expected_current_sha256"])
             if name == "run_python":
                 return self._run_python(args["code"])
             if name == "run_tests":
@@ -206,6 +275,145 @@ class ToolBox:
                 result['error_code'] = 'path_not_found'
                 result['recovery'] = 'Use list_files starting at . and discover existing paths. Do not guess paths or ask the user to locate project files.'
             return result
+
+    def _git_candidate_file(self, value):
+        path = self._path(value)
+        candidate_root = self.root / "candidate"
+        try:
+            path.relative_to(candidate_root)
+        except ValueError as exc:
+            raise ValueError("Git recovery is restricted to candidate/*.py files") from exc
+        if path.suffix.lower() != ".py":
+            raise ValueError("Git recovery is restricted to candidate/*.py files")
+        return path
+
+    def _git_repository_root(self):
+        raw = _git_process(self.git_root, ["rev-parse", "--show-toplevel"]).decode("utf-8", errors="strict").strip()
+        actual = Path(raw).resolve(strict=True)
+        if actual != self.git_root.resolve(strict=True):
+            raise ValueError("Git top-level does not match the configured Git source root")
+        for option in ("--absolute-git-dir", "--git-common-dir"):
+            value = _git_process(self.git_root, ["rev-parse", option]).decode("utf-8", errors="strict").strip()
+            location = Path(value)
+            if not location.is_absolute():
+                location = self.git_root / location
+            location = location.resolve(strict=True)
+            if not location.is_relative_to(self.git_root.resolve(strict=True)):
+                raise ValueError("Git metadata must remain inside the configured Git source root")
+        return actual
+
+    @staticmethod
+    def _git_commit(value):
+        if not isinstance(value, str) or not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", value):
+            raise ValueError("Commit must be a full hexadecimal hash returned by git_file_history")
+        return value
+
+    def _git_history(self, relative):
+        output = _git_process(self.git_root, ["log", "--follow", "--format=%H%x09%cs", "-n", "20", "--",
+                                              relative.as_posix()])
+        commits = []
+        for line in output.decode("utf-8", errors="strict").splitlines():
+            pieces = line.split("\t", 1)
+            if len(pieces) == 2 and re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", pieces[0]):
+                commits.append({"commit": pieces[0], "date": pieces[1]})
+        return commits
+
+    def _git_blob(self, relative, commit):
+        commit = self._git_commit(commit)
+        if commit not in {entry["commit"] for entry in self._git_history(relative)}:
+            raise ValueError("Commit is not in the selected file's Git history")
+        spec = f"{commit}:{relative.as_posix()}"
+        kind = _git_process(self.git_root, ["cat-file", "-t", spec]).decode("ascii", errors="strict").strip()
+        if kind != "blob":
+            raise ValueError("The selected Git object is not a file blob")
+        size_text = _git_process(self.git_root, ["cat-file", "-s", spec]).decode("ascii", errors="strict").strip()
+        if not size_text.isdigit() or int(size_text) > MAX_BYTES:
+            raise ValueError("Git file exceeds the 64 KiB recovery limit")
+        data = _git_process(self.git_root, ["cat-file", "blob", spec])
+        if len(data) != int(size_text):
+            raise ValueError("Git blob size changed while reading")
+        try:
+            data.decode("utf-8")
+        except UnicodeError as exc:
+            raise ValueError("Git file is not valid UTF-8") from exc
+        return data
+
+    def _git_file_history(self, value):
+        path = self._git_candidate_file(value)
+        self._git_repository_root()
+        relative = path.relative_to(self.root).as_posix()
+        try:
+            _git_process(self.git_root, ["ls-files", "--error-unmatch", "--", relative])
+            tracked = True
+        except ValueError:
+            tracked = False
+        commits = self._git_history(Path(relative))
+        status = _git_process(self.git_root, ["status", "--porcelain=v1", "--untracked-files=no", "--", relative])
+        if not path.is_file() or _linked(path) or path.stat().st_nlink > 1:
+            raise ValueError("Current target must be a regular non-linked file")
+        current = path.read_bytes()
+        if len(current) > MAX_BYTES:
+            raise ValueError("Current target exceeds the 64 KiB recovery limit")
+        return {"ok": True, "path": relative, "tracked": tracked, "commits": commits,
+                "worktree_status": status.decode("utf-8", errors="replace").strip(),
+                "current_sha256": hashlib.sha256(current).hexdigest(),
+                "current_bytes": len(current)}
+
+    def _read_git_file(self, value, commit):
+        path = self._git_candidate_file(value)
+        self._git_repository_root()
+        relative = path.relative_to(self.root)
+        data = self._git_blob(relative, commit)
+        return {"ok": True, "path": relative.as_posix(), "commit": commit,
+                "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data),
+                "content": data.decode("utf-8")}
+
+    def _restore_git_file(self, value, commit, expected_current_sha256):
+        path = self._git_candidate_file(value)
+        self._git_repository_root()
+        if not isinstance(expected_current_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_current_sha256):
+            raise ValueError("expected_current_sha256 must be the inspected SHA-256")
+        if not path.is_file() or _linked(path) or path.stat().st_nlink > 1:
+            raise ValueError("Restore target must be an existing regular non-linked file")
+        current = path.read_bytes()
+        if len(current) > MAX_BYTES:
+            raise ValueError("Current target exceeds the 64 KiB recovery limit")
+        current_hash = hashlib.sha256(current).hexdigest()
+        if current_hash != expected_current_sha256:
+            raise ValueError("Current file changed after inspection; refusing to overwrite it")
+        relative = path.relative_to(self.root)
+        source = self._git_blob(relative, commit)
+        source_hash = hashlib.sha256(source).hexdigest()
+        if source == current:
+            return {"ok": True, "restored": False, "path": relative.as_posix(),
+                    "commit": commit, "sha256": source_hash, "reason": "Current bytes already match Git"}
+
+        backup = self.session_dir / ("git-restore-backup-" + uuid.uuid4().hex)
+        manifest = backup.with_suffix(".json")
+        backup.write_bytes(current)
+        manifest.write_text(json.dumps({"path": relative.as_posix(), "current_sha256": current_hash,
+                                        "restored_commit": commit, "restored_sha256": source_hash,
+                                        "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat()},
+                                       ensure_ascii=False), encoding="utf-8")
+        mode = stat.S_IMODE(path.stat().st_mode)
+        temporary = path.parent / (".qwen-git-restore-" + uuid.uuid4().hex)
+        try:
+            with temporary.open("xb") as output:
+                output.write(source)
+                output.flush()
+                os.fsync(output.fileno())
+            os.chmod(temporary, mode)
+            os.replace(temporary, path)
+        except OSError:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                pass
+            raise
+        verified = hashlib.sha256(path.read_bytes()).hexdigest() == source_hash
+        return {"ok": verified, "restored": verified, "path": relative.as_posix(),
+                "commit": commit, "sha256": source_hash, "bytes": len(source),
+                "backup": str(backup), "backup_manifest": str(manifest), "verified": verified}
 
     @staticmethod
     def _text(value):

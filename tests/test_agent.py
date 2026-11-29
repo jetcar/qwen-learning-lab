@@ -4,10 +4,16 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from lab.agent import Agent, visible
+from lab.agent import Agent, PROFILES, visible
 
 
 class AgentTests(unittest.TestCase):
+    def test_git_inspection_is_read_only_and_restore_requires_explicit_allow(self):
+        for profile in PROFILES.values():
+            self.assertEqual(profile['git_file_history'], 'allow')
+            self.assertEqual(profile['read_git_file'], 'allow')
+            self.assertEqual(profile['restore_git_file'], 'deny')
+
     def test_model_sees_only_currently_callable_tools(self):
         self.agent.descriptions = {'read_file':'read', 'run_python':'python', 'run_tests':'tests'}
         self.agent.interactive = False

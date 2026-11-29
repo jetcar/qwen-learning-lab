@@ -16,6 +16,9 @@ PROFILES = {
 }
 for _profile in PROFILES.values():
     _profile['restore_file'] = 'deny'
+    _profile['git_file_history'] = 'allow'
+    _profile['read_git_file'] = 'allow'
+    _profile['restore_git_file'] = 'deny'
     _profile['run_tests'] = 'deny' if _profile['write_file'] == 'deny' else 'ask'
 
 
@@ -177,7 +180,7 @@ class Agent:
         if parts == ['/help']:
             self.emit('/permissions — доступы; /mode read-only|ask|edit — профиль;\n'
                       '/tool ИМЯ allow|ask|deny — правило; /clear — очистить контекст; /exit — выход.\n'
-                      'Инструменты: list_files, read_file, write_file, run_python, run_tests. Правила действуют до выхода.')
+                      'Инструменты: list_files, read_file, git_file_history, read_git_file, write_file, restore_git_file, run_python, run_tests. Правила действуют до выхода.')
         elif parts == ['/permissions']:
             self.emit(json.dumps(self.policy, ensure_ascii=False, indent=2))
         elif len(parts) == 2 and parts[0] == '/mode' and parts[1] in PROFILES:
@@ -202,6 +205,7 @@ def main():
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     parser = argparse.ArgumentParser(description='Локальный Qwen: диалог и инструменты с контролем доступа.')
     parser.add_argument('--workspace', default='.', help='Рабочая папка')
+    parser.add_argument('--git-source-root', help='Явно заданный локальный Git repo для read-only истории candidate/*.py и ограниченного восстановления')
     parser.add_argument('--profile', choices=PROFILES, default='ask')
     parser.add_argument('--model', default=MODEL)
     parser.add_argument('--test-python-path', action='append', default=[], help='Относительная папка импортов по умолчанию для run_tests')
@@ -234,8 +238,12 @@ def main():
         parser.error('Рабочая папка должна быть каталогом')
     session = Path(os.environ.get('LOCALAPPDATA', str(Path.home() / '.local' / 'share'))) / 'qwen-agent' / 'sessions' / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8])
     session.mkdir(parents=True)
-    agent = Agent(ToolBox(root, session, test_runtime=args.test_runtime, protected_paths=args.protect_path,
-                          test_python_path=args.test_python_path), TOOLS, session, args.profile, args.model,
+    try:
+        toolbox = ToolBox(root, session, test_runtime=args.test_runtime, protected_paths=args.protect_path,
+                          test_python_path=args.test_python_path, git_source_root=args.git_source_root)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    agent = Agent(toolbox, TOOLS, session, args.profile, args.model,
                   interactive=args.prompt is None and sys.stdin.isatty())
     for name in args.allow_tool:
         agent.policy[name] = 'allow'
