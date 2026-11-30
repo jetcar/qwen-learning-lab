@@ -447,6 +447,7 @@ class ToolBox:
         project = snapshot / "project"
         project.mkdir(parents=True)
         count = total = visited = 0
+        snapshot_hashes = []
         excluded = {".venv", "venv", "node_modules", "__pycache__", "sessions"}
         roots = []
         for directory in sorted(set(snapshot_roots), key=lambda path: len(path.parts)):
@@ -491,6 +492,7 @@ class ToolBox:
                 target = project / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
+                snapshot_hashes.append((relative.as_posix(), hashlib.sha256(data).hexdigest()))
         relative_start = start.relative_to(self.root).as_posix()
         if not (project / relative_start).is_dir():
             raise ValueError("Test start_dir contains no included Python files")
@@ -523,6 +525,7 @@ class ToolBox:
         result["ok"] = bool(result.get("ok") and valid)
         result["tests_run"] = receipt.get("tests_run") if isinstance(receipt, dict) else None
         result["skipped"] = receipt.get("skipped") if isinstance(receipt, dict) else None
+        result["snapshot_sha256"] = hashlib.sha256(json.dumps(sorted(snapshot_hashes)).encode()).hexdigest()
         result["snapshot_files"] = count
         result["snapshot_bytes"] = total
         if not valid and "error" not in result:

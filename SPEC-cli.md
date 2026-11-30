@@ -85,3 +85,26 @@ for run_tests when the model omits python_path. Roots must exist within the
 workspace and obey the same snapshot limits and path checks. An explicitly
 provided python_path overrides defaults, including an empty list. No host
 interpreter path or additional filesystem access is granted.
+
+
+## Bounded foreground local cycles
+
+`--prompt "objective" --cycles 3` runs up to 3 local Agent turns in the current
+foreground process. Range 1..10, default 1 preserves the single-turn behavior.
+This is not a scheduler or background watcher; it never calls a cloud model.
+Permissions remain unchanged; denied actions stop immediately. Three consecutive
+cycles without controller-observed improvement stop with `no_progress`.
+Each continuation retains the original objective and at most 3500 characters of
+recent tool diagnostics, not accumulated model claims or file contents.
+
+Progress is deliberately conservative: first test success is a baseline; a
+previously failing test selection first passing, or a higher passing test count
+for the same selection, must also have a previously unseen passing snapshot hash.
+Markdown edits and identical test reruns do not count. Failure/pass oscillation
+does not count again. This is a test-evidence heuristic, not semantic completeness:
+weak tests can mislead and legitimate fixes with unchanged passing counts may
+stop conservatively. State is scoped to this invocation, not persisted across
+separate invocations. No automatic relaunch is provided.
+`CLI_CYCLES_RESULT` reports `cycle_limit`, `no_progress`, or `denied`; all exit 2,
+since none establishes completion of the user's whole project. Tool exceptions
+exit 1. Existing single-cycle completion semantics are unchanged.

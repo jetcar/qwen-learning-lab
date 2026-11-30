@@ -46,6 +46,7 @@ class Agent:
             'No host shell, network, deletion, or access outside workspace is available. '
             'Only tools listed below are available; never request other tools.')
         self.messages = []
+        self.cycle_evidence = []
 
     def emit(self, text):
         self.output(visible(text))
@@ -70,11 +71,13 @@ class Agent:
                 result = self.toolbox.execute(name, arguments)
             except Exception as exc:
                 result = {'error': str(exc)}
+        self.cycle_evidence.append({'name': name, 'arguments': arguments, 'allowed': allowed, 'result': result})
         self.record({'type': 'tool', 'name': name, 'arguments': arguments, 'allowed': allowed, 'result': result})
         self.emit(json.dumps(result, ensure_ascii=False)[:16000])
         return result
 
     def turn(self, text, max_steps=12, required_tools=()):
+        self.cycle_evidence = []
         required = set(required_tools)
         successful = set()
         corrections = 0
@@ -216,11 +219,14 @@ def main():
                         help='Явно разрешить инструмент в этой сессии, в том числе без диалога')
     parser.add_argument('--require-tool', action='append', choices=list(PROFILES['ask']), default=[],
                         help='Не принимать завершение без успешного вызова этого инструмента')
+    parser.add_argument('--cycles', type=int, default=1, help='Foreground local cycles, 1..10; requires --prompt')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--prompt', help='Один запрос; подтверждения не запрашиваются, действия ask отклоняются')
     mode.add_argument('--task', help='Доверенный task.json: пакетный режим с тестами и лимитом попыток')
     parser.add_argument('--run-dir', help='Checkpoint пакетного режима --task')
     args = parser.parse_args()
+    if not 1 <= args.cycles <= 10 or (args.cycles != 1 and not args.prompt):
+        parser.error('--cycles must be 1..10 and requires --prompt')
     if args.run_dir and not args.task:
         parser.error('--run-dir используется только вместе с --task')
     if args.task:
@@ -251,7 +257,11 @@ def main():
     agent.record({'type': 'session', 'workspace': str(root), 'model': args.model, 'policy': dict(agent.policy)})
     if args.prompt:
         try:
-            result = agent.turn(args.prompt, required_tools=args.require_tool)
+            if args.cycles == 1:
+                result = agent.turn(args.prompt, required_tools=args.require_tool)
+            else:
+                from .local_cycles import run_cycles
+                result = run_cycles(agent, args.prompt, args.cycles, args.require_tool)
             if result['status'] != 'completed':
                 raise SystemExit(2)
         except Exception as exc:
