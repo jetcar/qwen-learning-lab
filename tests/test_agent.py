@@ -8,6 +8,82 @@ from lab.agent import Agent, PROFILES, visible
 
 
 class AgentTests(unittest.TestCase):
+    def recovery_actions(self, actions, results):
+        self.agent.policy.update({name: 'allow' for name in ('run_tests', 'write_file', 'restore_file', 'restore_git_file')})
+        self.agent.transport = Mock(side_effect=[{'message': {'content': json.dumps(a)}} for a in actions])
+        self.tools.execute.side_effect = results
+        return self.agent.turn('Repair synthetic fixture', max_steps=len(actions))
+
+    def test_identical_failure_is_suppressed_even_after_diagnostic_read(self):
+        test = {'type': 'tool', 'name': 'run_tests', 'arguments': {'path': 'tests', 'pattern': 'test_*.py'}}
+        reordered = {'type': 'tool', 'name': 'run_tests', 'arguments': {'pattern': 'test_*.py', 'path': 'tests'}}
+        result = self.recovery_actions([test,
+            {'type': 'tool', 'name': 'read_file', 'arguments': {'path': 'fixture.py'}},
+            reordered, {'type': 'blocked', 'text': 'Synthetic dependency unavailable'}],
+            [{'ok': False, 'error': 'synthetic import failed'}, {'ok': True, 'content': 'fixture'}])
+        self.assertEqual(result['status'], 'blocked')
+        self.assertEqual(self.tools.execute.call_count, 2)
+        feedback = self.agent.transport.call_args.args[1]['messages'][-1]['content']
+        self.assertIn('repeated_failed_call', feedback)
+        self.assertIn('synthetic import failed', feedback)
+        self.assertIn('Diagnose the cause', feedback)
+        self.assertEqual(len(self.agent.cycle_evidence), 2)
+
+    def test_successful_mutation_allows_retry_and_verified_completion(self):
+        test = {'type': 'tool', 'name': 'run_tests', 'arguments': {}}
+        for mutation in ('write_file', 'restore_file', 'restore_git_file'):
+            with self.subTest(mutation=mutation):
+                self.tools.reset_mock()
+                result = self.recovery_actions([test, test,
+                    {'type': 'tool', 'name': mutation, 'arguments': {'path': 'fixture.py'}},
+                    test, {'type': 'message', 'text': 'Verified'}],
+                    [{'ok': False, 'error': 'synthetic failure'}, {'ok': True}, {'ok': True}])
+                self.assertEqual(result['status'], 'completed')
+                self.assertEqual(self.tools.execute.call_count, 3)
+
+    def test_large_failure_preserves_recovery_guidance(self):
+        test = {'type': 'tool', 'name': 'run_tests', 'arguments': {}}
+        self.recovery_actions([test, test, {'type': 'blocked', 'text': 'Synthetic failure'}],
+                              [{'ok': False, 'error': 'synthetic failure', 'output': 'x' * 20000}])
+        feedback = self.agent.transport.call_args.args[1]['messages'][-1]['content']
+        self.assertIn('repeated_failed_call', feedback)
+        self.assertIn('Diagnose the cause', feedback)
+        self.assertIn('synthetic failure', feedback)
+        self.assertLess(len(feedback), 16000)
+
+    def test_git_restore_invalidates_earlier_test_success(self):
+        result = self.recovery_actions([
+            {'type': 'tool', 'name': 'run_tests', 'arguments': {}},
+            {'type': 'tool', 'name': 'restore_git_file', 'arguments': {'path': 'fixture.py'}}],
+            [{'ok': True}, {'ok': True}])
+        self.assertNotIn('run_tests', result['successful_tools'])
+
+    def test_failed_mutation_does_not_allow_retry_or_false_completion(self):
+        test = {'type': 'tool', 'name': 'run_tests', 'arguments': {}}
+        result = self.recovery_actions([test,
+            {'type': 'tool', 'name': 'write_file', 'arguments': {'path': 'fixture.py'}},
+            test, {'type': 'message', 'text': 'Fixed'}],
+            [{'ok': False, 'error': 'synthetic failure'}, {'ok': False, 'error': 'write failed'}])
+        self.assertEqual(result['status'], 'incomplete')
+        self.assertEqual(self.tools.execute.call_count, 2)
+
+    def test_failure_cache_resets_each_turn_and_loop_remains_bounded(self):
+        test = {'type': 'tool', 'name': 'run_tests', 'arguments': {}}
+        for _ in range(2):
+            self.tools.reset_mock()
+            result = self.recovery_actions([test] * 5, [{'ok': False}])
+            self.assertEqual(result['status'], 'incomplete')
+            self.assertEqual(self.tools.execute.call_count, 1)
+
+    def test_recovery_does_not_bypass_permission_denial(self):
+        test = {'type': 'tool', 'name': 'write_file', 'arguments': {'path': 'fixture.py'}}
+        self.agent.transport = Mock(return_value={'message': {'content': json.dumps(test)}})
+        self.agent.ask.return_value = ''
+        result = self.agent.turn('Synthetic permission test')
+        self.assertEqual(result['status'], 'denied')
+        self.tools.execute.assert_not_called()
+        self.assertEqual(self.agent.transport.call_count, 1)
+
     def test_git_inspection_is_read_only_and_restore_requires_explicit_allow(self):
         for profile in PROFILES.values():
             self.assertEqual(profile['git_file_history'], 'allow')

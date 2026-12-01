@@ -114,3 +114,13 @@ Recovery context: every model request pins the current turn objective within the
 and includes successful tool paths without file contents. This prevents old
 diagnostics from crowding out the most recent evidence; it does not guarantee
 that the local model follows the task or fixes the reported defect.
+
+Within a turn, an identical failed tool call is suppressed until a successful
+authorized write or restore changes the workspace. The model receives the
+original failure and diagnostic guidance instead of repeating the execution.
+Suppressed failures cannot count as success, and unresolved repeated tools
+prevent a completion claim. The cache resets for the next turn.
+
+For recovery with small local models, separate inspection, one concrete repair,
+and verification into narrow objectives when a combined instruction fails.
+Record this as teacher assistance, not autonomous success or weight training.

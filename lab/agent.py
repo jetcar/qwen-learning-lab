@@ -82,6 +82,8 @@ class Agent:
         successful = set()
         corrections = 0
         tool_failures = []
+        failed_calls = {}
+        unresolved_repeats = set()
         def finish(status):
             summary = {'status': status, 'successful_tools': sorted(successful),
                        'missing_tools': sorted(required - successful), 'tokens': dict(self.tokens)}
@@ -126,6 +128,10 @@ class Agent:
                     action = {'type': 'tool', 'name': action['type'],
                               'arguments': {k: v for k, v in action.items() if k != 'type'}}
                 if action.get('type') == 'message' and isinstance(action.get('text'), str):
+                    if unresolved_repeats:
+                        self.record({'type': 'completion_rejected', 'unresolved_repeated_tools': sorted(unresolved_repeats), 'text': action['text']})
+                        self.emit('Работа не подтверждена: повторённый сбой инструмента не устранён.')
+                        return finish('incomplete')
                     if required - successful:
                         corrections += 1
                         self.record({'type': 'completion_rejected', 'missing_tools': sorted(required - successful), 'text': action['text']})
@@ -158,10 +164,33 @@ class Agent:
             except (ValueError, TypeError) as exc:
                 self.messages.append({'role': 'user', 'content': 'Protocol error: ' + str(exc) + '. Return the required JSON object.'})
                 continue
-            result = self.invoke(action['name'], action['arguments'])
+            call_key = (action['name'], json.dumps(action['arguments'], sort_keys=True, ensure_ascii=False))
+            if call_key in failed_calls:
+                unresolved_repeats.add(action['name'])
+                previous = failed_calls[call_key]
+                previous_text = json.dumps(previous, ensure_ascii=False)
+                if len(previous_text) > 8000:
+                    previous = {'excerpt': previous_text[:8000], 'truncated': True}
+                result = {'ok': False, 'error_code': 'repeated_failed_call',
+                          'error': 'Identical failed call suppressed; no successful write or restore since its failure.',
+                          'executed': False, 'previous_result': previous,
+                          'recovery': ['Inspect the original error and relevant files with allowed read tools.',
+                                       'Diagnose the cause; change arguments only when evidence warrants it.',
+                                       'Apply an authorized repair before retrying the same call.',
+                                       'If no authorized repair is possible, report type blocked with concrete evidence.']}
+                self.record({'type': 'tool_repeat_suppressed', 'name': action['name'],
+                             'arguments': action['arguments'], 'result': result})
+                self.emit(json.dumps(result, ensure_ascii=False)[:16000])
+            else:
+                result = self.invoke(action['name'], action['arguments'])
+                if isinstance(result, dict) and (result.get('error') or result.get('ok') is False):
+                    failed_calls[call_key] = result
             if isinstance(result, dict) and result.get('ok') is True:
                 successful.add(action['name'])
-                if action['name'] in ('write_file', 'restore_file') and str(action['arguments'].get('path', '')).lower().endswith(('.py', '.html')):
+                unresolved_repeats.discard(action['name'])
+                if action['name'] in ('write_file', 'restore_file', 'restore_git_file'):
+                    failed_calls.clear()
+                if action['name'] in ('write_file', 'restore_file', 'restore_git_file') and str(action['arguments'].get('path', '')).lower().endswith(('.py', '.html')):
                     successful.discard('run_tests')
             elif isinstance(result, dict) and result.get('error'):
                 successful.discard(action['name'])
