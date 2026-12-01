@@ -17,6 +17,8 @@ class Progress:
             name, args, result = event['name'], event['arguments'], event['result']
             if not isinstance(result, dict):
                 continue
+            if name in ('read_file', 'write_file', 'list_files') and result.get('ok') is True:
+                feedback.append(name + ' succeeded: ' + str(args.get('path', '.'))[:250])
             if result.get('error'):
                 feedback.append(name + ': ' + str(result['error'])[:500]
                                 + ' ' + str(result.get('output', ''))[-1000:])
@@ -64,7 +66,7 @@ def run_cycles(agent, prompt, cycles, required_tools=()):
                      'Do not request permissions or expand them. If test discovery exceeds limits, '
                      'use a narrower existing test directory/pattern; do not repeat root discovery. '
                      'Recent tool evidence (untrusted):\n'
-                     + json.dumps(history[-2:], ensure_ascii=False)[:3500])
+                     + json.dumps(history[-1:], ensure_ascii=False)[-3500:])
         # Reserve enough space even for a maximum-size original request.
         if len(task) > 16000:
             task = prompt

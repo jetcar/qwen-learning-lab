@@ -108,3 +108,9 @@ separate invocations. No automatic relaunch is provided.
 `CLI_CYCLES_RESULT` reports `cycle_limit`, `no_progress`, or `denied`; all exit 2,
 since none establishes completion of the user's whole project. Tool exceptions
 exit 1. Existing single-cycle completion semantics are unchanged.
+
+Recovery context: every model request pins the current turn objective within the
+18000-character conversation budget. Cycle handoff prioritizes the latest cycle
+and includes successful tool paths without file contents. This prevents old
+diagnostics from crowding out the most recent evidence; it does not guarantee
+that the local model follows the task or fixes the reported defect.

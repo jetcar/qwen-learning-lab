@@ -94,14 +94,16 @@ class Agent:
         self.record({'type': 'user', 'text': text})
         for _ in range(max_steps):
             # Keep recent complete messages; permissions are always authoritative outside the model.
-            recent, size = [], 0
+            recent, size = [], len(text)
+            # Pin this turn's objective even after large tool responses evict history.
             for message in reversed(self.messages):
+                if message == {'role': 'user', 'content': text}:
+                    continue
                 if size + len(message['content']) > 18000:
                     break
                 recent.insert(0, message)
                 size += len(message['content'])
-            if not recent:
-                raise ValueError('Контекст слишком большой; используйте /clear и более узкую задачу.')
+            recent.insert(0, {'role': 'user', 'content': text})
             available = {name: description for name, description in self.descriptions.items()
                          if self.policy.get(name) == 'allow' or (self.interactive and self.policy.get(name) == 'ask')}
             reply = self.transport('/api/chat', {'model': self.model, 'stream': False, 'format': 'json',

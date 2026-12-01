@@ -162,3 +162,21 @@ class AgentTests(unittest.TestCase):
         result = self.agent.turn('Find project', required_tools=['list_files'])
         self.assertEqual(result['status'], 'completed')
         self.assertEqual(self.tools.execute.call_count, 2)
+
+    def test_objective_survives_large_tool_results(self):
+        self.agent.policy['read_file'] = 'allow'
+        self.tools.execute.return_value = {'ok': True, 'text': 'x' * 15000}
+        requests = []
+        def transport(endpoint, payload):
+            requests.append(payload)
+            if len(requests) <= 2:
+                content = {'type':'tool', 'name':'read_file', 'arguments':{'path':'large.py'}}
+            else:
+                content = {'type':'message', 'text':'done'}
+            return {'message':{'content':json.dumps(content)}}
+        self.agent.transport = transport
+        self.agent.turn('UNIQUE_OBJECTIVE: fix the import and test it')
+        self.assertEqual(len(requests), 3)
+        for request in requests:
+            self.assertEqual(request['messages'][1]['content'], 'UNIQUE_OBJECTIVE: fix the import and test it')
+            self.assertLessEqual(sum(len(m['content']) for m in request['messages'][1:]), 18000)

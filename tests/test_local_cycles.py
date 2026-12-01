@@ -53,3 +53,11 @@ class LocalCycleTests(unittest.TestCase):
         for invalid in (0, 11):
             with self.assertRaises(ValueError):
                 run_cycles(agent, 'task', invalid)
+
+    def test_successful_paths_survive_handoff_without_file_contents(self):
+        event = {'name':'read_file','allowed':True,'arguments':{'path':'src/auth.py'},
+                 'result':{'ok':True,'text':'PRIVATE_CODE'}}
+        useful, feedback = Progress().observe([event])
+        self.assertFalse(useful)
+        self.assertIn('src/auth.py', str(feedback))
+        self.assertNotIn('PRIVATE_CODE', str(feedback))
