@@ -30,7 +30,7 @@ def combine_usage(first, second):
             for key in TOKEN_KEYS}
 
 
-def parse_split(text, transport=request_json):
+def classify_intent(text, transport=request_json):
     _text(text)
     response = transport("/api/chat", {
         "model": MODEL, "stream": False, "format": CLASSIFIER_SCHEMA,
@@ -52,7 +52,12 @@ def parse_split(text, transport=request_json):
             raise ValueError("Invalid classifier result")
     except (ValueError, RecursionError) as exc:
         raise IntentParseError(str(exc), usage) from exc
-    if result["kind"] == "other":
+    return result["kind"], usage
+
+
+def parse_split(text, transport=request_json):
+    kind, usage = classify_intent(text, transport)
+    if kind == "other":
         return validate_intent({"kind": "other", "product": None, "version": None,
             "operation": None, "constraints": [], "ambiguities": [], "evidence": {}}, text), usage
     try:
@@ -62,5 +67,5 @@ def parse_split(text, transport=request_json):
     except (RuntimeError, OSError) as exc:
         exc.tokens = combine_usage(usage, {})
         raise
-    intent["kind"] = result["kind"]
+    intent["kind"] = kind
     return validate_intent(intent, text), combine_usage(usage, second)
