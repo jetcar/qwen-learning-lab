@@ -28,6 +28,27 @@ class IntentEvaluationTests(unittest.TestCase):
         self.assertEqual(report["threshold"], {"accuracy": 0.9, "max_false_matches": 0})
         self.assertFalse(report["accepted"])
 
+    def test_new_independent_cases_and_reference_controller(self):
+        from lab.intent_cases_v2 import HELDOUT_CASES as v2
+        from lab.intent_cases_v3 import HELDOUT_CASES as v3
+        previous = DEV_CASES + HELDOUT_CASES
+        for cases in (v2, v3):
+            self.assertEqual(len(cases), 24)
+            self.assertFalse({c["text"] for c in cases} & {c["text"] for c in previous})
+            self.assertEqual(len({c["id"] for c in cases}), 24)
+            by_text = {c["text"]: c for c in cases}
+            def reference(text):
+                c = by_text[text]
+                intent = intent_for(c)
+                for field, required in c["expected_nonempty"].items():
+                    if required:
+                        intent[field] = ["synthetic reference condition"]
+                return intent, {}
+            report = evaluate(cases, parser=reference)
+            self.assertEqual(report["passed"], 24)
+            self.assertEqual(report["false_match_count"], 0)
+            previous += cases
+
     def test_one_call_and_tokens(self):
         calls = []
         def fake(text):
@@ -114,6 +135,24 @@ class IntentEvaluationTests(unittest.TestCase):
         report = evaluate([case], parser=lambda _: (intent, {}))
         self.assertIn("ambiguities", report["attempts"][0]["slot_errors"])
         self.assertEqual(report["accuracy"], 0)
+
+    def test_cli_selects_variant_and_records_provenance(self):
+        from lab.intent import SYSTEM
+        from lab.intent_prompts import EXPERIMENTAL_PROMPTS
+        import hashlib
+        for split, variant in (("heldout_v2", "constraints_v2"), ("heldout_v3", "structured_v3"), ("dev", "baseline")):
+            with patch("lab.intent.parse_intent", return_value=({}, {})) as parser:
+                def fake(cases, parser):
+                    parser("synthetic request")
+                    return {"accepted": False}
+                with patch("lab.intent_evaluate.evaluate", side_effect=fake):
+                    with contextlib.redirect_stdout(io.StringIO()) as output:
+                        self.assertEqual(main(["--split", split, "--prompt", variant]), 1)
+                parser.assert_called_once_with("synthetic request", prompt_variant=variant)
+                report = json.loads(output.getvalue())
+                system = SYSTEM if variant == "baseline" else EXPERIMENTAL_PROMPTS[variant]
+                self.assertEqual(report["configuration"]["prompt_sha256"], hashlib.sha256(system.encode()).hexdigest())
+                self.assertEqual(report["split"], split)
 
     def test_stdout_json_and_only_explicit_report(self):
         with tempfile.TemporaryDirectory() as directory:

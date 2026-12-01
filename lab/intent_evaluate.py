@@ -98,10 +98,28 @@ def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument("--split", choices=("dev", "heldout"), default="dev")
+    args.add_argument("--split", choices=("dev", "heldout", "heldout_v2", "heldout_v3"), default="dev")
     args.add_argument("--output", type=Path, help="Explicit report destination; no file is written by default")
+    args.add_argument("--prompt", choices=("baseline", "constraints_v2", "structured_v3"), default="baseline")
     options = args.parse_args(argv)
-    report = evaluate(get_cases(options.split))
+    if options.split == "heldout_v2":
+        from .intent_cases_v2 import get_cases as get_v2_cases
+        cases = get_v2_cases(options.split)
+    elif options.split == "heldout_v3":
+        from .intent_cases_v3 import get_cases as get_v3_cases
+        cases = get_v3_cases(options.split)
+    else:
+        cases = get_cases(options.split)
+    from .intent import SYSTEM, INTENT_SCHEMA, MODEL, parse_intent
+    from .intent_prompts import EXPERIMENTAL_PROMPTS
+    system = SYSTEM if options.prompt == "baseline" else EXPERIMENTAL_PROMPTS[options.prompt]
+    report = evaluate(cases, parser=lambda text: parse_intent(text, prompt_variant=options.prompt))
+    report["configuration"] = {
+        "model": MODEL, "prompt_variant": options.prompt,
+        "prompt_sha256": hashlib.sha256(system.encode()).hexdigest(),
+        "schema_sha256": hashlib.sha256(json.dumps(INTENT_SCHEMA, sort_keys=True).encode()).hexdigest(),
+        "options": {"temperature": 0, "seed": 42, "num_ctx": 4096, "num_predict": 600},
+    }
     report["split"] = options.split
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
     if options.output is not None:

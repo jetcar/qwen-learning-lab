@@ -110,14 +110,21 @@ class IntentParseError(ValueError):
         self.tokens = dict(tokens)
 
 
-def parse_intent(text, transport=request_json):
+def parse_intent(text, transport=request_json, *, prompt_variant="baseline"):
     """One local schema-constrained model call; no tools or catalog in prompt."""
     _text(text)
+    from .intent_prompts import EXPERIMENTAL_PROMPTS
+    if prompt_variant == "baseline":
+        system = SYSTEM
+    elif prompt_variant in EXPERIMENTAL_PROMPTS:
+        system = EXPERIMENTAL_PROMPTS[prompt_variant]
+    else:
+        raise ValueError("Unknown prompt variant")
     response = transport("/api/chat", {
         "model": MODEL, "stream": False, "format": INTENT_SCHEMA,
         "options": {"temperature": 0, "seed": 42, "num_ctx": 4096,
                     "num_predict": 600},
-        "messages": [{"role": "system", "content": SYSTEM + "\nJSON Schema:\n"
+        "messages": [{"role": "system", "content": system + "\nJSON Schema:\n"
                       + json.dumps(INTENT_SCHEMA, ensure_ascii=False)},
                      {"role": "user", "content": text}],
     })
@@ -161,9 +168,10 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text", required=True)
+    parser.add_argument("--prompt", choices=("baseline", "constraints_v2", "structured_v3"), default="baseline")
     args = parser.parse_args()
     try:
-        intent, tokens = parse_intent(args.text)
+        intent, tokens = parse_intent(args.text, prompt_variant=args.prompt)
         print(json.dumps({"intent": intent, "decision": decide(intent, args.text),
                           "tokens": tokens}, ensure_ascii=False, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:

@@ -80,6 +80,23 @@ class IntentTests(unittest.TestCase):
         self.assertNotIn("tools", payload)
         self.assertNotIn("exampleapp-v", json.dumps(payload))
 
+    def test_variants_keep_one_local_call_and_unknown_variant_never_calls(self):
+        from lab.intent import SYSTEM
+        from lab.intent_prompts import EXPERIMENTAL_PROMPTS
+        for variant, system in {"baseline": SYSTEM, **EXPERIMENTAL_PROMPTS}.items():
+            calls = []
+            def transport(route, payload):
+                calls.append(payload)
+                return {"message": {"content": json.dumps(self.intent)}}
+            parse_intent(self.text, transport, prompt_variant=variant)
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(calls[0]["messages"][0]["content"].split("\nJSON Schema:")[0], system)
+            self.assertNotIn("tools", calls[0])
+        def forbidden(*args):
+            self.fail("unknown variant reached transport")
+        with self.assertRaises(ValueError):
+            parse_intent(self.text, forbidden, prompt_variant="unknown")
+
     def test_malformed_model_output_rejected(self):
         for content in ("not json", "[]", '{"kind":"other","kind":"other"}',
                         json.dumps({**self.intent, "plan": ["execute"]}),
