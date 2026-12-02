@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Current stage: docs/INTENT-HIERARCHY.md. Hierarchy failed:13/16 versus source control15/16, zero wrong recipes; extra stages added errors. Candidate closed, default unchanged. Source-span grounding is integrated behind the source-form route and passed 9 targeted tests plus full harness 178 tests/3 skips; default parser and heldout unchanged. Next: add actual transport-call telemetry, then fresh independently reviewed data. Consecutive candidate failures4; hourly continuation ACTIVE.
+Current stage: docs/INTENT-HIERARCHY.md. Hierarchy failed:13/16 versus source control15/16, zero wrong recipes; extra stages added errors. Candidate closed, default unchanged. Source-span grounding is integrated behind the source-form route; evaluator call telemetry passed a two-call mock, and full harness passed 179 tests/3 skips. Default parser and heldout unchanged. Next: author and review fresh independent cases, then run one paired evaluation. Consecutive candidate failures4; hourly continuation ACTIVE.
 
 ## Связь с прежними экспериментами
 

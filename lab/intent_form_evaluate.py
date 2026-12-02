@@ -7,6 +7,7 @@ from .intent import parse_intent, decide
 from .intent_form import route, SYSTEM, SCHEMA, form_configuration
 from .intent_split_evaluate import save_report
 from .intent_split import TOKEN_KEYS
+from .evaluate import request_json
 
 
 def evaluate(cases, candidate, form_variant='quoted', route_function=None):
@@ -15,14 +16,19 @@ def evaluate(cases, candidate, form_variant='quoted', route_function=None):
     for case in cases:
         row = dict(id=case['id'], passed=False, false_match=False, form=None, slot_errors=[], error=None)
         usage = {}
+        calls = 0
+        def counted_transport(*args, **kwargs):
+            nonlocal calls
+            calls += 1
+            return request_json(*args, **kwargs)
         try:
             if candidate:
-                result, usage = (route_function(case['text']) if route_function is not None
-                                 else route(case['text'], form_variant=form_variant))
+                result, usage = (route_function(case['text'], counted_transport) if route_function is not None
+                                 else route(case['text'], counted_transport, form_variant=form_variant))
                 intent, decision = result['intent'], result['decision']
                 row['form'] = result['form']
             else:
-                intent, usage = parse_intent(case['text'])
+                intent, usage = parse_intent(case['text'], counted_transport)
                 decision = decide(intent, case['text'])
             row.update(intent=intent, decision=decision)
             row['slot_errors'] = [k for k, values in case['expected_slots'].items()
@@ -36,6 +42,7 @@ def evaluate(cases, candidate, form_variant='quoted', route_function=None):
             row['form'] = getattr(exc, 'form', row['form'])
             row['error'] = type(exc).__name__ + ': ' + str(exc)
         row['tokens'] = usage
+        row['call_count'] = calls
         for k in TOKEN_KEYS:
             v = usage.get(k)
             if isinstance(v, int) and not isinstance(v, bool) and v >= 0:
@@ -48,7 +55,7 @@ def evaluate(cases, candidate, form_variant='quoted', route_function=None):
     return dict(total=len(rows), passed=passed, false_matches=false,
         accepted=bool(rows) and passed/len(rows) >= .9 and false == 0,
         form_correct=sum(r['form'] is not None and r['form']['form'] == c['expected_form'] for r,c in zip(rows,cases)) if candidate else None,
-        tokens=totals, unknown_token_counts=unknown, attempts=rows)
+        tokens=totals, unknown_token_counts=unknown, calls=sum(r['call_count'] for r in rows), attempts=rows)
 
 
 def main():

@@ -44,6 +44,24 @@ class FormTests(unittest.TestCase):
         self.assertEqual(result['decision']['status'], 'knowledge_missing')
         self.assertIsNone(result['intent'])
 
+    def test_evaluator_records_actual_transport_calls(self):
+        from lab.intent_form_evaluate import evaluate
+        calls = []
+        def transport(*args):
+            calls.append(args)
+            if len(calls) == 1:
+                return {'message': {'content': '{"form":"procedure"}'},
+                        'prompt_eval_count': 1, 'eval_count': 1}
+            return {'message': {'content': '{"kind":"instruction_request","product":null,"version":null,"operation":null,"constraints":[],"ambiguities":[],"evidence":{}}'},
+                    'prompt_eval_count': 1, 'eval_count': 1}
+        from unittest.mock import patch
+        with patch('lab.intent_form_evaluate.request_json', side_effect=transport):
+            report = evaluate([dict(id='x', text='x', expected_slots={}, expected_form='procedure',
+                                    expected_status='needs_information', expected_recipe_id=None)],
+                              True, 'source')
+        self.assertEqual(report['calls'], 2)
+        self.assertEqual(report['attempts'][0]['call_count'], 2)
+
     def test_invented_evidence_and_tools_rejected(self):
         for msg in ({'content': '{"form":"procedure","evidence":"absent"}'},
                     {'content': '{"form":"procedure","evidence":"x"}', 'tool_calls': [{}]}):
