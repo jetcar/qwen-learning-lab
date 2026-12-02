@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Current stage: docs/INTENT-FORM-DIAGNOSIS.md. Source provenance repair removed validation failures:13/16 versus3/16 quoted control;0wrong recipes, but3procedure questions misread as execution. Full acceptance failed; default unchanged. Next materially different approach: hierarchical frozen outcome/actor then information answer-form classification, explicit disagreement handling, new independently reviewed data. Consecutive no-full-acceptance count3; technical recovery verified, automation ACTIVE. Free-text quotation approach closed.
+Current stage: docs/INTENT-HIERARCHY.md. Hierarchy failed:13/16 versus source control15/16, zero wrong recipes; extra stages added errors. Candidate closed, default unchanged. Next: source-span slot extraction with deterministically derived values and unknowns, retaining source-form classification; fresh independently reviewed data and actual transport-call telemetry. Consecutive candidate failures4; hourly continuation ACTIVE.
 
 ## Связь с прежними экспериментами
 

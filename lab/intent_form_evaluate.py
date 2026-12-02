@@ -9,7 +9,7 @@ from .intent_split_evaluate import save_report
 from .intent_split import TOKEN_KEYS
 
 
-def evaluate(cases, candidate, form_variant='quoted'):
+def evaluate(cases, candidate, form_variant='quoted', route_function=None):
     rows, totals = [], dict.fromkeys(TOKEN_KEYS, 0)
     unknown = dict.fromkeys(TOKEN_KEYS, 0)
     for case in cases:
@@ -17,7 +17,8 @@ def evaluate(cases, candidate, form_variant='quoted'):
         usage = {}
         try:
             if candidate:
-                result, usage = route(case['text'], form_variant=form_variant)
+                result, usage = (route_function(case['text']) if route_function is not None
+                                 else route(case['text'], form_variant=form_variant))
                 intent, decision = result['intent'], result['decision']
                 row['form'] = result['form']
             else:

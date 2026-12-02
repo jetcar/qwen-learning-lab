@@ -1,0 +1,18 @@
+# Hierarchical understanding experiment
+
+Predeclared: frozen outcome/actor extraction first; only explanation proceeds to a restricted information subtype classifier (procedure/fact/explanation/not_information/unknown). not_information is an explicit contradiction: needs_information, no recipe. Other outcomes return unsupported, except unknown ->needs_information. Only procedure enters unchanged structured_v3 slots and catalog. Classifier disagreement with slot kind also returns needs_information. Model understands text only. Source text/hash is provenance, not semantic proof.
+
+Fresh independent16 with reviewed labels before calls:4known procedures,2unknown product/version procedures,2missing parameters,2facts,2explanations,1creative,2execution,1cancellation. Acceptance>=90% complete routing+slots, zero wrong recipes, no worse than source-form control on same data. Form correctness reported separately (coarse first-stage rejection cannot distinguish creative from other noninformation). No default promotion. Extra calls/tokens measured; at most3calls/query. No prompt tuning after heldout. This tests staged decomposition as a package, not the isolated actor field.
+
+Coordinator reviewed all 16 independently authored labels and admissible literal slots before model calls. No case relabeled; broader operation spans can be valid extraction but still fail the unchanged catalog. Frozen for this run.
+
+## Verified result — 2026-12-02 19:18 UTC cycle
+Source control: 15/16 strict, 16/16 forms, zero wrong recipes. Hierarchy: 13/16 strict, 14/16 forms, zero wrong recipes. Acceptance FAILED; hierarchy closed, default unchanged. The control passing this sample does not erase its earlier failures.
+
+Both failed missing-product request because slot extraction produced invalid version evidence. Hierarchy additionally discarded a fact question as outcome=none, and treated a creative request as procedure; the slot-kind disagreement prevented a recipe but returned the wrong status. Extra stages added errors rather than resolving them.
+
+Local usage: source 12700 input +776 output; hierarchy 17225+1085. Total 29925+1861=31786 tokens. Calls reconstructed from persisted branch traces:24 source,37 hierarchy (61 total); not instrumented transport counts. Independent review identified this telemetry gap. No rerun or relabeling after observation. All token counts known.
+
+174 unittest tests,3 skips, no failures. AST graph updated. Coordinator wrote implementation, reviewed all labels, analyzed results; separate agent authored cases and reviewed code. Their assistance is excluded from local token totals; no automatic independence claim for coordinator analysis. Model weights/default/global configuration unchanged. Raw results preserved in runs/intent-hierarchy-heldout.json; case hash633f6cd3d9c5e3c940e805789306973048b5f36cfa75d3975c5e974cc0a71b9e.
+
+Next bounded hypothesis: retain source-form classification; replace duplicated slot values/evidence with exact source-span extraction, deriving values deterministically and retaining unknowns. First development/mocked validation, then fresh independently reviewed full-routing heldout. Do not repair by replaying this heldout. Instrument actual transport call counts in the next evaluator. Consecutive no-full-acceptance candidate cycles4; continue hourly, no global pause.
