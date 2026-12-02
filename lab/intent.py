@@ -110,7 +110,8 @@ class IntentParseError(ValueError):
         self.tokens = dict(tokens)
 
 
-def parse_intent(text, transport=request_json, *, prompt_variant="baseline"):
+def parse_intent(text, transport=request_json, *, prompt_variant="baseline",
+                 ground_source=False):
     """One local schema-constrained model call; no tools or catalog in prompt."""
     _text(text)
     from .intent_prompts import EXPERIMENTAL_PROMPTS
@@ -138,7 +139,11 @@ def parse_intent(text, transport=request_json, *, prompt_variant="baseline"):
         content = response["message"].get("content")
         if not isinstance(content, str) or len(content) > 16000:
             raise ValueError("Missing or oversized model content")
-        intent = validate_intent(json.loads(content, object_pairs_hook=_unique_pairs), text)
+        intent = json.loads(content, object_pairs_hook=_unique_pairs)
+        if ground_source:
+            from .intent_spans import ground_slots
+            intent = ground_slots(intent, text)
+        intent = validate_intent(intent, text)
     except (ValueError, RecursionError) as exc:
         raise IntentParseError(str(exc), tokens) from exc
     return intent, tokens

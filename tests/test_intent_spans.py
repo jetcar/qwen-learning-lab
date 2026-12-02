@@ -30,3 +30,12 @@ class IntentSpanTests(unittest.TestCase):
         result = ground_slots(value, "Справка для ExampleApp")
         self.assertNotIn("version", result["evidence"])
         self.assertEqual(result["product"], "ExampleApp")
+
+    def test_source_grounding_can_make_decision_safe(self):
+        from lab.intent import decide, validate_intent
+        value = self.base()
+        value["operation"] = "export"
+        grounded = ground_slots(value, "Покажи экспорт в ExampleApp версии 2.")
+        checked = validate_intent(grounded, "Покажи экспорт в ExampleApp версии 2.")
+        self.assertEqual(decide(checked, "Покажи экспорт в ExampleApp версии 2.")["status"],
+                         "needs_information")

@@ -90,7 +90,8 @@ def route(text, transport=request_json, *, form_variant='quoted'):
                   'needs_information' if label == 'unknown' else 'unsupported')
         return {'form': form, 'intent': None, 'decision': {'status': status}}, usage
     try:
-        intent, second = parse_intent(text, transport, prompt_variant='structured_v3')
+        intent, second = parse_intent(text, transport, prompt_variant='structured_v3',
+                                      ground_source=(form_variant == 'source'))
     except IntentParseError as exc:
         error = IntentParseError(str(exc), combine_usage(usage, exc.tokens))
         error.form = form
