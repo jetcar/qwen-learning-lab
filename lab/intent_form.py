@@ -1,5 +1,6 @@
 """Experimental understanding and deterministic procedural applicability gate."""
 import json
+import hashlib
 from .evaluate import MODEL, request_json
 from .intent import _text, _unique_pairs, IntentParseError, parse_intent, decide
 from .intent_split import TOKEN_KEYS, combine_usage
@@ -44,8 +45,45 @@ def extract_form(text, transport=request_json):
     return result, usage
 
 
-def route(text, transport=request_json):
-    form, usage = extract_form(text, transport)
+def extract_source_form(text, transport=request_json):
+    """Record input provenance in code; do not pretend it proves the model label."""
+    _text(text)
+    system, schema = form_configuration('source')
+    response = transport('/api/chat', {'model': MODEL, 'stream': False, 'format': schema,
+        'options': {'temperature': 0, 'seed': 42, 'num_ctx': 4096, 'num_predict': 200},
+        'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': text}]})
+    usage = {k: response.get(k) if isinstance(response, dict) else None for k in TOKEN_KEYS}
+    try:
+        msg = response.get('message') if isinstance(response, dict) else None
+        if not isinstance(msg, dict) or msg.get('tool_calls'):
+            raise ValueError('Invalid envelope or forbidden tool call')
+        content = msg.get('content')
+        if not isinstance(content, str) or len(content) > 1000:
+            raise ValueError('Invalid source-form content')
+        result = json.loads(content, object_pairs_hook=_unique_pairs)
+        if not isinstance(result, dict) or set(result) != {'form'} or result['form'] not in FORMS:
+            raise ValueError('Invalid source-form schema')
+    except (ValueError, RecursionError) as exc:
+        raise IntentParseError(str(exc), usage) from exc
+    return {**result, 'source_text': text, 'source_sha256': hashlib.sha256(text.encode()).hexdigest()}, usage
+
+
+def form_configuration(variant):
+    if variant == 'quoted':
+        return SYSTEM, SCHEMA
+    if variant != 'source':
+        raise ValueError('Unknown form variant')
+    system = '\n'.join(line for line in SYSTEM.splitlines() if not line.startswith('evidence:'))
+    system = system.replace('JSON form/evidence.', 'JSON с единственным полем form.')
+    return system, {'type': 'object', 'additionalProperties': False, 'required': ['form'],
+                    'properties': {'form': {'enum': list(FORMS)}}}
+
+
+def route(text, transport=request_json, *, form_variant='quoted'):
+    if form_variant not in ('quoted', 'source'):
+        raise ValueError('Unknown form variant')
+    extractor = extract_form if form_variant == 'quoted' else extract_source_form
+    form, usage = extractor(text, transport)
     label = form['form']
     if label != 'procedure':
         status = ('knowledge_missing' if label in ('fact', 'explanation') else

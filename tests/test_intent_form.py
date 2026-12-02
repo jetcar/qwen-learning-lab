@@ -1,10 +1,16 @@
 import unittest
 from unittest.mock import patch
-from lab.intent_form import route, extract_form
+from lab.intent_form import route, extract_form, extract_source_form
 from lab.intent import IntentParseError
 
 
 class FormTests(unittest.TestCase):
+    def test_source_is_recorded_by_code_not_generated_as_evidence(self):
+        result, usage = extract_source_form('question', lambda *a: {'message': {'content': '{"form":"fact"}'}})
+        self.assertEqual(result['source_text'], 'question')
+        self.assertNotIn('evidence', result)
+        with self.assertRaises(IntentParseError):
+            extract_source_form('question', lambda *a: {'message': {'content': '{"form":"fact","evidence":"invented"}'}})
     def test_second_stage_failure_preserves_form_and_usage(self):
         calls = []
         def transport(*args):
