@@ -83,3 +83,6 @@ Qwen не выбирает инструменты, не планирует ша�
 8. **Сравнить и расширить.** Отчёт отдельно показывает ошибки понимания, правил, знаний, инструментов и проверки. Добавлять следующий класс задач после прохождения предыдущего набора. Решать вопрос дообучения только по ошибкам первого компонента.
 
 Первый проверяемый результат: новая русская формулировка запроса приводит к правильной инструкции из тестового каталога; неизвестная версия не получает выдуманную инструкцию; Qwen ни разу не выбирает инструмент. Порог точности на отложенной выборке фиксируется до её запуска. Это прототип ограниченного класса задач, не универсальный планировщик.
+
+## User resumed autonomous research
+User explicitly revoked the three-failure stop rule. Hourly automation is ACTIVE. Close failed hypotheses and change approach after repeated failures; do not pause the entire experiment for quality failures. This supersedes the earlier stopped status above. Next bounded hypothesis: separately extract desired outcome and intended actor, then classify by explicit rules. Predeclare acceptance and use fresh independent heldout. Existing scope and safety restrictions remain.
