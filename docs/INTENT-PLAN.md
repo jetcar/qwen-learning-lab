@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Current stage: docs/INTENT-ACTOR.md. Regression15/16; new heldout invalid due to two mislabeled information requests. Default unchanged. Next: unchanged outcome/actor contract on a NEW independently label-reviewed set, before any model outputs. Hourly automation ACTIVE; failures trigger hypothesis changes, not whole-experiment pauses. Historical no-progress count3; current hypothesis has0 valid fresh evaluations.
+Current stage: docs/INTENT-ACTOR-V2.md. Frozen outcome/actor classifier passed bounded acceptance:20/20 fresh versus19/20 semantic,15/16 regression, zero false-help for candidate. Default unchanged. Next: explicit experimental integration with parameter extraction and synthetic catalog; independently reviewed fresh end-to-end cases and separate classification/extraction/routing metrics. Check catalog applicability for broad factual information. No search/execution expansion. Consecutive no-progress count0; historical failures retained. Hourly automation ACTIVE.
 
 ## Связь с прежними экспериментами
 

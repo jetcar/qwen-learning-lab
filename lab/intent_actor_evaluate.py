@@ -13,6 +13,7 @@ from .intent_split_evaluate import save_report
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--case-set', choices=('v1', 'v2'), default='v1')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Report exists')
@@ -22,7 +23,11 @@ def main():
     config = dict(model=MODEL, system=SYSTEM, schema=SCHEMA, temperature=0, seed=42, num_ctx=4096, num_predict=60)
     result = dict(configuration=config, configuration_sha256=hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(), arms={})
     from .intent_agreement_cases import CASES as REGRESSION
-    from .intent_actor_cases import CASES
+    if args.case_set == 'v2':
+        from .intent_actor_cases_v2 import CASES
+    else:
+        from .intent_actor_cases import CASES
+    result['case_set'] = args.case_set
     for name, cases in (('regression', REGRESSION), ('fresh', CASES)):
         outputs = []
         def actor(text):
