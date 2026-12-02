@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Автоматическое продолжение остановлено после третьего цикла без приемлемого улучшения. Последний отчёт docs/INTENT-AGREEMENT.md: согласие классификаторов14/16 на новом наборе,21/24 на регрессии; критерии не пройдены. Default не изменён;164теста,3пропуска. Автоматизация qwen PAUSED. Возобновление только после новой команды пользователя с новой гипотезой и свежим набором. Полнота условий, поиск и исполнение пока не реализованы.
+Current stage: docs/INTENT-ACTOR.md. Regression15/16; new heldout invalid due to two mislabeled information requests. Default unchanged. Next: unchanged outcome/actor contract on a NEW independently label-reviewed set, before any model outputs. Hourly automation ACTIVE; failures trigger hypothesis changes, not whole-experiment pauses. Historical no-progress count3; current hypothesis has0 valid fresh evaluations.
 
 ## Связь с прежними экспериментами
 
