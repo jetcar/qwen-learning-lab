@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Current stage: docs/INTENT-INTEGRATION-GATE.md. Deterministic contract gate failed4/6: procedure, causal and factual questions share identical valid Intent v1 slots and all receive a procedure. No model calls; classification20/20 claim remains limited. Next: experimental requested-answer-form extraction and explicit applicability rule, fresh independently reviewed end-to-end cases. Preserve default. Current-fields-only hypothesis closed; no repeated feasibility runs. Consecutive no-progress count1. Hourly automation ACTIVE.
+Current stage: docs/INTENT-FORM.md. Experimental form gate failed:3/16 strict,4/16 routing,12form/evidence validation errors; baseline1/16 strict,7/16 routing with3wrong recipes. Default unchanged. Next limited cycle: synthetic development probe retaining rejected form output to distinguish schema versus citation failure, then simpler grounded evidence contract and NEW reviewed evaluation. Do not retry observed heldout. Preserve morphology/span issue separately. Consecutive no-progress count2; hourly automation ACTIVE.
 
 ## Связь с прежними экспериментами
 
