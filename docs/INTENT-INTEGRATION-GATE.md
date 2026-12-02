@@ -1,0 +1,13 @@
+# Catalog integration feasibility gate
+
+Hypothesis before execution: the frozen broad information classifier plus existing Intent v1 slots are sufficient to determine whether a procedural recipe answers the request. Before new model calls, test this necessary condition with hand-labeled synthetic requests and exact grounded slots. Acceptance: no procedural instruction for factual/causal questions; positive procedural requests match; unknown versions/products never match; missing version requires information. This is a deterministic contract test, not model accuracy or a heldout evaluation. If it fails, do not integrate or spend model tokens on a known inadequate contract.
+
+No prompts, weights, defaults or controller behavior changed. Qwen's role stays text understanding. New cases deliberately form a semantic collision; they are development counterexamples, not independently sampled evidence.
+
+## Verified result 2026-12-02
+
+Gate failed:4/6 expected routing outcomes. Procedure, causal question and format question have identical valid Intent v1 records (including exact source evidence), yet require different responses. Current decide() sends all three to exampleapp-v2-export. Unknown version, unknown product and missing version are correctly handled. This is a confirmed contract/controller limitation, not a measured Qwen failure. Full text remains available to decide(), but its current rules do not interpret the requested answer form; a purely slot-based integration cannot resolve this collision.
+
+Report runs/intent-integration-gate.json preserves cases, grounded intents and decisions.0local model calls,0local tokens. Coordinator authored and inspected the counterexamples; no external reviewer or model-generated data.166unit tests pass,3skipped. Neither test rerun nor plan writing is counted as model progress. No default promotion or unsafe integration; classifier20/20 result remains valid for its narrower claim.
+
+Next bounded stage: extend experimental understanding with requested answer form (procedure/fact/explanation/creative/unknown), separately from actor/outcome and with evidence/strict validation. Explicit controller rule may select a procedure only when procedure was requested; otherwise return knowledge_missing/unsupported as appropriate. Do not select based on hard-coded phrases from these examples. Predeclare metrics, independently author and review NEW cases, and compare complete routing with current default. Keep original parser/controller intact behind an experimental mode. The hypothesis that current fields alone suffice is closed after this decisive counterexample; hourly continuation stays ACTIVE. Consecutive cycles without accepted end-to-end progress1; no further repetitions of this feasibility check.
