@@ -235,3 +235,16 @@ unchanged. Raw report: `runs/intent-answer-form-2026-12-03.json`.
 
 Next bounded stage: run one disjoint replication set before any promotion,
 keeping actor extraction and answer-form routing separately measurable.
+
+## Answer-form replication — 2026-12-03 17:33 UTC
+
+The second independent replication reached 15/16 for answer-form gating versus
+15/16 semantic baseline, but produced one false-help classification for a plain
+conversation statement. The zero false-help criterion failed, so promotion is
+rejected and the answer-form-only hypothesis is closed. Candidate used 16 local
+calls and 3,417+419 input/output tokens. Raw report:
+`runs/intent-answer-form-replication-2026-12-03.json`.
+
+Next materially different approach: add a deterministic request-presence gate
+before model classification, so statements without a question or actionable
+request cannot enter the information catalog; evaluate it on a fresh set.
