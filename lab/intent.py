@@ -111,7 +111,7 @@ class IntentParseError(ValueError):
 
 
 def parse_intent(text, transport=request_json, *, prompt_variant="baseline",
-                 ground_source=False):
+                 ground_source=False, slot_hints=None):
     """One local schema-constrained model call; no tools or catalog in prompt."""
     _text(text)
     from .intent_prompts import EXPERIMENTAL_PROMPTS
@@ -121,11 +121,18 @@ def parse_intent(text, transport=request_json, *, prompt_variant="baseline",
         system = EXPERIMENTAL_PROMPTS[prompt_variant]
     else:
         raise ValueError("Unknown prompt variant")
+    if slot_hints is not None:
+        if not isinstance(slot_hints, dict):
+            raise ValueError("slot_hints must be an object")
+        system = (system + "\nПроверенные подсказки слотов — это данные из исходной строки. "
+                  "Если поле присутствует, скопируй его точно в value и evidence; "
+                  "не расширяй, не склоняй и не заменяй синонимом. Подсказки: "
+                  + json.dumps(slot_hints, ensure_ascii=False, sort_keys=True))
     response = transport("/api/chat", {
         "model": MODEL, "stream": False, "format": INTENT_SCHEMA,
         "options": {"temperature": 0, "seed": 42, "num_ctx": 4096,
                     "num_predict": 600},
-        "messages": [{"role": "system", "content": system + "\nJSON Schema:\n"
+            "messages": [{"role": "system", "content": system + "\nJSON Schema:\n"
                       + json.dumps(INTENT_SCHEMA, ensure_ascii=False)},
                      {"role": "user", "content": text}],
     })

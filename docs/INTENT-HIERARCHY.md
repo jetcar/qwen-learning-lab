@@ -116,3 +116,13 @@ made. Raw report: `runs/intent-prerouter-2026-12-03.json`.
 Next hypothesis: pre-extract approved product/version/operation spans for
 explicit procedures before Qwen slot parsing, then validate the model output
 against those spans rather than repairing its value after the call.
+
+## Slot-hint pre-extraction development — 2026-12-03 08:26 UTC
+
+`intent_slot_hints.extract_slot_hints` now extracts only literal product,
+version, and approved export-stem evidence before the Qwen slot call. The
+structured prompt receives these spans as copy-exact data; the existing source
+grounding validator remains in force. A fresh independent 16-case set was
+authored and reviewed before model calls. Three focused tests and the full
+harness passed 198 tests with 3 skips. No model call was made in this stage.
+The set is frozen for one evaluation in the next bounded cycle.
