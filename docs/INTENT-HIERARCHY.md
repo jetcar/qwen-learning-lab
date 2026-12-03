@@ -273,3 +273,15 @@ controlled integration review, while the default remains unchanged. Raw report:
 
 Next bounded stage: integrate the gate with the existing catalog route in an
 explicit experimental mode and verify unknown slots still fail closed.
+
+## Experimental catalog integration — 2026-12-03 20:34 UTC
+
+Added an explicit integration mode that applies request-presence and answer-form
+gates before delegating recipe choice to the unchanged deterministic `decide()`
+controller. Synthetic contract tests covered a known recipe, unknown product,
+unknown version, missing version, and a non-request statement; all failed-closed
+cases behaved as required. Full harness passed 215 tests with 3 skips and no
+model calls. Default routing remains unchanged.
+
+Next bounded stage: evaluate this integrated mode on a new independent
+end-to-end set with extraction telemetry before considering promotion.
