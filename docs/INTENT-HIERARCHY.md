@@ -23,3 +23,8 @@ Next bounded hypothesis: retain source-form classification; replace duplicated s
 ## Fresh grounding cases — 2026-12-02 23:22 UTC
 
 Sixteen new Russian requests were authored and reviewed before any model call: eight procedures (four catalog hits, one unknown product, one unknown version, and two missing parameters), two facts, two explanations, one creative request, two delegated executions, and one cancellation. The texts and IDs are disjoint from the quoted, source, and hierarchy case sets; slot alternatives accept only literal source spans or explicitly permitted inflected operation spans. Two case-integrity tests passed and the full harness passed 181 tests with 3 skips. No model call was made in this stage. These frozen cases are reserved for the next paired evaluation.
+## Paired grounding evaluation — 2026-12-03 00:22 UTC
+
+On the frozen 16-case set, baseline parsed 6/16 with 4 false ready matches; grounded source parsed 12/16 with zero false ready matches. Grounding used 22 transport calls versus 16 and consumed 10,418+646 local input/output tokens versus 14,826+1,265 for baseline. The candidate improved over baseline and removed unsafe ready matches, but failed the predeclared 90% acceptance threshold, so it is not promoted and no case-specific tuning was done. Failures included inflected operations, a fact misread as a procedure, and missing-parameter form errors. Raw report: `runs/intent-grounding-heldout.json`.
+
+Next hypothesis: keep grounding as a safety gate but separate form classification from slot extraction with a deterministic procedure-question guard; validate on a newly authored set rather than replaying these 16 cases.
