@@ -101,3 +101,18 @@ Next hypothesis: move procedure detection for explicit operation requests into
 a separate lexical pre-router before Qwen form classification, with a fresh
 set testing whether this prevents fact/explanation drift without changing
 slot extraction.
+
+## Lexical procedure pre-router evaluation — 2026-12-03 07:26 UTC
+
+On the frozen pre-router set, baseline parsed 8/16 with one false ready match.
+The pre-router parsed 14/16, classified all 16 forms correctly, and produced
+zero false ready matches. It used 16 transport calls and 10,615+731 local
+input/output tokens, versus 16 calls and 14,799+1,311 for baseline. It still
+missed the 90% acceptance threshold, so the candidate is closed. The two
+misses were slot evidence cases where Qwen emitted an expanded or unhandled
+inflection; no unsafe ready decision occurred. No case-specific tuning was
+made. Raw report: `runs/intent-prerouter-2026-12-03.json`.
+
+Next hypothesis: pre-extract approved product/version/operation spans for
+explicit procedures before Qwen slot parsing, then validate the model output
+against those spans rather than repairing its value after the call.
