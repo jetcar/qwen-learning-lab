@@ -75,3 +75,19 @@ set was authored and reviewed before model calls, with eight inflected
 procedure requests plus the six non-procedure forms. Seven focused tests and
 the full harness passed 192 tests with 3 skips. No model call was made in this
 stage. The new set is frozen for one evaluation in the next bounded cycle.
+
+## Operation-evidence normalizer evaluation — 2026-12-03 05:25 UTC
+
+On the frozen operation set, baseline parsed 8/16 with one false ready match.
+The normalizer parsed 12/16, classified 13/16 forms correctly, and produced
+zero false ready matches. It used 21 transport calls and 9,282+570 local
+input/output tokens, versus 16 calls and 14,787+1,322 for baseline. The
+candidate still missed the 90% acceptance threshold and is closed. Four
+failures were form routing or ungrounded inflection output; the normalizer did
+not create unsafe ready decisions. No case-specific tuning was made. Raw
+report: `runs/intent-operation-2026-12-03.json`.
+
+Next hypothesis: move procedure detection for explicit operation requests into
+a separate lexical pre-router before Qwen form classification, with a fresh
+set testing whether this prevents fact/explanation drift without changing
+slot extraction.
