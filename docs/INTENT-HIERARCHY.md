@@ -149,3 +149,19 @@ cancellation. IDs and texts are disjoint from every prior set. Four case-set
 tests and the full harness passed 199 tests with 3 skips. No model call was
 made in this stage. The set is frozen for the replication evaluation next
 cycle.
+
+## Slot-hint replication evaluation — 2026-12-03 11:27 UTC
+
+On the second frozen independent set, baseline parsed 10/16 with two false
+ready matches. Slot hints parsed 14/16, classified 15/16 forms correctly, and
+produced zero false ready matches. It used 17 transport calls and 11,465+736
+local input/output tokens, versus 16 calls and 14,800+1,315 for baseline. The
+replication missed the 90% acceptance threshold, so slot hints are not
+promoted. Both misses were explicit procedure requests where Qwen still
+returned an expanded operation phrase and source grounding failed closed. No
+case-specific tuning was made. Raw report:
+`runs/intent-slot-hints-replication-2026-12-03.json`.
+
+Next hypothesis: reconcile model slots with pre-extracted spans after parsing,
+using only exact approved spans and failing closed on disagreement; test on a
+third fresh set before any promotion.
