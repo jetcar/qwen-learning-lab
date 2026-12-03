@@ -48,3 +48,20 @@ form, source, hierarchy, grounding, and guard sets. Three integrity tests and
 the full harness passed 189 tests with 3 skips. No model call was made in this
 stage. The frozen set is reserved for one guard+grounding evaluation in the
 next bounded cycle.
+
+## Guard+grounding evaluation — 2026-12-03 03:23 UTC
+
+On the frozen independent 16-case set, baseline parsed 6/16 with one false
+ready match. Guard+grounding parsed 11/16, classified all 16 forms correctly,
+and produced zero false ready matches. It used 24 transport calls and
+12,578+817 local input/output tokens, versus 16 calls and 14,815+1,322 for the
+baseline. The safety improvement did not reach the predeclared 90% acceptance
+threshold, so the candidate is not promoted. The five misses were operation
+evidence failures: inflected or expanded export phrases were not accepted as
+the catalog operation, leaving a safe needs-information result. No case was
+retuned after inspection. Raw report: `runs/intent-guard-grounding-2026-12-03.json`.
+
+Next hypothesis: close the exact-span-only operation rule and test a separate
+deterministic operation-evidence normalizer against a newly authored set; it
+may map approved inflections to the catalog operation only when the source
+contains the corresponding export stem, while preserving the safety gate.
