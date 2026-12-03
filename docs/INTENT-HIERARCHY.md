@@ -177,3 +177,20 @@ focused tests, and the full harness passed 201 tests with 3 skips; no model call
 was made. The candidate remains unpromoted pending one evaluation on this frozen
 set. Raw evaluation report will be recorded in
 `runs/intent-slot-reconcile-2026-12-03.json`.
+
+## Slot reconciliation evaluation — 2026-12-03 13:29 UTC
+
+On the third frozen independent set, baseline parsed 9/16 with one false ready
+match. Reconciliation parsed 12/16, classified all 16 forms correctly, and
+reduced false ready matches to zero, using 17 calls and 10,862+752 local
+input/output tokens versus baseline 16 calls and 14,805+1,333. The result
+missed the 90% acceptance threshold, so this hypothesis is closed and remains
+unpromoted. Four misses exposed a boundary between literal slot recovery and
+decision semantics: one inflected operation was rejected, two procedure cases
+retained non-blocking constraints as unresolved, and one expanded operation was
+reported as an ambiguity. No case-specific tuning was made. Raw report:
+`runs/intent-slot-reconcile-2026-12-03.json`.
+
+Next materially different hypothesis: extract desired outcome and intended actor
+as separate fields before explicit controller classification, with ambiguous or
+execution-directed actor values failing closed.
