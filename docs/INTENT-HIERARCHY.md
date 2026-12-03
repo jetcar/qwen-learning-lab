@@ -165,3 +165,15 @@ case-specific tuning was made. Raw report:
 Next hypothesis: reconcile model slots with pre-extracted spans after parsing,
 using only exact approved spans and failing closed on disagreement; test on a
 third fresh set before any promotion.
+
+## Slot reconciliation development — 2026-12-03 12:28 UTC
+
+Implemented a post-parse reconciliation boundary that replaces only approved
+literal product, version, and operation slots with pre-extracted spans; other
+model output remains unchanged and validation still fails closed. A third fresh
+independent set was authored and reviewed before any model call: 16 disjoint
+cases with eight procedures and eight non-procedure requests. Case integrity,
+focused tests, and the full harness passed 201 tests with 3 skips; no model call
+was made. The candidate remains unpromoted pending one evaluation on this frozen
+set. Raw evaluation report will be recorded in
+`runs/intent-slot-reconcile-2026-12-03.json`.
