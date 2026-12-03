@@ -318,3 +318,17 @@ requests, and one plain statement. IDs and texts are disjoint from the first
 end-to-end set. Case uniqueness and status coverage passed, and the full
 harness passed 218 tests with 3 skips. No model calls were made; the set is
 frozen for one replication evaluation in the next bounded cycle.
+
+## End-to-end replication evaluation — 2026-12-03 23:38 UTC
+
+The repaired experimental integration reached 16/16 on the second independent
+16-case set. It used 32 local calls and 18146+1655 input/output tokens and
+preserved the fail-closed rule: no non-procedure case became
+`instruction_ready`. The predeclared 90%/zero-false-ready acceptance gate
+passed on this replication, so the integrated mode is accepted for controlled
+use; default routing remains unchanged. Full harness verification remained
+green at 218 tests with 3 skips. Raw report:
+`runs/intent-end-to-end-replication-2026-12-03.json`.
+
+Next bounded stage: run a fresh negative/ambiguity stress set before any
+promotion decision.
