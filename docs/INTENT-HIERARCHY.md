@@ -222,3 +222,16 @@ understanding error, not a catalog or execution action. Raw report:
 Next materially different approach: add an explicit answer-form field separate
 from outcome/actor so creative generation cannot enter the information catalog,
 then test on a fresh independent set.
+
+## Answer-form evaluation — 2026-12-03 16:32 UTC
+
+On a fresh independent 16-request set, the semantic baseline passed 15/16.
+Adding a separate `answer_form` extraction and allowing only fact,
+explanation, or procedure forms into the catalog passed 16/16 with zero
+false-help cases. The candidate used 16 local calls and 3,431+418
+input/output tokens and met the predeclared 90%/zero-false-help gate. The
+experimental mode is accepted for a replication check; the default remains
+unchanged. Raw report: `runs/intent-answer-form-2026-12-03.json`.
+
+Next bounded stage: run one disjoint replication set before any promotion,
+keeping actor extraction and answer-form routing separately measurable.
