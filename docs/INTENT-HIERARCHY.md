@@ -126,3 +126,16 @@ grounding validator remains in force. A fresh independent 16-case set was
 authored and reviewed before model calls. Three focused tests and the full
 harness passed 198 tests with 3 skips. No model call was made in this stage.
 The set is frozen for one evaluation in the next bounded cycle.
+
+## Slot-hint pre-extraction evaluation — 2026-12-03 09:26 UTC
+
+On the frozen independent 16-case set, baseline parsed 7/16 with three false
+ready matches. Slot hints parsed 15/16, classified all 16 forms correctly,
+and produced zero false ready matches, meeting the predeclared 90% acceptance
+criterion. It used 16 transport calls and 11,291+717 local input/output
+tokens, versus 16 calls and 14,795+1,298 for baseline. The candidate is
+accepted for replication but is not yet the default route. Full harness passed
+198 tests with 3 skips. Raw report: `runs/intent-slot-hints-2026-12-03.json`.
+
+Next bounded stage: author and evaluate one second fresh set to check that the
+slot-hint gain transfers before promoting the route.
