@@ -260,3 +260,16 @@ accepted for replication. Default routing remains unchanged. Raw report:
 `runs/intent-request-gate-2026-12-03.json`.
 
 Next bounded stage: run one disjoint replication set before promotion.
+
+## Request-presence gate replication — 2026-12-03 19:34 UTC
+
+On the second independent replication, semantic baseline passed 9/16 while
+request-presence gating plus answer-form extraction passed 16/16 with zero
+false-help cases. Candidate input/output tokens were 1,704+213, with model
+calls limited to request-bearing cases. The predeclared 90%/zero-false-help
+criterion passed on both fresh sets; the experimental gate is accepted for a
+controlled integration review, while the default remains unchanged. Raw report:
+`runs/intent-request-gate-replication-2026-12-03.json`.
+
+Next bounded stage: integrate the gate with the existing catalog route in an
+explicit experimental mode and verify unknown slots still fail closed.
