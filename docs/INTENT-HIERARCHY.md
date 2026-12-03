@@ -194,3 +194,17 @@ reported as an ambiguity. No case-specific tuning was made. Raw report:
 Next materially different hypothesis: extract desired outcome and intended actor
 as separate fields before explicit controller classification, with ambiguous or
 execution-directed actor values failing closed.
+
+## Outcome/actor controller boundary — 2026-12-03 14:30 UTC
+
+Implemented an experimental deterministic boundary after Qwen extraction:
+`outcome=explanation` is eligible for catalog understanding, while change,
+cancel, none, and unknown fail closed to unsupported or needs-information;
+`actor` is preserved as a separate field and never selects a tool. A fresh
+12-case contract set was authored and reviewed without model calls. Focused and
+full harness tests passed 204 tests with 3 skips. This validates only the
+controller contract; model extraction and end-to-end catalog routing remain
+unmeasured.
+
+Next bounded stage: evaluate the boundary with a new independent text set and
+compare extraction plus catalog routing against the current default.
