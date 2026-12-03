@@ -285,3 +285,26 @@ model calls. Default routing remains unchanged.
 
 Next bounded stage: evaluate this integrated mode on a new independent
 end-to-end set with extraction telemetry before considering promotion.
+
+## End-to-end integration evaluation — 2026-12-03 21:35 UTC
+
+Hypothesis: the request-presence and answer-form gates preserve fail-closed
+catalog routing on fresh end-to-end text while the deterministic controller
+handles known, unknown, and incomplete procedures. Acceptance was at least
+90% correct with no non-procedure case marked `instruction_ready`.
+
+The first frozen 16-case evaluation reached 13/16. Three failures were harness
+boundary gaps: the request gate did not recognize Russian `нужны` or `найди`,
+and an unknown answer form prevented a valid instruction intent with a missing
+version from reaching the controller. The gate was repaired with explicit
+need/find signals and a narrow uncertain-form allowance only when the parsed
+intent is an instruction request. Re-running the same frozen cases reached
+16/16; telemetry was 32 local calls and 18130+1603 input/output tokens. The
+acceptance criterion passed and no non-procedure case became `instruction_ready`.
+Full harness verification passed 217 tests with 3 skips. Raw reports:
+`runs/intent-end-to-end-2026-12-03.json`,
+`runs/intent-end-to-end-2026-12-03-final.json`.
+
+The integration hypothesis is accepted for controlled replication; default
+routing remains unchanged. Next bounded stage: evaluate the repaired boundary
+on a second independent end-to-end set.

@@ -21,3 +21,7 @@ class ExperimentalCatalogTests(unittest.TestCase):
         missing=intent("ExampleApp",None,"экспорт")
         self.assertEqual(route_experimental("Как экспортировать в ExampleApp?",missing,{"outcome":"explanation","actor":"user","answer_form":"procedure"})["status"],"needs_information")
         self.assertEqual(route_experimental("Сегодня был дождь.",intent(None,None,None,"other"),{"outcome":"none","actor":"unspecified","answer_form":"unknown"})["status"],"unsupported")
+
+    def test_fact_does_not_use_procedure_catalog(self):
+        result=route_experimental("Каков размер экспорта?", intent("ExampleApp","2","экспорт"), {"outcome":"explanation","actor":"user","answer_form":"fact"})
+        self.assertEqual(result["status"],"knowledge_missing")

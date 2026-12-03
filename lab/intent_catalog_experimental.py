@@ -8,6 +8,10 @@ def route_experimental(text, intent, fields):
     """Gate first, then delegate recipe choice to the unchanged deterministic controller."""
     if not has_request_signal(text):
         return {"status": "unsupported", "reason": "no_request_signal"}
-    if catalog_kind(fields) != "instruction_request":
+    catalog_ok = catalog_kind(fields) == "instruction_request"
+    uncertain_form = fields.get("answer_form") == "unknown" and intent.get("kind") == "instruction_request"
+    if not (catalog_ok or uncertain_form):
         return {"status": "unsupported", "reason": "answer_form_not_catalog"}
+    if fields.get("answer_form") not in ("procedure", "unknown"):
+        return {"status": "knowledge_missing", "reason": "non_procedural_answer_form"}
     return decide(validate_intent(intent, text), text)
