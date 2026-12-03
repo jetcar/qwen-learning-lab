@@ -141,8 +141,9 @@ def parse_intent(text, transport=request_json, *, prompt_variant="baseline",
             raise ValueError("Missing or oversized model content")
         intent = json.loads(content, object_pairs_hook=_unique_pairs)
         if ground_source:
-            from .intent_spans import ground_slots
+            from .intent_spans import ground_slots, normalize_operation_evidence
             intent = ground_slots(intent, text)
+            intent = normalize_operation_evidence(intent, text)
         intent = validate_intent(intent, text)
     except (ValueError, RecursionError) as exc:
         raise IntentParseError(str(exc), tokens) from exc

@@ -65,3 +65,13 @@ Next hypothesis: close the exact-span-only operation rule and test a separate
 deterministic operation-evidence normalizer against a newly authored set; it
 may map approved inflections to the catalog operation only when the source
 contains the corresponding export stem, while preserving the safety gate.
+
+## Operation-evidence normalizer development — 2026-12-03 04:24 UTC
+
+`normalize_operation_evidence` was added as a separate deterministic boundary.
+It canonicalizes only approved inflections carrying the literal `экспорт`
+stem; synonyms such as `выгрузка` remain unknown. A new independent 16-case
+set was authored and reviewed before model calls, with eight inflected
+procedure requests plus the six non-procedure forms. Seven focused tests and
+the full harness passed 192 tests with 3 skips. No model call was made in this
+stage. The new set is frozen for one evaluation in the next bounded cycle.

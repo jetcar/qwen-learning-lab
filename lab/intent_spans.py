@@ -42,3 +42,36 @@ def ground_slots(intent, text):
             grounded[field] = span
             grounded["evidence"][field] = span
     return grounded
+
+
+_EXPORT_STEM = re.compile(
+    r"\bэкспорт(?:а|у|ом|е|ы|ировать|ирования|ированный|ный)?\b",
+    flags=re.IGNORECASE,
+)
+
+
+def normalize_operation_evidence(intent, text):
+    """Canonicalize approved inflections of the export operation.
+
+    This is deliberately narrower than synonym expansion: only a source
+    substring with the known ``экспорт`` stem is accepted, and the canonical
+    value remains grounded by the literal ``экспорт`` substring.
+    """
+    if not isinstance(intent, dict) or not isinstance(text, str):
+        raise ValueError("Intent and text are required")
+    normalized = copy.deepcopy(intent)
+    operation = normalized.get("operation")
+    if not isinstance(operation, str) or not operation.strip():
+        return normalized
+    if operation.casefold() in {"экспорт", "включить экспорт", "экспорт данных"}:
+        return normalized
+    match = _EXPORT_STEM.search(text)
+    if not match:
+        return normalized
+    normalized["operation"] = "экспорт"
+    normalized.setdefault("evidence", {})["operation"] = "экспорт"
+    normalized["ambiguities"] = [
+        item for item in normalized.get("ambiguities", [])
+        if not (isinstance(item, str) and item.startswith("operation="))
+    ]
+    return normalized
