@@ -76,6 +76,16 @@ procedure requests plus the six non-procedure forms. Seven focused tests and
 the full harness passed 192 tests with 3 skips. No model call was made in this
 stage. The new set is frozen for one evaluation in the next bounded cycle.
 
+## Lexical procedure pre-router development — 2026-12-03 06:26 UTC
+
+`intent_prerouter.pre_route_form` was added as a separate boundary. It bypasses
+form-model classification only for explicit self-help wording, blocks
+execution/cancellation/creative/cause cues, and leaves other requests to
+Qwen. A fresh independent 16-case set was authored and reviewed before model
+calls; six focused tests and the full harness passed 195 tests with 3 skips.
+No model call was made in this stage. The set is frozen for one evaluation in
+the next bounded cycle.
+
 ## Operation-evidence normalizer evaluation — 2026-12-03 05:25 UTC
 
 On the frozen operation set, baseline parsed 8/16 with one false ready match.
