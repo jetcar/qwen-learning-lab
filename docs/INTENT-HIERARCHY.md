@@ -139,3 +139,13 @@ accepted for replication but is not yet the default route. Full harness passed
 
 Next bounded stage: author and evaluate one second fresh set to check that the
 slot-hint gain transfers before promoting the route.
+
+## Slot-hint replication set — 2026-12-03 10:26 UTC
+
+A second independent 16-case replication set was authored and reviewed before
+any model call: eight explicit procedures (known and unknown catalog entries),
+two facts, two explanations, one creative request, two executions, and one
+cancellation. IDs and texts are disjoint from every prior set. Four case-set
+tests and the full harness passed 199 tests with 3 skips. No model call was
+made in this stage. The set is frozen for the replication evaluation next
+cycle.

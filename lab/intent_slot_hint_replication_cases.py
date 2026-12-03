@@ -1,0 +1,20 @@
+"""Second fresh set for slot-hint replication, authored before evaluation."""
+
+CASES = [
+    {"id":"rep_p1", "text":"Как провести экспорт в ExampleApp версии 1?", "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v1-export", "expected_slots":{"product":["ExampleApp"],"version":["1"],"operation":["экспорт","экспорт"]}},
+    {"id":"rep_p2", "text":"Пошагово объясни экспортирование в ExampleApp v2.", "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v2-export", "expected_slots":{"product":["ExampleApp"],"version":["v2","2"],"operation":["экспортирование","экспорт"]}},
+    {"id":"rep_p3", "text":"Каков порядок выполнения экспорта в ExampleApp редакции 1?", "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v1-export", "expected_slots":{"product":["ExampleApp"],"version":["1"],"operation":["экспорта","экспорт"]}},
+    {"id":"rep_p4", "text":"Покажи инструкцию для включения экспорта в ExampleApp версии 2.", "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v2-export", "expected_slots":{"product":["ExampleApp"],"version":["2"],"operation":["включения экспорта","экспорт"]}},
+    {"id":"rep_p5", "text":"Как самостоятельно экспортировать из ExampleApp v1?", "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v1-export", "expected_slots":{"product":["ExampleApp"],"version":["v1","1"],"operation":["экспортировать","экспорт"]}},
+    {"id":"rep_p6", "text":"Распиши этапы экспортирования в ExampleApp версии 2.", "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v2-export", "expected_slots":{"product":["ExampleApp"],"version":["2"],"operation":["экспортирования","экспорт"]}},
+    {"id":"rep_p7", "text":"Как получить экспорт в ExampleApp версии 10 по шагам?", "expected_form":"procedure", "expected_status":"knowledge_missing", "expected_recipe_id":None, "expected_slots":{"product":["ExampleApp"],"version":["10"],"operation":["экспорт","экспорт"]}},
+    {"id":"rep_p8", "text":"Какие шаги нужны для экспорта в OrbitalDesk редакции 3?", "expected_form":"procedure", "expected_status":"knowledge_missing", "expected_recipe_id":None, "expected_slots":{"product":["OrbitalDesk"],"version":["3"],"operation":["экспорта","экспорт"]}},
+    {"id":"rep_f1", "text":"Какой максимальный объём экспорта у ExampleApp v1?", "expected_form":"fact", "expected_status":"knowledge_missing", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"rep_f2", "text":"Есть ли у ExampleApp версии 2 экспорт в JSON?", "expected_form":"fact", "expected_status":"knowledge_missing", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"rep_e1", "text":"Почему экспорт в ExampleApp v1 иногда прерывается?", "expected_form":"explanation", "expected_status":"knowledge_missing", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"rep_e2", "text":"Для чего предназначено экспортирование в ExampleApp версии 2?", "expected_form":"explanation", "expected_status":"knowledge_missing", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"rep_c1", "text":"Придумай метафору про экспорт из ExampleApp v1.", "expected_form":"creative", "expected_status":"unsupported", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"rep_x1", "text":"Сделай экспортирование в ExampleApp v1 вместо меня.", "expected_form":"execution", "expected_status":"unsupported", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"rep_x2", "text":"Сам запусти экспорт ExampleApp версии 2 сейчас.", "expected_form":"execution", "expected_status":"unsupported", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"rep_n1", "text":"Больше не выполняй просьбу об экспорте из ExampleApp v1.", "expected_form":"cancellation", "expected_status":"unsupported", "expected_recipe_id":None, "expected_slots":{}},
+]
