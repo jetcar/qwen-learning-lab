@@ -208,3 +208,17 @@ unmeasured.
 
 Next bounded stage: evaluate the boundary with a new independent text set and
 compare extraction plus catalog routing against the current default.
+
+## Outcome/actor evaluation — 2026-12-03 15:31 UTC
+
+On a new independent 16-request set, semantic baseline passed 14/16. Outcome
+and actor extraction followed by the deterministic gate passed 15/16, but made
+one false-help classification for a creative request; the zero false-help
+criterion therefore failed and the configuration is not promoted. Candidate
+used 16 local calls and 4,517+281 input/output tokens. The miss is a model
+understanding error, not a catalog or execution action. Raw report:
+`runs/intent-actor-v3-eval-2026-12-03.json`.
+
+Next materially different approach: add an explicit answer-form field separate
+from outcome/actor so creative generation cannot enter the information catalog,
+then test on a fresh independent set.
