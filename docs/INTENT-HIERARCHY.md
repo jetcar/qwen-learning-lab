@@ -28,3 +28,12 @@ Sixteen new Russian requests were authored and reviewed before any model call: e
 On the frozen 16-case set, baseline parsed 6/16 with 4 false ready matches; grounded source parsed 12/16 with zero false ready matches. Grounding used 22 transport calls versus 16 and consumed 10,418+646 local input/output tokens versus 14,826+1,265 for baseline. The candidate improved over baseline and removed unsafe ready matches, but failed the predeclared 90% acceptance threshold, so it is not promoted and no case-specific tuning was done. Failures included inflected operations, a fact misread as a procedure, and missing-parameter form errors. Raw report: `runs/intent-grounding-heldout.json`.
 
 Next hypothesis: keep grounding as a safety gate but separate form classification from slot extraction with a deterministic procedure-question guard; validate on a newly authored set rather than replaying these 16 cases.
+
+## Procedure-form guard development — 2026-12-03 01:22 UTC
+
+`intent_form_guard.guard_form` was added with explicit lexical cues only. It
+promotes clear self-help cues to procedure, maps explicit fact/cause cues away
+from procedure, and blocks execution, cancellation, and creative requests. A
+fresh 12-case set was checked before model calls; five guard tests and the full
+harness passed 186 tests with 3 skips. The guard is enabled only for the
+source-form route. No model call or heldout rerun was made in this stage.

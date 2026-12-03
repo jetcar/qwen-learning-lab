@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Current stage: docs/INTENT-HIERARCHY.md. Hierarchy failed:13/16 versus source control15/16, zero wrong recipes; extra stages added errors. Grounded-source on fresh16 improved 12/16 vs baseline6/16 and reduced false ready matches 4 to 0, but missed 90% acceptance; default unchanged. Full harness before evaluation passed 181 tests/3 skips. Next: retain grounding as safety gate and test a deterministic procedure-question guard on fresh data. Consecutive candidate failures5; hourly continuation ACTIVE.
+Current stage: docs/INTENT-HIERARCHY.md. Hierarchy failed:13/16 versus source control15/16, zero wrong recipes. Grounded-source on fresh16 improved 12/16 vs baseline6/16 and reduced false ready matches 4 to 0, but missed 90% acceptance; default unchanged. A deterministic procedure-form guard was enabled only for source-form, validated on fresh12; full harness passed 186 tests/3 skips. Next: author/review a fresh paired set, then evaluate guard+grounding once. Consecutive candidate failures5; hourly continuation ACTIVE.
 
 ## Связь с прежними экспериментами
 

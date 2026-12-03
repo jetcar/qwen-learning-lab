@@ -4,6 +4,7 @@ import hashlib
 from .evaluate import MODEL, request_json
 from .intent import _text, _unique_pairs, IntentParseError, parse_intent, decide
 from .intent_split import TOKEN_KEYS, combine_usage
+from .intent_form_guard import guard_form
 
 FORMS = ('procedure', 'fact', 'explanation', 'creative', 'execution', 'cancellation', 'unknown')
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['form', 'evidence'],
@@ -84,6 +85,8 @@ def route(text, transport=request_json, *, form_variant='quoted'):
         raise ValueError('Unknown form variant')
     extractor = extract_form if form_variant == 'quoted' else extract_source_form
     form, usage = extractor(text, transport)
+    if form_variant == 'source':
+        form = {**form, 'form': guard_form(text, form['form'])}
     label = form['form']
     if label != 'procedure':
         status = ('knowledge_missing' if label in ('fact', 'explanation') else
