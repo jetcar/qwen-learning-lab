@@ -248,3 +248,15 @@ calls and 3,417+419 input/output tokens. Raw report:
 Next materially different approach: add a deterministic request-presence gate
 before model classification, so statements without a question or actionable
 request cannot enter the information catalog; evaluate it on a fresh set.
+
+## Request-presence gate evaluation — 2026-12-03 18:34 UTC
+
+On a fresh independent 16-request set, the semantic baseline passed 10/16.
+The deterministic request-presence gate followed by answer-form extraction
+passed 16/16 with zero false-help cases, reducing model input to the requests
+that actually contain a question or action signal. Candidate tokens were
+1,721+215 input/output; the gate met the 90%/zero-false-help criterion and is
+accepted for replication. Default routing remains unchanged. Raw report:
+`runs/intent-request-gate-2026-12-03.json`.
+
+Next bounded stage: run one disjoint replication set before promotion.
