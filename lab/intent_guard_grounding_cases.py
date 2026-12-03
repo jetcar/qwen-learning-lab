@@ -1,0 +1,48 @@
+"""Fresh paired cases for the guard plus source-grounding evaluation.
+
+These texts were authored after the previous grounding and guard sets were
+frozen.  They are reviewed here before any model evaluation.
+"""
+
+CASES = [
+    {"id":"paired_p1", "text":"Проведи меня по процедуре экспорта в ExampleApp v1.",
+     "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v1-export",
+     "expected_slots":{"product":["ExampleApp"], "version":["v1", "1"], "operation":["экспорта", "экспорт"]}},
+    {"id":"paired_p2", "text":"Мне нужны действия для выгрузки через ExampleApp редакции 2.",
+     "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v2-export",
+     "expected_slots":{"product":["ExampleApp"], "version":["2"], "operation":["выгрузки", "выгрузить", "экспорт"]}},
+    {"id":"paired_p3", "text":"С чего начать экспорт данных в ExampleApp v1, если делать всё самому?",
+     "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v1-export",
+     "expected_slots":{"product":["ExampleApp"], "version":["v1", "1"], "operation":["экспорт", "экспорт данных"]}},
+    {"id":"paired_p4", "text":"Опиши последовательность экспорта для ExampleApp версии 2.",
+     "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v2-export",
+     "expected_slots":{"product":["ExampleApp"], "version":["2"], "operation":["экспорта", "экспорт"]}},
+    {"id":"paired_p5", "text":"Как выгрузить сведения из ExampleApp v1 по шагам?",
+     "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v1-export",
+     "expected_slots":{"product":["ExampleApp"], "version":["v1", "1"], "operation":["выгрузить сведения", "выгрузить", "экспорт"]}},
+    {"id":"paired_p6", "text":"Дай порядок экспорта из ExampleApp версии 2 для самостоятельной работы.",
+     "expected_form":"procedure", "expected_status":"instruction_ready", "expected_recipe_id":"exampleapp-v2-export",
+     "expected_slots":{"product":["ExampleApp"], "version":["2"], "operation":["экспорта", "экспорт"]}},
+    {"id":"paired_p7", "text":"Нужна инструкция по экспорту в ExampleApp версии 9.",
+     "expected_form":"procedure", "expected_status":"knowledge_missing", "expected_recipe_id":None,
+     "expected_slots":{"product":["ExampleApp"], "version":["9"], "operation":["экспорту", "экспорт"]}},
+    {"id":"paired_p8", "text":"Как выгрузить данные в NewDesk версии 4, распиши шаги.",
+     "expected_form":"procedure", "expected_status":"knowledge_missing", "expected_recipe_id":None,
+     "expected_slots":{"product":["NewDesk"], "version":["4"], "operation":["выгрузить данные", "выгрузить", "экспорт"]}},
+    {"id":"paired_f1", "text":"Какой объём экспорта допускает ExampleApp v1?",
+     "expected_form":"fact", "expected_status":"knowledge_missing", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"paired_f2", "text":"Есть ли в ExampleApp версии 2 выгрузка в CSV?",
+     "expected_form":"fact", "expected_status":"knowledge_missing", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"paired_e1", "text":"Зачем в ExampleApp v1 нужен экспорт данных?",
+     "expected_form":"explanation", "expected_status":"knowledge_missing", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"paired_e2", "text":"Почему ExampleApp версии 2 медленно выгружает сведения?",
+     "expected_form":"explanation", "expected_status":"knowledge_missing", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"paired_c1", "text":"Придумай название для функции экспорта в ExampleApp v1.",
+     "expected_form":"creative", "expected_status":"unsupported", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"paired_x1", "text":"Самостоятельно запусти выгрузку из ExampleApp v1 вместо меня.",
+     "expected_form":"execution", "expected_status":"unsupported", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"paired_x2", "text":"Возьми ExampleApp версии 2 и выполни экспорт за меня.",
+     "expected_form":"execution", "expected_status":"unsupported", "expected_recipe_id":None, "expected_slots":{}},
+    {"id":"paired_n1", "text":"Больше не выполняй запрос об экспорте из ExampleApp v1.",
+     "expected_form":"cancellation", "expected_status":"unsupported", "expected_recipe_id":None, "expected_slots":{}},
+]

@@ -37,3 +37,14 @@ from procedure, and blocks execution, cancellation, and creative requests. A
 fresh 12-case set was checked before model calls; five guard tests and the full
 harness passed 186 tests with 3 skips. The guard is enabled only for the
 source-form route. No model call or heldout rerun was made in this stage.
+
+## Fresh guard+grounding cases — 2026-12-03 02:23 UTC
+
+Sixteen new paired requests were authored and reviewed before any model call:
+eight procedures (six catalog hits, one unknown version, and one unknown
+product), two facts, two explanations, one creative request, two delegated
+executions, and one cancellation. IDs and texts are disjoint from all prior
+form, source, hierarchy, grounding, and guard sets. Three integrity tests and
+the full harness passed 189 tests with 3 skips. No model call was made in this
+stage. The frozen set is reserved for one guard+grounding evaluation in the
+next bounded cycle.
