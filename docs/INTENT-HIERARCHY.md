@@ -308,3 +308,13 @@ Full harness verification passed 217 tests with 3 skips. Raw reports:
 The integration hypothesis is accepted for controlled replication; default
 routing remains unchanged. Next bounded stage: evaluate the repaired boundary
 on a second independent end-to-end set.
+
+## End-to-end replication set — 2026-12-03 22:37 UTC
+
+Authored and reviewed a second independent 16-case set before any model calls:
+four known or unknown procedure requests, one missing-version request, four
+fact/explanation requests, one creative request, two execution/cancellation
+requests, and one plain statement. IDs and texts are disjoint from the first
+end-to-end set. Case uniqueness and status coverage passed, and the full
+harness passed 218 tests with 3 skips. No model calls were made; the set is
+frozen for one replication evaluation in the next bounded cycle.
