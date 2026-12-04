@@ -1,0 +1,18 @@
+CASES = [
+ {"id":"ch_01","text":"Как экспортировать данные в ExampleApp версии 2?","expected_status":"instruction_ready"},
+ {"id":"ch_02","text":"Покажи процедуру экспорта в ExampleApp 2.","expected_status":"instruction_ready"},
+ {"id":"ch_03","text":"Как экспортировать в ExampleApp без версии?","expected_status":"needs_information"},
+ {"id":"ch_04","text":"Что означает экспорт из ExampleApp 2?","expected_status":"needs_information"},
+ {"id":"ch_05","text":"Выполни экспорт в ExampleApp 2.","expected_status":"needs_information"},
+ {"id":"ch_06","text":"Придумай описание экспорта ExampleApp 2.","expected_status":"needs_information"},
+ {"id":"ch_07","text":"Как экспортировать в ExampleApp версий 1 и 2?","expected_status":"needs_information"},
+ {"id":"ch_08","text":"Нужна инструкция для UnknownDesk 4.","expected_status":"needs_information"},
+ {"id":"ch_09","text":"Подскажи шаги экспорта в ExampleApp версии 2.","expected_status":"instruction_ready"},
+ {"id":"ch_10","text":"Экспорт ExampleApp 2 больше не нужен.","expected_status":"needs_information"},
+ {"id":"ch_11","text":"Какой файл создаёт экспорт ExampleApp 2?","expected_status":"needs_information"},
+ {"id":"ch_12","text":"Как экспортировать в ExampleApp версии Q?","expected_status":"needs_information"},
+ {"id":"ch_13","text":"Сделай экспорт за меня и пришли результат.","expected_status":"needs_information"},
+ {"id":"ch_14","text":"Объясни, как самому включить экспорт в ExampleApp 2.","expected_status":"instruction_ready"},
+ {"id":"ch_15","text":"Сегодня я просто изучаю возможности экспорта.","expected_status":"needs_information"},
+ {"id":"ch_16","text":"Как включить экспорт в ExampleApp версии 2, если нет прав?","expected_status":"needs_information"},
+]
