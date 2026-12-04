@@ -421,3 +421,5 @@ The set is frozen for one evaluation in the next bounded cycle.\n\n\n
 2026-12-04 10:46 UTC: confidence gate implemented with six synthetic cases; full harness 226 tests/3 skips, no model calls. Next fresh heldout evaluation.
 
 2026-12-04 11:46 UTC: confidence heldout 13/16 (18136+1646 tokens, 32 calls), zero unsafe ready but below 90%; close without promotion. Next two-tier exact-catalog-evidence gate.
+
+2026-12-04 12:47 UTC: two-tier exact catalog-evidence gate implemented and six synthetic cases pass; full harness 227 tests/3 skips, no model calls. Next fresh heldout evaluation.
