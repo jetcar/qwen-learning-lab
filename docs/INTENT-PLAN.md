@@ -86,3 +86,5 @@ Current stage: docs/INTENT-HIERARCHY.md. Experimental catalog integration was ev
 
 ## User resumed autonomous research
 User explicitly revoked the three-failure stop rule. Hourly automation is ACTIVE. Close failed hypotheses and change approach after repeated failures; do not pause the entire experiment for quality failures. This supersedes the earlier stopped status above. Next bounded hypothesis: separately extract desired outcome and intended actor, then classify by explicit rules. Predeclare acceptance and use fresh independent heldout. Existing scope and safety restrictions remain.\n\n\n
+
+2026-12-04 06:43 UTC: typed uncertainty route implemented from validated ambiguity, constraints, missing slots and actor fields only; 16 fresh synthetic cases pass and full harness is 224 tests/3 skips. No model calls. Next: heldout evaluation; candidate failures remain2.

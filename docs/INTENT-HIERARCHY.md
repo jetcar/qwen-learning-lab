@@ -409,3 +409,5 @@ cancellation contradictions, and plain negative statements. IDs and texts are
 disjoint from both end-to-end sets. Uniqueness and negative-boundary coverage
 passed; full harness passed 219 tests with 3 skips. No model calls were made.
 The set is frozen for one evaluation in the next bounded cycle.\n\n\n
+
+2026-12-04 06:43 UTC: typed uncertainty route implemented from validated structured fields only; 16 fresh synthetic cases pass, full harness 224 tests/3 skips, no model calls. Next: heldout evaluation; candidate failures2.
