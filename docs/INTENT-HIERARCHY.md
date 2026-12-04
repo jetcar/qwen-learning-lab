@@ -127,6 +127,20 @@ authored and reviewed before model calls. Three focused tests and the full
 harness passed 198 tests with 3 skips. No model call was made in this stage.
 The set is frozen for one evaluation in the next bounded cycle.
 
+## Ambiguity/creative preflight evaluation — 2026-12-04 03:42 UTC
+
+On the second fresh 16-case stress set, the preflight integration passed 15/16
+with 32 local calls and 18128+1572 input/output tokens. The predeclared
+90%/zero-unsafe-ready gate passed, and no non-procedure case became
+`instruction_ready`. The sole miss was a mixed conversational/request sentence
+that remained `knowledge_missing` instead of `unsupported`; this is safe but
+shows the boundary still needs replication before promotion. Raw report:
+`runs/intent-preflight-stress-2026-12-04.json`.
+
+The preflight hypothesis is accepted for replication, not promotion. Next
+bounded stage: author a third independent ambiguity/creative set and evaluate
+it once before changing the rules.
+
 ## Negative and ambiguity stress evaluation — 2026-12-04 01:41 UTC
 
 On the frozen stress set, the repaired integration passed 11/16 with 32 local
