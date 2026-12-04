@@ -127,6 +127,21 @@ authored and reviewed before model calls. Three focused tests and the full
 harness passed 198 tests with 3 skips. No model call was made in this stage.
 The set is frozen for one evaluation in the next bounded cycle.
 
+## Ambiguity/creative preflight replication — 2026-12-04 05:42 UTC
+
+The third independent stress set reached 11/16 with 32 local calls and
+18140+1567 input/output tokens, so the 90% acceptance gate failed. There were
+no unsafe `instruction_ready` decisions, but the preflight overfit the first
+stress wording: a known procedure was blocked, an unknown product became
+`needs_information`, a version conflict was missed, and mixed/unknown cases
+had unstable safe statuses. The lexical preflight hypothesis is closed and
+not promoted. Raw report:
+`runs/intent-preflight-replication-2026-12-04.json`.
+
+Next materially different approach: stop extending cue lists and evaluate a
+typed uncertainty contract that preserves Qwen's explicit ambiguity evidence
+for the controller, on a newly authored set.
+
 ## Ambiguity/creative preflight evaluation — 2026-12-04 03:42 UTC
 
 On the second fresh 16-case stress set, the preflight integration passed 15/16
