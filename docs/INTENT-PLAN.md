@@ -90,3 +90,5 @@ User explicitly revoked the three-failure stop rule. Hourly automation is ACTIVE
 2026-12-04 06:43 UTC: typed uncertainty route implemented from validated ambiguity, constraints, missing slots and actor fields only; 16 fresh synthetic cases pass and full harness is 224 tests/3 skips. No model calls. Next: heldout evaluation; candidate failures remain2.
 
 2026-12-04 07:44 UTC: typed uncertainty heldout evaluation failed 7/16 on 16 fresh requests, 32 local calls, 18238+1705 tokens; no acceptance and no promotion. Errors were mostly upstream Qwen slot/answer-form extraction, so the contract hypothesis is closed. Next materially different hypothesis: structured disagreement detection between intent slots and answer-form/actor fields, fail-closed on disagreement, evaluated on newly authored data. Consecutive candidate failures3; continuation remains ACTIVE.
+
+2026-12-04 08:45 UTC: implemented structured disagreement detector between intent kind and outcome/actor/answer_form, with fail-closed route and 6 synthetic contract cases. Full harness 225 tests/3 skips, no model calls. Next: author fresh heldout set for disagreement route. Candidate failures remain3; ACTIVE.

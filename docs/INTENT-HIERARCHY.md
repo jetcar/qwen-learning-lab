@@ -413,3 +413,5 @@ The set is frozen for one evaluation in the next bounded cycle.\n\n\n
 2026-12-04 06:43 UTC: typed uncertainty route implemented from validated structured fields only; 16 fresh synthetic cases pass, full harness 224 tests/3 skips, no model calls. Next: heldout evaluation; candidate failures2.
 
 2026-12-04 07:44 UTC: typed uncertainty heldout failed 7/16 (18238+1705 tokens, 32 calls); no unsafe promotion. Root pattern: upstream extraction disagreements, not controller execution. Close hypothesis. Next: structured disagreement detector across intent and answer-form/actor fields, fresh data; failures3, ACTIVE.
+
+2026-12-04 08:45 UTC: implemented structured disagreement detector and experimental route; 6 contract cases pass, full harness 225 tests/3 skips, no model calls. Next fresh heldout evaluation.
