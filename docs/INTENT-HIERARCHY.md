@@ -417,3 +417,5 @@ The set is frozen for one evaluation in the next bounded cycle.\n\n\n
 2026-12-04 08:45 UTC: implemented structured disagreement detector and experimental route; 6 contract cases pass, full harness 225 tests/3 skips, no model calls. Next fresh heldout evaluation.
 
 2026-12-04 09:45 UTC: disagreement-route heldout failed 7/16 (18188+1683 tokens, 32 calls); no promotion. Extraction variability still dominates. Close detector; next confidence/abstention aggregation.
+
+2026-12-04 10:46 UTC: confidence gate implemented with six synthetic cases; full harness 226 tests/3 skips, no model calls. Next fresh heldout evaluation.
