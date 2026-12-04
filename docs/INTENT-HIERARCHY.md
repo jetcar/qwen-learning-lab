@@ -141,6 +141,17 @@ The preflight hypothesis is accepted for replication, not promotion. Next
 bounded stage: author a third independent ambiguity/creative set and evaluate
 it once before changing the rules.
 
+## Ambiguity/creative preflight replication set — 2026-12-04 04:42 UTC
+
+Authored and reviewed a third independent 16-case stress set before any model
+calls. It changes the wording while preserving coverage of known/unknown
+procedures, missing and conflicting versions, yes/no and explanatory questions,
+creative, execution, cancellation, mixed requests, and negative statements.
+IDs and texts are disjoint from both previous stress sets. Uniqueness and
+status coverage passed; full harness passed 223 tests with 3 skips. No model
+calls were made. The set is frozen for one evaluation in the next bounded
+cycle.
+
 ## Negative and ambiguity stress evaluation — 2026-12-04 01:41 UTC
 
 On the frozen stress set, the repaired integration passed 11/16 with 32 local
@@ -383,3 +394,4 @@ cancellation contradictions, and plain negative statements. IDs and texts are
 disjoint from both end-to-end sets. Uniqueness and negative-boundary coverage
 passed; full harness passed 219 tests with 3 skips. No model calls were made.
 The set is frozen for one evaluation in the next bounded cycle.\n\n
+
