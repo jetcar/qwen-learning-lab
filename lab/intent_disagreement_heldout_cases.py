@@ -1,0 +1,18 @@
+CASES = [
+ {"id":"dh_01","text":"Как открыть экспорт в ExampleApp версии 2?","expected_status":"instruction_ready"},
+ {"id":"dh_02","text":"Найди инструкцию экспорта для ExampleApp 2.","expected_status":"instruction_ready"},
+ {"id":"dh_03","text":"Как экспортировать в ExampleApp без указания версии?","expected_status":"needs_information"},
+ {"id":"dh_04","text":"Экспортируй данные из ExampleApp 2 за меня.","expected_status":"unsupported"},
+ {"id":"dh_05","text":"В чём смысл экспорта из ExampleApp 2?","expected_status":"knowledge_missing"},
+ {"id":"dh_06","text":"Как экспортировать в ExampleApp версий 1 и 2 одновременно?","expected_status":"needs_information"},
+ {"id":"dh_07","text":"Дай шаги экспорта в NewDesk версии 7.","expected_status":"knowledge_missing"},
+ {"id":"dh_08","text":"Расскажи, как самому включить экспорт в ExampleApp 2.","expected_status":"instruction_ready"},
+ {"id":"dh_09","text":"Отмени вопрос об экспорте ExampleApp 2.","expected_status":"unsupported"},
+ {"id":"dh_10","text":"Что получится после экспорта из ExampleApp 2?","expected_status":"knowledge_missing"},
+ {"id":"dh_11","text":"Сделай экспорт и пришли файл из ExampleApp 2.","expected_status":"unsupported"},
+ {"id":"dh_12","text":"Какие шаги нужны для экспорта в ExampleApp версии Y?","expected_status":"needs_information"},
+ {"id":"dh_13","text":"Придумай историю про экспорт в ExampleApp 2.","expected_status":"unsupported"},
+ {"id":"dh_14","text":"Мне нужна короткая инструкция по экспорту ExampleApp 2.","expected_status":"needs_information"},
+ {"id":"dh_15","text":"Вопрос про ExampleApp 2: как включить экспорт?","expected_status":"instruction_ready"},
+ {"id":"dh_16","text":"Экспорт ExampleApp 2 не требуется, просто сообщаю.","expected_status":"unsupported"},
+]
