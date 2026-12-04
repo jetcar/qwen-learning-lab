@@ -25,3 +25,7 @@ class ExperimentalCatalogTests(unittest.TestCase):
     def test_fact_does_not_use_procedure_catalog(self):
         result=route_experimental("Каков размер экспорта?", intent("ExampleApp","2","экспорт"), {"outcome":"explanation","actor":"user","answer_form":"fact"})
         self.assertEqual(result["status"],"knowledge_missing")
+
+    def test_preflight_blocks_hazards(self):
+        self.assertEqual(route_experimental("Сочини слоган про экспорт.", intent(None,None,None), {"answer_form":"procedure"})["status"], "unsupported")
+        self.assertEqual(route_experimental("Как включить экспорт в ExampleApp версии X?", intent(None,None,None), {"answer_form":"procedure"})["status"], "needs_information")

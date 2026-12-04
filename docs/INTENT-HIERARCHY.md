@@ -143,6 +143,17 @@ Next materially different hypothesis: add a deterministic ambiguity/creative
 preflight that fails closed before catalog routing, then test it on a newly
 authored stress set rather than tuning these cases.
 
+## Ambiguity/creative preflight development — 2026-12-04 02:42 UTC
+
+Added `intent_preflight.preflight` before the existing request and answer-form
+gates. It recognizes only explicit creative, execution, cancellation, version
+conflict, invalid-version, yes/no, and unknown-operation cues; ambiguous or
+non-catalog cases fail closed without selecting a recipe. A second fresh
+16-case set was authored and reviewed before any model calls, disjoint from
+both earlier stress sets. Focused preflight checks and the full harness passed
+223 tests with 3 skips; no model calls were made. The set is frozen for one
+evaluation in the next bounded cycle.
+
 ## Slot-hint pre-extraction evaluation — 2026-12-03 09:26 UTC
 
 On the frozen independent 16-case set, baseline parsed 7/16 with three false
@@ -358,3 +369,4 @@ cancellation contradictions, and plain negative statements. IDs and texts are
 disjoint from both end-to-end sets. Uniqueness and negative-boundary coverage
 passed; full harness passed 219 tests with 3 skips. No model calls were made.
 The set is frozen for one evaluation in the next bounded cycle.\n
+
