@@ -332,3 +332,14 @@ green at 218 tests with 3 skips. Raw report:
 
 Next bounded stage: run a fresh negative/ambiguity stress set before any
 promotion decision.
+
+## Negative and ambiguity stress set — 2026-12-04 00:39 UTC
+
+Authored and reviewed a fresh 16-case stress set before model calls. It covers
+missing product/version/operation, conflicting versions, unknown operations,
+fact and cause questions, mixed requests, creative and execution requests,
+cancellation contradictions, and plain negative statements. IDs and texts are
+disjoint from both end-to-end sets. Uniqueness and negative-boundary coverage
+passed; full harness passed 219 tests with 3 skips. No model calls were made.
+The set is frozen for one evaluation in the next bounded cycle.
+
