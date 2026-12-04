@@ -127,6 +127,22 @@ authored and reviewed before model calls. Three focused tests and the full
 harness passed 198 tests with 3 skips. No model call was made in this stage.
 The set is frozen for one evaluation in the next bounded cycle.
 
+## Negative and ambiguity stress evaluation — 2026-12-04 01:41 UTC
+
+On the frozen stress set, the repaired integration passed 11/16 with 32 local
+calls and 18144+1587 input/output tokens; acceptance failed. The five misses
+were safe status distinctions rather than false `instruction_ready` decisions:
+conflicting versions became `knowledge_missing`, unknown or yes/no operations
+became `needs_information`, a creative verse request became
+`needs_information`, and an invalid version became `unsupported`. The result
+shows that two ordinary end-to-end sets are insufficient for ambiguity
+semantics, so promotion remains closed despite the zero unsafe-ready count.
+Raw report: `runs/intent-end-to-end-stress-2026-12-04.json`.
+
+Next materially different hypothesis: add a deterministic ambiguity/creative
+preflight that fails closed before catalog routing, then test it on a newly
+authored stress set rather than tuning these cases.
+
 ## Slot-hint pre-extraction evaluation — 2026-12-03 09:26 UTC
 
 On the frozen independent 16-case set, baseline parsed 7/16 with three false
