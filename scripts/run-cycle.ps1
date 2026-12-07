@@ -61,6 +61,33 @@ Rules:
     $code = $LASTEXITCODE
     Log "cycle finished exit=$code"
 
+    $latest = Join-Path $logDir 'LATEST.md'
+    $history = Join-Path $logDir 'history.md'
+    try {
+        $sessionLine = & $oc session list 2>$null |
+            Where-Object { $_ -match [regex]::Escape("qwen-cycle $stamp") } |
+            Select-Object -First 1
+        if ($sessionLine) {
+            $sessionId = ($sessionLine -split "`t")[0].Trim()
+            $export = Join-Path $logDir "export-$stamp.json"
+            cmd /c "`"$oc`" session export $sessionId > `"$export`""
+            $py = (Get-Command python -ErrorAction SilentlyContinue).Source
+            if ($py) {
+                & $py (Join-Path $root 'scripts\summarize-cycle.py') $export $latest $history *>> $log
+                Copy-Item $latest (Join-Path $root 'runs\LATEST-CYCLE.md') -Force
+            } else {
+                Log 'python not found; summary skipped'
+            }
+            Remove-Item $export -ErrorAction SilentlyContinue
+        }
+        else {
+            Log 'could not locate the cycle session for a summary'
+        }
+    }
+    catch {
+        Log "summary failed: $($_.Exception.Message)"
+    }
+
     $post = git status --porcelain
     if ($post) { $post | ForEach-Object { Log "uncommitted: $_" } } else { Log 'working tree clean after cycle' }
     exit $code
