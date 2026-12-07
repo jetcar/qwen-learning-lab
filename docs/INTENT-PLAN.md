@@ -257,3 +257,58 @@ independent synthetic set, not by retuning this review suite. This review suite
 remains a frozen regression ledger. Adoption remains a separate decision.
 Consecutive candidate failures remain0 (this review is not a heldout candidate
 failure); ACTIVE.
+
+## Structural guards development predeclaration — 2026-12-07 23:38 UTC
+
+Hypothesis: the 2026-12-07 review failures are structural, so a deterministic
+veto layer over the unchanged `route_lexical_gated` can close them. The layer
+(`route_lexical_guarded`) will veto a would-be `instruction_ready` decision when
+the text carries (a) a non-catalog numeric version token (`2.0`, `1.5`, `v2.1`)
+or a multi-version enumeration (`версии 1 и 2`), (b) a non-imperative question
+form (yes/no, state/fact, explanation, definition), (c) an unrecognized
+constraint (`только для`, `только на`), or (d) a time-qualified data request
+(`за прошлый месяц`, `за квартал`). The comparison factor is this one veto
+layer: `route_lexical` and `route_lexical_gated` stay byte-identical, and the
+frozen review ledger is not replayed or retuned.
+
+This is a development-only stage: no model calls, zero tokens, and no change to
+default routing. Verification uses a newly authored independent synthetic set of
+24 cases (6 ready surface variants, 18 must-abstain probes covering the four
+structural families), disjoint from every stored `lab/intent_*case*.py` module
+and from the frozen review ledger.
+
+Acceptance: 6/6 ready cases stay `instruction_ready`; 18/18 must-abstain cases
+return `needs_information` with the predeclared structural reason; zero false
+`instruction_ready`; all 20 existing gated development cases keep their status
+and reason under the guarded route; empty/blank/non-string inputs raise
+`ValueError`; the full unittest harness passes. If any criterion fails, the
+guards are recorded as a failed development attempt and the next materially
+different hypothesis is chosen; adoption and promotion remain separate
+decisions. Consecutive candidate failures remain0; ACTIVE.
+
+## Structural guards development result — 2026-12-07 23:39 UTC
+
+Implemented `route_lexical_guarded` as predeclared: it delegates to the unchanged
+`route_lexical_gated` and vetoes only a would-be `instruction_ready` when one of
+the structural guard families matches. `route_lexical` and
+`route_lexical_gated` are byte-identical to before, and the frozen review ledger
+was neither replayed nor retuned.
+
+Authored 24 new cases after the predeclaration. The disjointness test found six
+exact-text collisions with the frozen review ledger and they were replaced with
+independent wording before verification; the final set is disjoint from every
+stored `lab/intent_*case*.py` module. Verified results: 6/6 ready cases stayed
+`instruction_ready`; 18/18 probes abstained with the declared structural reason
+(5 version, 2 yes_no, 3 state_fact, 2 explanation, 2 definition, 2 constraint,
+2 data_request); zero false `instruction_ready`; all 24 statuses/reasons matched.
+All 20 existing gated development cases kept their status and reason under the
+guarded route (20/20), and all 4 invalid-input guards raised `ValueError`.
+Focused tests passed 7/7; the full harness passed 263 tests with 3 skips and exit
+code 0. There were no model calls and zero tokens. Default routing is unchanged;
+the guarded route is experimental and unwired, and promotion/adoption remain
+separate decisions.
+
+Next bounded stage: author a fresh independent heldout set and predeclare one
+deterministic evaluation of the unchanged `route_lexical_guarded` (at least 90%
+boundary statuses and zero false `instruction_ready`, 0 calls/0 tokens); no code
+change during that run. Consecutive candidate failures remain0; ACTIVE.

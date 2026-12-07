@@ -666,3 +666,52 @@ yes/no/state/fact/explanation/definition detection, and explicit unrecognized
 constraint/data-request handling; verify them on a newly authored independent
 synthetic set rather than retuning this ledger. Adoption remains separate.
 Consecutive candidate failures remain0; ACTIVE.
+
+## Structural guards development predeclaration — 2026-12-07 23:38 UTC
+
+Hypothesis: the promotion-review failures are structural and can be closed by a
+deterministic veto layer, `route_lexical_guarded`, applied after a would-be
+`instruction_ready` decision from the unchanged `route_lexical_gated`. The veto
+covers four families: non-catalog numeric versions and multi-version enumeration;
+yes/no, state/fact, explanation and definition question forms; unrecognized
+constraints; and time-qualified data requests. Existing abstentions keep their
+original reason because the layer only vetoes ready decisions.
+
+The factor under test is this single layer; `route_lexical` and
+`route_lexical_gated` remain byte-identical, and the frozen review ledger is not
+replayed or retuned. This is development only: no model calls, zero tokens, and
+no default-routing change.
+
+Verification set: 24 new coordinator-authored synthetic cases (6 ready, 18
+must-abstain across the four families), authored after the predeclaration and
+disjoint from every stored `lab/intent_*case*.py` module and from the review
+ledger. Acceptance: 6/6 ready, 18/18 abstain with the declared reason, zero
+false ready, all 20 existing gated development cases unchanged in status and
+reason, invalid inputs raise `ValueError`, and the full harness passes. Failure
+records a closed development attempt; promotion/adoption stay separate.
+Consecutive candidate failures remain0; ACTIVE.
+
+## Structural guards development result — 2026-12-07 23:39 UTC
+
+`route_lexical_guarded` now delegates to the unchanged `route_lexical_gated` and
+vetoes only a would-be `instruction_ready` whose text matches a structural guard:
+non-catalog decimal or multi-version tokens (`version`), yes/no (`yes_no`),
+state/fact (`state_fact`), explanation (`explanation`), definition
+(`definition`), extra constraints (`constraint`), and time-qualified data
+requests (`data_request`). The existing route functions were not modified and
+the frozen review ledger was not replayed.
+
+Verification used 24 coordinator-authored cases frozen after the predeclaration.
+Six exact-text collisions with the review ledger were detected by the
+disjointness test and replaced before the run; the final set is disjoint from all
+stored case modules. Results: 6/6 ready stayed ready, 18/18 probes abstained with
+the declared reasons (5 version, 2 yes_no, 3 state_fact, 2 explanation,
+2 definition, 2 constraint, 2 data_request), zero false ready, 24/24
+statuses/reasons matched. All 20 existing gated development cases preserved
+status and reason, and 4/4 invalid inputs raised `ValueError`. Focused tests 7/7;
+full harness 263 tests, 3 skips, exit 0; 0 calls, 0 tokens. Default routing
+unchanged; the guarded route stays experimental and unwired.
+
+Next: author a fresh independent heldout and predeclare one evaluation of the
+unchanged guarded route (>=90% statuses, zero false ready), no code change during
+the run. Consecutive candidate failures remain0; ACTIVE.
