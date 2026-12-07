@@ -45,6 +45,7 @@ Rules:
 - If the last entry says the next step is implementation or development, do a development-only stage with synthetic tests and no model calls. Otherwise run at most one evaluation on a fresh, predeclared set.
 - Run `python -m unittest discover -s tests -v` and verify results. Do not claim success without evidence.
 - Update docs/INTENT-PLAN.md and docs/INTENT-HIERARCHY.md with a dated factual entry: what was done, verified numbers, failures, next step.
+- After every cycle, replace the text between `<!-- CYCLE-STATUS:START -->` and `<!-- CYCLE-STATUS:END -->` in README.md with the current state: UTC date/time, stage, verified result with numbers, next step, and latest commit. Keep both markers and keep the block short.
 - Commit only verified stage work with a meaningful message and push to origin main (never force-push). Do not commit unverified success.
 - Update C:\Users\user\.codex\automations\qwen\memory.md with stage, result, commit, next step, and consecutive failures.
 - If the working tree is dirty, or an external blocker prevents safe work, change nothing, record the blocker in memory, and stop.
