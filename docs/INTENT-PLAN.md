@@ -135,3 +135,24 @@ Acceptance: at least 18/20 boundary statuses (>=90% agreement) and zero
 The run is deterministic with no model calls and zero tokens. No case-specific
 tuning follows the run; the earlier frozen lexical heldout set is not replayed.
 If either criterion fails, this route hypothesis is closed, not promoted.
+
+## Gated lexical route heldout result — 2026-12-07 19:41 UTC
+
+On the frozen 20-case set the unchanged `route_lexical_gated` matched all 20
+predeclared boundary statuses (20/20, 100%) with zero false `instruction_ready`.
+All fifteen must-abstain cases blocked for the intended reason: three inflected
+cancellations (`cancellation`), two plain statements (`no_request`), unknown
+product, unknown version, missing version, `выгрузка` synonym, explicit
+constraint, version ambiguity, two non-procedure questions, creative, and
+delegated execution. No exceptions occurred. Calls and tokens are zero; the
+case hash matches the predeclaration
+(b042bd70713bf62fa9dfec1766b60635e2c5c994a90b5fcaeba4a3b1e6d399fc) and the raw
+report is `runs/intent-lexical-gated-heldout-2026-12-07.json`.
+
+Both predeclared criteria passed on the first run, so the gated lexical route is
+accepted for independent replication; default routing is unchanged and nothing
+was promoted. This is one confirmation arm only: the set shares category
+coverage with the development contracts (though no texts) and was authored by
+the same coordinator, so a second independent set with changed wording is
+required before any promotion decision. Consecutive candidate failures reset
+to0; continuation ACTIVE.

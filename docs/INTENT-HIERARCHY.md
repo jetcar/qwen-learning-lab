@@ -543,3 +543,15 @@ changing it. Acceptance: at least 18/20 boundary statuses and zero
 case-specific tuning after the run. The frozen lexical heldout set is not
 replayed. Case hash
 b042bd70713bf62fa9dfec1766b60635e2c5c994a90b5fcaeba4a3b1e6d399fc.
+
+## Gated lexical route heldout result — 2026-12-07 19:41 UTC
+
+The frozen gated route matched 20/20 boundary statuses with zero false
+`instruction_ready`; every must-abstain case was blocked by its intended reason
+(3 cancellation, 2 no_request, product, 2 version, operation_synonym,
+constraint, ambiguity, 2 non_procedure, creative, execution). No exceptions, no
+model calls, zero tokens; case hash matches the predeclaration. Both criteria
+passed on the first run, so the route is accepted for independent replication
+with default routing unchanged. A second independent set with changed wording is
+required before any promotion decision. Candidate failures reset to0;
+continuation ACTIVE.
