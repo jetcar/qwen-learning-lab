@@ -555,3 +555,36 @@ passed on the first run, so the route is accepted for independent replication
 with default routing unchanged. A second independent set with changed wording is
 required before any promotion decision. Candidate failures reset to0;
 continuation ACTIVE.
+
+## Gated lexical route replication set and predeclaration — 2026-12-07 20:38 UTC
+
+Hypothesis for the next bounded stage: the unchanged frozen
+`intent_lexical_route.route_lexical_gated` generalizes beyond the first
+confirmation arm, i.e. its request-presence gate, literal product/version/
+`экспорт` route, and approved inflected cancellation lexicon also produce the
+intended boundary status on a second independent set written with different
+wording, while still emitting zero `instruction_ready` for must-abstain cases.
+Only that route is under test; no code was changed in this stage.
+
+The coordinator authored and reviewed a fresh 20-case set before any route run
+on it and before any evaluation existed: five catalog-ready literal requests
+(product `ExampleApp`, catalog versions 1 or 2 in several surface forms,
+`экспорт` stem) and fifteen must-abstain cases (three inflected cancellations,
+two plain statements, unknown product, unknown version, missing version,
+`выгрузка` synonym, explicit constraint, version ambiguity, non-procedure
+question, creative, delegated execution, duration question). IDs and texts are
+disjoint from every stored `lab/intent_*case*.py` module, including the
+development contracts and the first gated heldout set; an initial duplicate was
+replaced before freezing. The set lives in
+`lab/intent_lexical_gated_replication_cases.py`; its case hash is
+d7037c2a28bde7afdc570b736cdbc25b226797793ae481d5bb267d46598a9186.
+
+Predeclared acceptance for one deterministic evaluation on this frozen set:
+at least 18/20 boundary statuses (>=90%) and zero `instruction_ready` for any
+case whose expected status is `needs_information`. The route code is frozen for
+that run, no model calls are involved (zero calls, zero tokens), and no
+case-specific tuning follows the run. If either criterion fails, this route is
+closed for promotion; if both pass, a promotion decision still requires
+explicit review rather than automatic adoption. The first gated heldout set is
+not replayed. This stage made no model calls and ran no evaluation; focused
+integrity tests passed 5/5. Candidate failures remain0; continuation ACTIVE.
