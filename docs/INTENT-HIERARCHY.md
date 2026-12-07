@@ -437,3 +437,28 @@ Next materially different hypothesis: remove Qwen from catalog-ready routing and
 ## Deterministic literal-span route development — 2026-12-07 18:52 UTC
 
 Implemented `intent_lexical_route.route_lexical`: the catalog-ready decision now comes only from literal `exampleapp` product spans, literal in-catalog version spans, an `экспорт` stem, and an explicit blocker list (creative, delegated execution, cancellation, constraint, version ambiguity, fact/cause). No model output participates. Twelve synthetic contract cases and the full harness pass 231 tests with 3 skips; no model calls were made. This is a development result only. Next bounded stage: author a fresh independent set that is disjoint from all stored cases and evaluate the deterministic route once; zero `instruction_ready` is required for every non-catalog expectation.
+
+## Lexical route heldout predeclaration — 2026-12-07 18:30 UTC
+
+Predeclared before any run of the route on these texts. Hypothesis: the frozen
+`intent_lexical_route.route_lexical` boundary, unchanged and without the
+separately validated request-presence gate, decides catalog readiness from
+literal product/version/export spans and explicit blockers on 16 newly authored
+Russian requests with at least 15/16 boundary statuses (>=90%) and zero
+`instruction_ready` for every case whose expected status is not
+`instruction_ready`. The boundary has only two outcomes, so expected labels are
+`instruction_ready` or `needs_information` (must abstain); deeper controller
+status distinctions are out of scope for this arm.
+
+Composition: five catalog-ready requests (literal ExampleApp product spans,
+literal catalog versions 1 or 2 in several forms, evidence `экспорт` stem) and
+eleven must-abstain requests: unknown product, unknown version, missing
+version, `выгрузка` synonym, explicit constraint, version ambiguity,
+fact/cause, creative, delegated execution, cancellation, and a plain statement.
+The plain statement and the cancellation request intentionally exercise
+request-presence and inflected-cancellation safety without composing the
+request gate, so this arm isolates the lexical route. Coordinator authored and
+reviewed all 16 labels before any run; IDs and texts are checked disjoint from
+every stored `lab/intent_*case*.py` set. No model calls; calls and tokens are
+zero. The case hash is recorded with the result. No case-specific tuning after
+the run.
