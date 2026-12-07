@@ -608,3 +608,61 @@ unchanged and nothing was promoted. The full harness passed 249 tests with 3
 skips, exit code 0. Next bounded stage: promotion review with synthetic contracts
 and no model calls, keeping adoption a separate explicit decision. Consecutive
 candidate failures remain0; continuation ACTIVE.
+
+## Lexical route promotion review predeclaration — 2026-12-07 22:39 UTC
+
+Hypothesis: the unchanged `route_lexical_gated` keeps its two-outcome safety
+contract — `instruction_ready` only for literal catalog instruction requests —
+on a newly authored adversarial synthetic review suite that is disjoint from the
+two processed heldout sets. The route code is frozen; only the input suite
+changes. No model calls, zero tokens.
+
+Composition: five catalog-ready surface variants and ten regression controls for
+the classes already blocked (cancellation, constraint, ambiguity, plain
+statement, product, version, missing version, synonym, execution, duration),
+plus ten probes the heldout sets never covered: partial numeric versions
+(`2.0`, `1.5`), multi-version enumeration (`версии 1 и 2`), yes/no questions,
+fact/state questions, explanation and definition requests, a data request with a
+time qualifier, and an unrecognized `только для` constraint. Each probe is
+labeled `needs_information` with its rationale because the catalog contains only
+complete version `1`/`2` export recipes and none of these asks for those steps.
+
+Acceptance: 5/5 ready cases ready, zero false `instruction_ready`, every
+regression control abstains, invalid-input guards raise `ValueError`, full
+harness green, 0 calls/0 tokens. Failure denies promotion this cycle and feeds
+the next stage; adoption remains a separate decision. The two heldout sets are
+not replayed, and this review suite is not retuned after the run.
+
+## Lexical route promotion review result — 2026-12-07 22:41 UTC
+
+The unchanged frozen `route_lexical_gated` was run once on the 25-case review
+suite (5 ready, 10 regression controls, 10 adversarial probes; case hash
+4eeb57c2b033d74f5e37d30a9a7c30454f66af319954397fd0df6021ae46888d). Two
+exact-text collisions with stored modules were found and replaced before
+freezing; the final suite has zero overlap with any `lab/intent_*case*.py`
+module.
+
+Result: 15/25 statuses matched. All 5 ready surface variants stayed
+`instruction_ready`, all 10 regression controls abstained with the intended
+reason (cancellation, constraint, ambiguity, no_request, product, 2 version,
+operation_synonym, execution, non_procedure), and all 4 invalid-input guards
+raised `ValueError`. No exceptions occurred; calls and tokens were zero. But all
+10 probes returned `instruction_ready`, so the predeclared zero-false-ready
+criterion failed and promotion is denied. Findings: the version regex accepts
+`2.0`/`1.5` and selects the `2`/`1` recipe; `версии 1 и 2` silently selects
+version 1; yes/no, state, fact, explanation and definition questions with
+literal spans receive a recipe; `Покажи экспорт в ExampleApp 2 за прошлый месяц`
+is a data request that receives a setup recipe; and `только для одного отчёта`
+is a constraint the blocker list does not recognize. This is a brittle
+enumeration of blockers, the same pattern that ended the earlier lexical
+preflight hypothesis. The route remains experimental and is not wired as
+default; the two 20/20 heldout results cover only the classes those sets
+contained. Full harness passed 256 tests with 3 skips, exit code 0. Raw report:
+`runs/intent-lexical-promotion-review-2026-12-07.json`.
+
+Next bounded stage, development only with no model calls: add guards for numeric
+version token boundaries and multi-version enumeration, question-form
+yes/no/state/fact/explanation/definition detection, and explicit unrecognized
+constraint/data-request handling; verify them on a newly authored independent
+synthetic set rather than retuning this ledger. Adoption remains separate.
+Consecutive candidate failures remain0; ACTIVE.

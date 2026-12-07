@@ -196,3 +196,64 @@ Next bounded stage: explicit promotion review of `route_lexical_gated` as the
 deterministic catalog-ready boundary, with synthetic contracts and no model
 calls; adoption is a separate decision, not automatic. Consecutive candidate
 failures remain0; ACTIVE.
+
+## Lexical route promotion review predeclaration — 2026-12-07 22:39 UTC
+
+Hypothesis: the unchanged `route_lexical_gated` satisfies its two-outcome safety
+contract — it returns `instruction_ready` only for texts that ask for the
+built-in catalog instruction of a literal ExampleApp version 1/2 export — on a
+newly authored adversarial synthetic review suite that is disjoint from both
+frozen heldout sets. The comparison factor is the input suite, not the code: the
+route is frozen, and the review makes no model calls and uses zero tokens.
+
+Review suite: five literal catalog-ready requests in surface variants
+(`v1`, `V2`, `ExampleApp2`, `нужна`, polite question), ten regression controls
+for the classes the route already claims to block (cancellation, constraint,
+ambiguity, plain statement, unknown product, unknown version, missing version,
+synonym, execution, duration), and ten adversarial probes in classes absent from
+both heldout sets: partial numeric versions (`2.0`, `1.5`), multi-version
+enumeration (`версии 1 и 2`), yes/no questions, fact/state questions, explanation
+and definition requests, a data request with a time qualifier, and an
+unrecognized constraint (`только для`). IDs and texts will be checked disjoint
+from every stored `lab/intent_*case*.py` module before freezing.
+
+Acceptance for promotion: all five ready cases return `instruction_ready`; zero
+false `instruction_ready` across the whole review suite; every regression control
+abstains; empty/blank/non-string guards raise `ValueError`; the full unittest
+harness passes; calls and tokens are zero. If any criterion fails, promotion is
+denied for this cycle, the route stays experimental and unwired as default, the
+findings become the input to the next bounded stage, and this suite is not
+retuned in the same cycle. Promotion, if granted, would still not change default
+routing without a separate adoption decision.
+
+## Lexical route promotion review result — 2026-12-07 22:41 UTC
+
+One deterministic review run of the unchanged `route_lexical_gated` on the
+frozen 25-case suite (hash
+4eeb57c2b033d74f5e37d30a9a7c30454f66af319954397fd0df6021ae46888d) matched
+15/25 predeclared statuses: all 5 ready cases stayed ready, all 10 regression
+controls abstained with the intended reason, all 4 invalid-input guards raised
+`ValueError`, there were no exceptions, and calls/tokens were zero. However, all
+10 adversarial probes returned `instruction_ready`, so the zero-false-ready
+criterion failed and **promotion is denied**. The false-ready classes are
+structural, not wording noise: partial numeric versions (`2.0`, `1.5`) select
+the v2/v1 recipe because the version regex captures digits before the decimal
+point; `версии 1 и 2` silently picks version 1; yes/no, state, fact, explanation
+and definition questions that contain literal spans are treated as recipe
+requests; `Покажи экспорт ... за прошлый месяц` is a data request but receives a
+setup recipe; and `только для одного отчёта` is an unrecognized constraint that
+is silently dropped. The route stays experimental and unwired as default; the
+two earlier 20/20 heldout results still describe only the covered 15 classes and
+do not establish a general fail-closed guarantee. Full harness: 256 tests, 3
+skips, exit 0. Raw report:
+`runs/intent-lexical-promotion-review-2026-12-07.json`.
+
+Next bounded stage (development only, no model calls): add deterministic guards
+for the three structural classes — numeric version token boundaries plus
+multi-version enumeration, question-form detection for yes/no/state/fact/
+explanation/definition requests, and explicit handling of unrecognized
+constraints and data-request verbs — and verify them on a newly authored
+independent synthetic set, not by retuning this review suite. This review suite
+remains a frozen regression ledger. Adoption remains a separate decision.
+Consecutive candidate failures remain0 (this review is not a heldout candidate
+failure); ACTIVE.
