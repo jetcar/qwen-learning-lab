@@ -423,3 +423,13 @@ The set is frozen for one evaluation in the next bounded cycle.\n\n\n
 2026-12-04 11:46 UTC: confidence heldout 13/16 (18136+1646 tokens, 32 calls), zero unsafe ready but below 90%; close without promotion. Next two-tier exact-catalog-evidence gate.
 
 2026-12-04 12:47 UTC: two-tier exact catalog-evidence gate implemented and six synthetic cases pass; full harness 227 tests/3 skips, no model calls. Next fresh heldout evaluation.
+
+## Two-tier catalog-evidence heldout predeclaration — 2026-12-07 18:22 UTC
+
+Predeclared before any model call: evaluate the two-tier exact catalog-evidence gate on 16 freshly authored Russian requests that were never used in prior sets (6 exact-catalog procedures, plus 10 non-exact: unknown version, missing version, synonym, explicit constraint, version conflict, fact, cause, delegated execution, creative, yes/no). Acceptance: at least 15/16 status agreement (>=90%) and zero `instruction_ready` for any case whose expected status is not instruction_ready. The coordinator authored and reviewed all 16 labels and verified text disjointness against every stored case module before freezing; no case-specific tuning after the run. At most 3 local calls per case; calls and tokens recorded.
+
+## Two-tier catalog-evidence heldout result — 2026-12-07 18:22 UTC
+
+On the frozen 16-case set the gate passed 11/16. All ten non-exact cases abstained, so no `instruction_ready` was emitted for a non-catalog expectation. Only one of six exact-catalog procedures became ready; four returned `needs_information` through upstream extraction, and one raised AttributeError because `catalog_gate` called `.casefold()` on a null operation instead of failing closed. Usage: 32 local calls, 17139+1624 input/output tokens. The predeclared 90% acceptance gate failed, so the two-tier gate hypothesis is closed and not promoted. The null-operation crash is recorded as a fail-closed defect and was not repaired against this set. Raw report: `runs/intent-catalog-gate-heldout-2026-12-07.json`; case hash d852b88abb8edce0e02cb2bdd918ba12b36d421e20c7c7b48b297d6e1e9799b1.
+
+Next materially different hypothesis: remove Qwen from catalog-ready routing and extract product, version, and operation literals deterministically with explicit lexicons and source spans; keep the model only for non-catalog understanding, measured separately. Candidate failures6; continuation ACTIVE. Author a fresh set before any model call.

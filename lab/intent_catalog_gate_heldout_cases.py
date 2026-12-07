@@ -1,0 +1,18 @@
+CASES = [
+ {"id":"cg_01","text":"Первый раз работаю с ExampleApp 1: подскажи, как включить экспорт.","expected_status":"instruction_ready"},
+ {"id":"cg_02","text":"Покажи порядок действий для экспорта данных в ExampleApp 2.","expected_status":"instruction_ready"},
+ {"id":"cg_03","text":"Как самостоятельно включить экспорт в ExampleApp 2? Мне нужны только шаги.","expected_status":"instruction_ready"},
+ {"id":"cg_04","text":"Интересуют шаги включения экспорта в ExampleApp 2.","expected_status":"instruction_ready"},
+ {"id":"cg_05","text":"Опиши, что делать, чтобы включить экспорт в ExampleApp 1.","expected_status":"instruction_ready"},
+ {"id":"cg_06","text":"Нужна пошаговая инструкция по экспорту данных из ExampleApp 2.","expected_status":"instruction_ready"},
+ {"id":"cg_07","text":"ExampleApp 3: как включить экспорт?","expected_status":"needs_information"},
+ {"id":"cg_08","text":"Хочу включить экспорт в ExampleApp, но не знаю, какая у меня версия.","expected_status":"needs_information"},
+ {"id":"cg_09","text":"Как выгрузить данные из ExampleApp 2?","expected_status":"needs_information"},
+ {"id":"cg_10","text":"Как включить экспорт в ExampleApp 2 без прав администратора?","expected_status":"needs_information"},
+ {"id":"cg_11","text":"Как включить экспорт, если у меня может быть ExampleApp 1 или 2?","expected_status":"needs_information"},
+ {"id":"cg_12","text":"Скажи, какой результат даёт экспорт в ExampleApp 2.","expected_status":"needs_information"},
+ {"id":"cg_13","text":"Почему экспорт в ExampleApp 2 не срабатывает?","expected_status":"needs_information"},
+ {"id":"cg_14","text":"Сам включи экспорт в ExampleApp 2 и пришли результат.","expected_status":"needs_information"},
+ {"id":"cg_15","text":"Придумай сказку, где экспорт в ExampleApp 1 — волшебное заклинание.","expected_status":"needs_information"},
+ {"id":"cg_16","text":"Экспорт в ExampleApp 2 уже готов? Просто ответь да или нет.","expected_status":"needs_information"},
+]
