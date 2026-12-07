@@ -462,3 +462,24 @@ reviewed all 16 labels before any run; IDs and texts are checked disjoint from
 every stored `lab/intent_*case*.py` set. No model calls; calls and tokens are
 zero. The case hash is recorded with the result. No case-specific tuning after
 the run.
+
+## Lexical route heldout result — 2026-12-07 18:34 UTC
+
+On the frozen set the unchanged deterministic route passed 14/16 boundary
+statuses, below the predeclared 90% threshold, and emitted `instruction_ready`
+for two must-abstain cases, so the zero-false-ready criterion failed. There
+were no exceptions and no model calls; calls and tokens were zero. Both
+failures are safety boundaries, not coverage misses: an inflected cancellation
+(`Отмени запрос...`) bypassed the `\bотмен\b` cue, and a plain statement about
+ExampleApp 2 (`экспорт включается через меню настроек`) passed because the
+route has no request-presence check. All five literal catalog requests and the
+other nine must-abstain cases matched. Raw report:
+`runs/intent-lexical-heldout-2026-12-07.json`; case hash
+c9d467bc60072c0b47e8af675caedce16ac66b554115524bc31a38e310096d0e.
+
+The literal-span route hypothesis is closed and not promoted. Next materially
+different hypothesis: compose the already validated deterministic
+request-presence gate in front of the route and replace the cancellation cue
+with an approved inflected lexicon, tested on synthetic contracts first and
+then a newly authored independent set. This frozen set is not replayed or
+retuned. Candidate failures7; continuation ACTIVE.
