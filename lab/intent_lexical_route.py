@@ -7,6 +7,7 @@ cues, and otherwise abstains.
 import re
 
 from .intent import CATALOG
+from .intent_request_gate import has_request_signal
 
 PRODUCT = re.compile(r"exampleapp", flags=re.IGNORECASE)
 VERSION = re.compile(
@@ -16,17 +17,37 @@ VERSION = re.compile(
 OPERATION = re.compile(r"\bэкспорт", flags=re.IGNORECASE)
 OTHER_OPERATION = re.compile(r"\bвыгруз", flags=re.IGNORECASE)
 
+# Approved inflected forms only; the bare `\bотмен\b` cue missed `Отмени`.
+CANCELLATION_FORMS = (
+    "отмените", "отменить", "отменил", "отменила", "отменили",
+    "отменяете", "отменяют", "отменяет", "отменяем", "отменял", "отменяла",
+    "отменяли", "отменяю", "отменяешь", "отменяя", "отменяющий",
+    "отменена", "отменено", "отменены", "отменён", "отмене", "отменой",
+    "отмени", "отменю", "отменит", "отменят", "отмена", "отмены", "отмену",
+)
+CANCELLATION = re.compile(r"\b(?:" + "|".join(CANCELLATION_FORMS) + r")\b", re.I)
+
 BLOCKERS = (
     (re.compile(r"\b(придумай|сочини|стих|сказк|рассказ|слоган|шутк|анекдот)", re.I), "creative"),
     (re.compile(r"\b(выполни|запусти|пришли|отправь|удали|измени)\b", re.I), "execution"),
     (re.compile(r"\bсам\s+(включи|сделай|настрой|запусти|выполни)|\bза меня\b", re.I), "execution"),
-    (re.compile(r"\b(отмен|не нужн|не надо|больше не)\b", re.I), "cancellation"),
+    (CANCELLATION, "cancellation"),
+    (re.compile(r"\b(не нужн|не надо|больше не)\b", re.I), "cancellation"),
     (re.compile(r"\b(без|если|при условии|только если)\b", re.I), "constraint"),
     (re.compile(r"\b(или|версий|может быть)\b", re.I), "ambiguity"),
     (re.compile(r"\b(почему|зачем|что делает|что такое|для чего|какой результат|сколько|правда ли)\b", re.I), "non_procedure"),
 )
 
 ABSTAIN = {"status": "needs_information", "reason": "lexical_route_abstain"}
+
+
+def route_lexical_gated(text):
+    """Apply the validated request-presence gate before the literal route."""
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("Request must contain text")
+    if not has_request_signal(text):
+        return {**ABSTAIN, "blocked": "no_request"}
+    return route_lexical(text)
 
 
 def route_lexical(text):

@@ -483,3 +483,49 @@ request-presence gate in front of the route and replace the cancellation cue
 with an approved inflected lexicon, tested on synthetic contracts first and
 then a newly authored independent set. This frozen set is not replayed or
 retuned. Candidate failures7; continuation ACTIVE.
+
+## Gated lexical route development predeclaration — 2026-12-07 18:38 UTC
+
+Hypothesis: composing the already validated deterministic request-presence
+gate (`intent_request_gate.has_request_signal`) in front of
+`route_lexical`, and replacing the literal `\bотмен\b` cancellation cue with an
+explicit approved inflected cancellation lexicon, removes both observed
+false-ready safety failures without changing catalog-ready behavior for literal
+product/version/export requests. This is one substantial factor: the same
+lexical route, now preceded by a request-presence boundary and a stronger
+cancellation blocker.
+
+Development acceptance (synthetic contracts only, no model calls): every
+synthetic case matches its predeclared boundary status, no must-abstain case
+returns `instruction_ready`, the inflected cancellation forms are blocked by
+the lexicon after the request gate, the plain-statement cases are blocked by
+the request gate, the full unittest harness passes, and model calls/tokens are
+zero. The frozen lexical heldout set from the previous stage is not replayed.
+A separate fresh heldout set will be authored and predeclared before any later
+evaluation; no case-specific tuning follows that run.
+
+## Gated lexical route development result — 2026-12-07 18:45 UTC
+
+`intent_lexical_route.route_lexical_gated` now applies the already validated
+`intent_request_gate.has_request_signal` boundary before the literal route. The
+old `\bотмен\b` cue was replaced with an explicit `CANCELLATION_FORMS` lexicon
+of approved inflections (`отмени`, `отмените`, `отменить`, `отменяю`,
+`отменяет`, `отмена`, ...); `не нужн`/`не надо`/`больше не` remain a separate
+cancellation cue.
+
+A new 20-case synthetic contract set was authored and reviewed before execution:
+five literal catalog requests and fifteen must-abstain cases (four inflected
+cancellations, two plain statements, unknown product, unknown version, missing
+version, synonym, constraint, ambiguity, fact, creative, execution). IDs and
+texts are disjoint from the frozen lexical heldout set and from every stored
+`lab/intent_*case*.py` module; one initial duplicate with the frozen set was
+replaced before any assertion run. All 20 cases matched their predeclared
+boundary status and blocked reason, and no must-abstain case became
+`instruction_ready`. The focused suite passed 6 tests; the full harness passed
+240 tests with 3 skips and exit code 0. No model calls were made; calls and
+tokens are zero. Default routing remains unchanged.
+
+Next bounded stage: author a fresh independent heldout set (not the frozen
+lexical set) and predeclare one evaluation of `route_lexical_gated` requiring at
+least 90% boundary statuses and zero `instruction_ready` for any must-abstain
+case. Candidate failures7; continuation ACTIVE.
