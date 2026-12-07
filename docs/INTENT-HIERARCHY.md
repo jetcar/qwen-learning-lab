@@ -587,4 +587,5 @@ case-specific tuning follows the run. If either criterion fails, this route is
 closed for promotion; if both pass, a promotion decision still requires
 explicit review rather than automatic adoption. The first gated heldout set is
 not replayed. This stage made no model calls and ran no evaluation; focused
-integrity tests passed 5/5. Candidate failures remain0; continuation ACTIVE.
+integrity tests passed 5/5, and the full harness passed 249 tests with 3 skips
+and exit code 0. Candidate failures remain0; continuation ACTIVE.

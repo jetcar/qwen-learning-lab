@@ -162,8 +162,9 @@ replication set (20 cases: 5 catalog-ready literal requests, 15 must-abstain,
 including three inflected cancellations, two plain statements, unknown/missing
 version, synonym, constraint, ambiguity, non-procedure, creative, execution,
 duration). Texts are disjoint from every stored case module after one duplicate
-replacement; focused integrity tests passed 5/5 and no route was executed on
-the set, so no evaluation has occurred. Case hash
+replacement; focused integrity tests passed 5/5 and the full harness passed 249
+tests with 3 skips, and no route was executed on the set, so no evaluation has
+occurred. Case hash
 d7037c2a28bde7afdc570b736cdbc25b226797793ae481d5bb267d46598a9186. Predeclared
 for the next cycle: one deterministic run of the unchanged `route_lexical_gated`
 requiring >=18/20 boundary statuses and zero false `instruction_ready`, 0 calls,
