@@ -108,3 +108,30 @@ User explicitly revoked the three-failure stop rule. Hourly automation is ACTIVE
 2026-12-07 18:34 UTC: deterministic lexical route heldout reached 14/16 boundary statuses, 0 model calls, 0 tokens, but produced two false `instruction_ready` decisions: an inflected cancellation bypassed the `отмен` cue and a plain statement passed without request-presence checking. Acceptance required >=90% and zero false ready, so the route is closed and not promoted; case hash c9d467bc60072c0b47e8af675caedce16ac66b554115524bc31a38e310096d0e. Next materially different hypothesis: compose the validated request-presence gate with an approved inflected cancellation lexicon before lexical routing, development on synthetic contracts first, then a newly authored heldout set. Candidate failures7; ACTIVE.
 
 2026-12-07 18:40 UTC: development-only composition implemented as `intent_lexical_route.route_lexical_gated`: the validated request-presence gate runs before the literal route, and the `\bотмен\b` cue was replaced with an explicit approved inflected `CANCELLATION_FORMS` lexicon. A new 20-case synthetic contract set (5 catalog-ready, 15 must-abstain, including four inflected cancellations and two plain statements) was authored and reviewed; all cases matched the predeclared status and blocked reason, zero must-abstain cases became `instruction_ready`, focused tests passed 6/6, and the full harness passed 240 tests with 3 skips and exit code 0. No model calls; local tokens zero. The frozen lexical heldout set was not replayed. Default routing unchanged. Next bounded stage: author a fresh independent heldout set and predeclare one evaluation of the gated route requiring >=90% boundary statuses and zero false ready. Candidate failures remain7; ACTIVE.
+
+## Gated lexical route heldout predeclaration — 2026-12-07 19:40 UTC
+
+Predeclared before the first run of `route_lexical_gated` on this set. Hypothesis:
+the unchanged gated lexical route — the validated deterministic request-presence
+gate followed by the literal product/version/`экспорт` route and the approved
+inflected cancellation lexicon — removes both observed false-ready failure modes
+without losing catalog-ready decisions on a fresh independent set. This is not a
+new candidate: it is one bounded confirmation arm of the development result from
+2026-12-07 18:40 UTC, and the route code is frozen for the run.
+
+The coordinator authored and reviewed all 20 cases before any route execution on
+them: five catalog-ready literal requests (product `ExampleApp`, catalog versions
+1 or 2 in several surface forms, `экспорт` stem) and fifteen must-abstain cases
+(three inflected cancellations, two plain statements, unknown product, unknown
+version, missing version, `выгрузка` synonym, explicit constraint, version
+ambiguity, fact/cause, creative, delegated execution, duration question).
+Expected labels use only `instruction_ready` and `needs_information`. IDs and
+texts were checked disjoint from every other stored `lab/intent_*case*.py`
+module before freezing; the case hash is
+b042bd70713bf62fa9dfec1766b60635e2c5c994a90b5fcaeba4a3b1e6d399fc.
+
+Acceptance: at least 18/20 boundary statuses (>=90% agreement) and zero
+`instruction_ready` for any case whose expected status is `needs_information`.
+The run is deterministic with no model calls and zero tokens. No case-specific
+tuning follows the run; the earlier frozen lexical heldout set is not replayed.
+If either criterion fails, this route hypothesis is closed, not promoted.

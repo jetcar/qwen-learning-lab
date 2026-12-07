@@ -529,3 +529,17 @@ Next bounded stage: author a fresh independent heldout set (not the frozen
 lexical set) and predeclare one evaluation of `route_lexical_gated` requiring at
 least 90% boundary statuses and zero `instruction_ready` for any must-abstain
 case. Candidate failures7; continuation ACTIVE.
+
+## Gated lexical route heldout predeclaration — 2026-12-07 19:40 UTC
+
+Predeclared before the first run of `route_lexical_gated` on a fresh 20-case
+independent set: five catalog-ready literal requests and fifteen must-abstain
+cases (three inflected cancellations, two plain statements, unknown product,
+unknown version, missing version, synonym, constraint, ambiguity, fact/cause,
+creative, delegated execution, duration question). The route code is frozen;
+this arm confirms the 2026-12-07 18:40 UTC development result rather than
+changing it. Acceptance: at least 18/20 boundary statuses and zero
+`instruction_ready` for any must-abstain case; no model calls, zero tokens, no
+case-specific tuning after the run. The frozen lexical heldout set is not
+replayed. Case hash
+b042bd70713bf62fa9dfec1766b60635e2c5c994a90b5fcaeba4a3b1e6d399fc.
