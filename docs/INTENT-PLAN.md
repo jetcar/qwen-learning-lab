@@ -170,3 +170,29 @@ for the next cycle: one deterministic run of the unchanged `route_lexical_gated`
 requiring >=18/20 boundary statuses and zero false `instruction_ready`, 0 calls,
 0 tokens. No code change and no model calls in this stage. Candidate failures
 remain0; ACTIVE.
+
+## Gated lexical route replication result — 2026-12-07 21:38 UTC
+
+Predeclared hypothesis restated before the run: the unchanged frozen
+`route_lexical_gated` generalizes to a second independent set written with
+different wording, keeping the intended boundary status on at least 18/20 cases
+and emitting zero `instruction_ready` for must-abstain cases. One deterministic
+evaluation was run on the frozen 20-case replication set; the route code was not
+changed.
+
+Result: 20/20 boundary statuses matched (100%), zero false `instruction_ready`,
+and all fifteen abstentions returned their predeclared block reason
+(3 cancellation, 2 no_request, product, 2 version, operation_synonym, constraint,
+ambiguity, 2 non_procedure, creative, execution). There were no exceptions, no
+model calls, and zero tokens. The case hash matched the frozen value
+d7037c2a28bde7afdc570b736cdbc25b226797793ae481d5bb267d46598a9186. Both
+predeclared criteria passed on the second independent set, so the route is
+accepted for an explicit promotion review; default routing remains unchanged and
+nothing was promoted. Raw report:
+`runs/intent-lexical-gated-replication-2026-12-07.json`. Full harness passed 249
+tests with 3 skips, exit code 0.
+
+Next bounded stage: explicit promotion review of `route_lexical_gated` as the
+deterministic catalog-ready boundary, with synthetic contracts and no model
+calls; adoption is a separate decision, not automatic. Consecutive candidate
+failures remain0; ACTIVE.

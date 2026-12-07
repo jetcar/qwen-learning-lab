@@ -589,3 +589,22 @@ explicit review rather than automatic adoption. The first gated heldout set is
 not replayed. This stage made no model calls and ran no evaluation; focused
 integrity tests passed 5/5, and the full harness passed 249 tests with 3 skips
 and exit code 0. Candidate failures remain0; continuation ACTIVE.
+
+## Gated lexical route replication result — 2026-12-07 21:38 UTC
+
+One deterministic evaluation of the unchanged frozen `route_lexical_gated` was run
+on the second independent 20-case replication set. The route matched all 20
+predeclared boundary statuses (100%), emitted zero `instruction_ready` for
+must-abstain cases, and returned the intended block reason for every abstention
+(3 cancellation, 2 no_request, product, 2 version, operation_synonym, constraint,
+ambiguity, 2 non_procedure, creative, execution). No exceptions occurred, calls
+and tokens were zero, and the case hash matches the frozen value
+d7037c2a28bde7afdc570b736cdbc25b226797793ae481d5bb267d46598a9186. Raw report:
+`runs/intent-lexical-gated-replication-2026-12-07.json`.
+
+Both predeclared criteria passed on the second independent set, so the gated
+lexical route is accepted for an explicit promotion review; default routing is
+unchanged and nothing was promoted. The full harness passed 249 tests with 3
+skips, exit code 0. Next bounded stage: promotion review with synthetic contracts
+and no model calls, keeping adoption a separate explicit decision. Consecutive
+candidate failures remain0; continuation ACTIVE.
