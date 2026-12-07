@@ -504,7 +504,7 @@ zero. The frozen lexical heldout set from the previous stage is not replayed.
 A separate fresh heldout set will be authored and predeclared before any later
 evaluation; no case-specific tuning follows that run.
 
-## Gated lexical route development result — 2026-12-07 18:45 UTC
+## Gated lexical route development result — 2026-12-07 18:40 UTC
 
 `intent_lexical_route.route_lexical_gated` now applies the already validated
 `intent_request_gate.has_request_signal` boundary before the literal route. The
