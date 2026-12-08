@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Current stage: docs/INTENT-HIERARCHY.md. Experimental catalog integration was evaluated on a fresh independent end-to-end set: initial 13/16 exposed three deterministic routing gaps (need/find request signals and unknown answer-form with a valid instruction intent). After repairing those harness boundaries, the frozen set reached 16/16 with 32 local calls and 18130+1603 tokens; full harness passed 217 tests/3 skips. The second independent replication also reached 16/16 with 32 local calls and 18146+1655 tokens; full harness passed 218 tests/3 skips. A fresh negative/ambiguity stress set then reached 11/16 with 32 local calls and 18144+1587 tokens; no unsafe `instruction_ready` decisions occurred, but status semantics missed the 90% gate. The deterministic ambiguity/creative preflight reached 15/16 on one fresh set but only 11/16 on the third independent replication (18140+1567 tokens), so its lexical hypothesis is closed and not promoted. Next materially different hypothesis: typed uncertainty contract preserving explicit ambiguity evidence for the controller, on newly authored data. Consecutive candidate failures increments to2; hourly continuation ACTIVE.
+Current stage: docs/INTENT-HIERARCHY.md. `route_lexical_guarded` passed a second independent heldout (23/23, 0 false ready, 0 calls/0 tokens) after 22/22 on the first guarded heldout; both are confirmation arms by the same coordinator, so the next bounded stage is a separate explicit promotion decision on a newly authored adversarial suite. Full harness 271 tests/3 skips. Consecutive candidate failures0; hourly continuation ACTIVE.
 
 ## Связь с прежними экспериментами
 
@@ -410,3 +410,28 @@ verification set would then be required for any later claim. Promotion and
 adoption remain separate decisions. This stage made no model calls and ran no
 evaluation; the route was not executed on the frozen set. Consecutive candidate
 failures remain0; ACTIVE.
+
+## Guarded lexical second replication result — 2026-12-08 02:38 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_guarded` was run on
+the frozen 23-case second replication set; the case hash matched the
+predeclaration
+8e7f4b916bbc89c17b680c45ed4857e1cb21d03a7712fab567e243627ae67938 and the route
+code was not changed. Result: 23/23 boundary statuses (100%), including 5/5 ready
+cases kept `instruction_ready` and 18/18 must-abstain cases returning
+`needs_information` with their declared reasons (2 cancellation, 2 no_request,
+product, unknown/missing/decimal/multi version, operation_synonym, constraint,
+ambiguity, non_procedure, yes_no, state_fact, explanation, definition,
+data_request). Zero false `instruction_ready`, no exceptions, 4/4 invalid inputs
+raised `ValueError`, 0 model calls, 0 tokens. Both predeclared criteria and the
+reason/guard criteria passed on the first run; this is the second independent
+confirmation of the guarded route (22/22 then 23/23). Raw report:
+`runs/intent-lexical-guarded-replication-2026-12-08.json`. Full harness passed 271
+tests with 3 skips, exit code 0.
+
+Default routing is unchanged and nothing was promoted. Next bounded stage: an
+explicit promotion decision for `route_lexical_guarded`, using a newly authored
+adversarial promotion suite (no model calls, 0 tokens) and keeping the frozen
+25-case review ledger only as a regression check, not as a retuning source.
+Promotion and adoption remain separate decisions. Consecutive candidate failures
+remain0; ACTIVE.

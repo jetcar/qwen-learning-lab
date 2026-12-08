@@ -802,3 +802,29 @@ records the errors and closes promotion for this set; success still requires a
 separate promotion/adoption decision. This stage ran no evaluation; default
 routing is unchanged and nothing was promoted. Consecutive candidate failures
 remain0; ACTIVE.
+
+## Guarded lexical second replication result — 2026-12-08 02:38 UTC
+
+One deterministic evaluation of the unchanged frozen `route_lexical_guarded` was
+run on the 23-case second replication set. The case hash matched the
+predeclaration
+8e7f4b916bbc89c17b680c45ed4857e1cb21d03a7712fab567e243627ae67938, and the route
+code was not modified. All 23 boundary statuses matched: 5/5 ready cases stayed
+`instruction_ready` and 18/18 must-abstain cases returned `needs_information` with
+their declared reason (2 cancellation, 2 no_request, product, unknown/missing/
+decimal/multi version, operation_synonym, constraint, ambiguity, non_procedure,
+yes_no, state_fact, explanation, definition, data_request). Zero false
+`instruction_ready`, no exceptions, 4/4 invalid inputs raised `ValueError`, calls
+and tokens were zero. Raw report:
+`runs/intent-lexical-guarded-replication-2026-12-08.json`. Full harness: 271
+tests, 3 skips, exit 0.
+
+Both predeclared criteria passed on the first run, and this is the second
+independent confirmation of the guarded route after the 22/22 heldout. The two
+sets share category coverage and the same coordinator as author, so they support
+promotion review but do not by themselves promote anything; default routing
+remains unchanged. Next bounded stage: an explicit promotion decision using a
+newly authored adversarial suite (no model calls, 0 tokens), with the frozen
+25-case review ledger used only as a regression check, never as a retuning
+source. Promotion and adoption remain separate decisions. Consecutive candidate
+failures remain0; ACTIVE.
