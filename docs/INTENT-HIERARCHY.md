@@ -1399,3 +1399,19 @@ ACTIVE.
 
 Verified for this stage: integrity tests 5/5, full harness 368 tests with 3 skips
 and exit code 0, no route execution on the new set, 0 calls, 0 tokens.
+
+## Need-form heldout evaluation result — 2026-12-08 15:39 UTC
+
+One deterministic evaluation, no route change (`route_lexical_positive` source
+sha256 `8c7d910059dcef80578e1bcf5e41cccba0f3116d0ef8d1de937f6e3fc76976a6`), case
+hash matched the frozen
+`efd882e2697a281629e10d2ac808bc1f67f8e39537996210b26567dcd2523158`. Result:
+39/39 statuses; 8/8 ready kept `instruction_ready` including the short-masculine
+`нужен` wording; 31/31 probes returned `needs_information` with the declared
+reason; zero false ready; no exceptions; 4/4 invalid inputs `ValueError`; 0 calls,
+0 tokens. All five predeclared criteria passed. Full harness: 368 tests, 3 skips,
+exit 0. This confirms the declared frames only: nothing promoted, route
+experimental/unwired, default routing unchanged. The set is now regression-only.
+Next: separate explicit promotion decision on a newly authored adversarial suite,
+deterministic and without model calls; adoption stays separate. Consecutive
+candidate failures reset to0; ACTIVE.

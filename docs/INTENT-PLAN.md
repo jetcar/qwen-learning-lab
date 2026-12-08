@@ -1121,3 +1121,34 @@ failures remain1; ACTIVE.
 Verified for this stage: the five integrity tests passed 5/5, the full harness
 passed 368 tests with 3 skips and exit code 0, the route was not executed on the
 new set, and there were no model calls (0 calls, 0 tokens).
+
+## Need-form heldout evaluation result — 2026-12-08 15:39 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` on the
+frozen 39-case need-form heldout. The route source was not edited
+(`lab/intent_lexical_route.py` sha256
+`8c7d910059dcef80578e1bcf5e41cccba0f3116d0ef8d1de937f6e3fc76976a6`), and the
+case hash matched the frozen
+`efd882e2697a281629e10d2ac808bc1f67f8e39537996210b26567dcd2523158`.
+
+Result: 39/39 boundary statuses. All 8/8 ready cases returned `instruction_ready`
+(including the short-masculine `нужен` wording); all 31/31 probes returned
+`needs_information` with their declared reason — cancellation x2
+(short-masculine negation), no_request x2 (declarative and third-person),
+product, version x3 (unknown/decimal/multi), operation_synonym, constraint x2
+(structural and conditional), ambiguity, execution, non_procedure, yes_no x2,
+state_fact, explanation, definition, output_location, opposite_operation,
+troubleshooting, comparison, documentation, format_schedule, rights,
+enumeration, narrative, no_positive_evidence x2, and data_request. Zero false
+`instruction_ready`, no exceptions, 4/4 invalid inputs raised `ValueError`. All
+five predeclared criteria passed; calls and tokens were zero. Report:
+`runs/intent-lexical-needforms-heldout-2026-12-08.json` (gitignored). Full
+harness: 368 tests, 3 skips, exit 0.
+
+Acceptance is evidence for the declared frames only, not promotion. The route
+stays experimental and unwired, default routing is unchanged, and nothing was
+promoted. This set is now a regression ledger and is not replayed as fresh
+evidence. Next bounded stage: a separate explicit promotion decision on a newly
+authored adversarial suite (not this ledger), deterministic with no model calls;
+adoption remains a further separate decision. Consecutive candidate failures
+reset to0; ACTIVE.
