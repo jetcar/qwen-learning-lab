@@ -1071,3 +1071,53 @@ wording and new must-abstain families, then predeclare one deterministic
 evaluation of the unchanged `route_lexical_positive` (>=90% statuses, all ready
 cases kept, zero false ready, declared reasons, 0 calls/0 tokens), followed by a
 separate promotion decision. Consecutive candidate failures remain1; ACTIVE.
+
+## Need-form fresh heldout and predeclaration — 2026-12-08 14:40 UTC
+
+Development-only stage: no model calls, zero tokens, and the route was not
+executed on the new set. Hypothesis: the unchanged `route_lexical_positive`
+generalizes to a fresh independent 39-case set that emphasizes the short-masculine
+need form (`нужен`) and adds must-abstain families not combined with need wording
+in earlier sets — modal obligation prose, third-person prose, conditional
+constraint, purpose question, numeric-year and named-month data requests, and a
+rights qualifier. Literal ExampleApp catalog version 1/2 export-enable requests
+with short need wording stay `instruction_ready`; every other class abstains to
+`needs_information` with the declared reason and zero false ready. The comparison
+factor is the input suite only; the route code is frozen, default routing is
+unchanged, and nothing is promoted. The 26-case need-form development set, the
+failed 36-case positive heldout, and every earlier lexical set remain regression
+ledgers and are not replayed as verification.
+
+The coordinator authored and froze `lab/intent_needforms_heldout_cases.py` before
+any route run: eight ready cases (short-masculine need wording plus one how-to
+variant and one location variant) and thirty-one must-abstain probes covering
+short-masculine negation, request presence (declarative, third-person, modal
+obligation), product, unknown/decimal/multi version, operation synonym,
+constraint (structural and conditional), ambiguity, delegated execution,
+non-procedure purpose, yes/no, state/fact, explanation, definition, output
+location, opposite operation, troubleshooting, comparison, documentation,
+format/schedule, rights, enumeration, narrative, data request, and need wording
+without an explicit enable request. Case hash
+`efd882e2697a281629e10d2ac808bc1f67f8e39537996210b26567dcd2523158` (sha256 over
+canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`). Before freezing,
+three exact-text collisions with stored modules were found and replaced with
+independent wording (`lexnfh_16`, `lexnfh_22`, `lexnfh_29`); the final texts are
+disjoint from every stored `lab/intent_*case*.py` module. Integrity tests that do
+not execute the route passed 5/5. The case module deliberately omits `lexical`
+from its filename so the existing development verification globs do not execute
+the route on the frozen set before the predeclared evaluation.
+
+Predeclared acceptance for one deterministic evaluation of the unchanged route on
+this frozen set: at least 36/39 boundary statuses (>=92.3%, which is above the
+90% floor); 8/8 ready cases return `instruction_ready`; zero false
+`instruction_ready`; all 31 probes return `needs_information` with their declared
+reason; 4/4 invalid inputs raise `ValueError`; the full unittest harness passes;
+calls and tokens are zero. One run only; no case-specific tuning follows. Passing
+is evidence for the declared frames, not promotion: a separate decision is still
+required, the route stays experimental and unwired, and default routing remains
+untouched. This set then becomes a regression ledger. Consecutive candidate
+failures remain1; ACTIVE.
+
+Verified for this stage: the five integrity tests passed 5/5, the full harness
+passed 368 tests with 3 skips and exit code 0, the route was not executed on the
+new set, and there were no model calls (0 calls, 0 tokens).

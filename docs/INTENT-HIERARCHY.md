@@ -1358,3 +1358,44 @@ Next: fresh independent heldout with short-masculine need wording and new
 must-abstain families, one predeclared deterministic evaluation of the unchanged
 route, then a separate promotion decision. Consecutive candidate failures remain1;
 ACTIVE.
+
+## Need-form fresh heldout and predeclaration — 2026-12-08 14:40 UTC
+
+Development-only, deterministic, no model calls, 0 tokens; the route was not
+executed on the new set. Hypothesis: the unchanged `route_lexical_positive` keeps
+its two-outcome safety contract on a fresh independent 39-case set that emphasizes
+the short masculine `нужен` and adds must-abstain families not combined with need
+wording earlier (modal obligation prose, third-person prose, conditional
+constraint, purpose question, numeric-year and named-month data requests, rights
+qualifier). All 8 ready cases should stay `instruction_ready`, all 31 probes
+should abstain with their declared reason, and zero false ready should occur. The
+factor is the input suite only; the route is frozen, default routing is unchanged,
+and earlier ledgers are not replayed.
+
+The coordinator authored and froze `lab/intent_needforms_heldout_cases.py` before
+any run: 8 ready cases (short-masculine need wording plus a how-to and a location
+variant) and 31 must-abstain probes (short-masculine negation, request presence,
+product, unknown/decimal/multi version, operation synonym, constraints, ambiguity,
+execution, non-procedure, yes/no, state/fact, explanation, definition, output
+location, opposite operation, troubleshooting, comparison, documentation,
+format/schedule, rights, enumeration, narrative, data request, and need wording
+without an enable request). Frozen hash
+`efd882e2697a281629e10d2ac808bc1f67f8e39537996210b26567dcd2523158` (sha256 over
+canonical JSON). Three exact-text collisions with stored modules were replaced
+before freezing (`lexnfh_16`, `lexnfh_22`, `lexnfh_29`); the final texts are
+disjoint from every stored `lab/intent_*case*.py` module. Integrity tests that do
+not execute the route passed 5/5. The filename omits `lexical` so existing
+development verification globs do not consume the heldout set before evaluation.
+
+Predeclared acceptance for one deterministic evaluation: >=36/39 boundary
+statuses (>=92.3%, above the 90% floor); 8/8 ready cases `instruction_ready`; zero
+false `instruction_ready`; 31/31 probes return their declared reason; 4/4 invalid
+inputs raise `ValueError`; full harness green; 0 calls, 0 tokens. One run only; no
+retuning after observation. Failure is recorded and closes acceptance for this
+set; success is evidence for the declared frames, while promotion and adoption
+remain separate decisions. This stage ran no evaluation; default routing is
+unchanged and nothing was promoted. Consecutive candidate failures remain1;
+ACTIVE.
+
+Verified for this stage: integrity tests 5/5, full harness 368 tests with 3 skips
+and exit code 0, no route execution on the new set, 0 calls, 0 tokens.
