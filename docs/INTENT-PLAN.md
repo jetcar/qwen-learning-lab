@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Current stage: docs/INTENT-HIERARCHY.md. `route_lexical_guarded` passed a second independent heldout (23/23, 0 false ready, 0 calls/0 tokens) after 22/22 on the first guarded heldout; both are confirmation arms by the same coordinator, so the next bounded stage is a separate explicit promotion decision on a newly authored adversarial suite. Full harness 271 tests/3 skips. Consecutive candidate failures0; hourly continuation ACTIVE.
+Current stage: docs/INTENT-HIERARCHY.md. The unchanged `route_lexical_guarded` passed its third independent heldout after the second-wave guards: 30/30 boundary statuses, 0 false ready, all 25 declared abstention reasons matched, 0 calls/0 tokens. The route remains experimental and unwired as default; the next bounded stage is a separate explicit promotion decision on a newly authored adversarial suite. Full harness 297 tests/3 skips. Consecutive candidate failures0; hourly continuation ACTIVE.
 
 ## Связь с прежними экспериментами
 
@@ -615,3 +615,30 @@ and closes promotion for this set; success still requires a separate promotion
 and adoption decision. This stage made no model calls and ran no evaluation;
 default routing is unchanged and nothing was promoted. Consecutive candidate
 failures remain0; ACTIVE.
+
+## Post-wave guarded lexical heldout result — 2026-12-08 06:38 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_guarded` was run on
+the frozen 30-case post-wave heldout; the case hash matched the predeclaration
+`83dcf0a87c592c3c5b6fce0d63b0e268bfc58e8f86ce2dccdb75fa3912b07f3b` and the
+route code was not changed. Result: 30/30 boundary statuses (100%), including
+5/5 ready cases kept `instruction_ready` and 25/25 must-abstain cases returning
+`needs_information` with their declared reason (2 cancellation, no_request,
+product, unknown/decimal/multi version, operation_synonym, ambiguity,
+non_procedure, yes_no, state_fact, explanation, definition, constraint,
+data_request, output_location, opposite_operation, troubleshooting, comparison,
+format_schedule, rights, documentation, narrative, enumeration). Zero false
+`instruction_ready`, no exceptions, 4/4 invalid inputs raised `ValueError`,
+0 model calls, 0 tokens. All predeclared criteria passed on the first run.
+Raw report: `runs/intent-lexical-guarded-postwave-heldout-2026-12-08.json`
+(gitignored). Full harness passed 297 tests with 3 skips, exit code 0.
+
+This is the third independent confirmation after the second-wave guards (22/22,
+23/23, now 30/30), but it was authored by the same coordinator and its category
+coverage overlaps the development sets; it is not a general fail-closed proof.
+Default routing is unchanged and nothing was promoted. Next bounded stage: a
+separate explicit promotion decision for `route_lexical_guarded`, using a newly
+authored adversarial suite that probes structural classes absent from this set
+and from the earlier ledgers, with no model calls and 0 tokens. Promotion and
+adoption remain separate decisions. Consecutive candidate failures remain0;
+ACTIVE.

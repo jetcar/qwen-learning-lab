@@ -985,3 +985,31 @@ calls/0 tokens. One run only; no retuning after observation. Failure closes
 promotion for this set; success still needs a separate promotion and adoption
 decision. This stage ran no evaluation; default routing is unchanged and nothing
 was promoted. Consecutive candidate failures remain0; ACTIVE.
+
+## Post-wave guarded lexical heldout result — 2026-12-08 06:38 UTC
+
+One deterministic evaluation of the unchanged frozen `route_lexical_guarded` was
+run on the 30-case post-wave heldout (hash
+`83dcf0a87c592c3c5b6fce0d63b0e268bfc58e8f86ce2dccdb75fa3912b07f3b`); the route
+code was not modified. All 30 boundary statuses matched: 5/5 ready cases stayed
+`instruction_ready` and 25/25 must-abstain cases returned `needs_information`
+with their declared reason (2 cancellation, no_request, product,
+unknown/decimal/multi version, operation_synonym, ambiguity, non_procedure,
+yes_no, state_fact, explanation, definition, constraint, data_request,
+output_location, opposite_operation, troubleshooting, comparison,
+format_schedule, rights, documentation, narrative, enumeration). Zero false
+`instruction_ready`, no exceptions, 4/4 invalid inputs raised `ValueError`, calls
+and tokens were zero. Raw report:
+`runs/intent-lexical-guarded-postwave-heldout-2026-12-08.json`. Full harness: 297
+tests, 3 skips, exit 0.
+
+All predeclared criteria passed on the first run. This is the third independent
+confirmation after the second-wave guards (22/22, 23/23, 30/30), but the same
+coordinator authored every set and the category coverage overlaps the
+development ledgers, so it supports a promotion decision rather than proving
+general fail-closed behavior. Default routing remains unchanged and nothing was
+promoted. Next bounded stage: a separate explicit promotion decision for
+`route_lexical_guarded`, using a newly authored adversarial suite that probes
+structural classes absent from this set and the earlier ledgers, with no model
+calls and 0 tokens. Promotion and adoption remain separate decisions.
+Consecutive candidate failures remain0; ACTIVE.
