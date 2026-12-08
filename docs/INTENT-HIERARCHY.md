@@ -1305,3 +1305,56 @@ admission, so the next bounded stage is development-only: add the short masculin
 `нужен`/`нужна`/`нужно`/`нужны` need forms and verify on a newly authored
 independent synthetic set, not this frozen ledger. Any later claim still needs a
 new independent heldout. Consecutive candidate failures1; ACTIVE.
+
+## Short-masculine need-form development predeclaration — 2026-12-08 13:38 UTC
+
+Hypothesis: the observed heldout miss is one morphology gap. The positive need
+frame `нужн*` covers `нужна`/`нужно`/`нужны` but not the short masculine `нужен`,
+and the negation cancellation cue `не нужн` misses `не нужен` the same way.
+Adding `нужен` (with the other short forms kept explicit) to `_NEED_ENABLE` and
+adding a positive-boundary `не\s+нуж\w*` cancellation check should preserve the
+two-outcome safety contract: a positively evidenced export-enable request using
+short masculine need wording stays `instruction_ready`, and a negated `не нужен`
+request abstains as `cancellation`. This is one morphological factor; the literal
+route, request gate, structural guards, other positive frames, default routing and
+model weights are unchanged. No model calls, zero tokens. The failed 36-case
+heldout is not replayed or retuned and remains a regression ledger.
+
+Verification set: a newly authored 26-case synthetic set (6 ready, 20
+must-abstain) covering short-masculine ready forms and negated need, plain
+statement, product/version shape, synonym, constraint, ambiguity, data request,
+yes/no, state/fact, explanation, output location, opposite operation, enumeration,
+narrative, and two catalog-shaped prose families with no enable request. Texts
+must be disjoint from every stored `lab/intent_*case*.py` module.
+
+Acceptance: 6/6 ready stay ready; 20/20 probes return `needs_information` with the
+declared reason; zero false `instruction_ready`; all stored lexical probes still
+abstain; existing gated development contracts preserve status and reason; invalid
+inputs raise `ValueError`; full harness green; 0 calls, 0 tokens. Development only:
+nothing is promoted or wired, and a later claim needs a fresh independent heldout.
+Consecutive candidate failures remain1; ACTIVE.
+
+## Short-masculine need-form development result — 2026-12-08 13:41 UTC
+
+Development-only, deterministic, no model calls, 0 tokens. `_NEED_ENABLE` now
+includes `нужен|нужна|нужно|нужны` alongside the previous `нужн\w*`, and the
+positive boundary treats `\bне\s+нуж\w*` as `cancellation` before routing. The
+three earlier routes, request gate, structural guards and default routing are
+byte-identical; only `route_lexical_positive` changed.
+
+The coordinator authored 26 cases before the first run (6 ready, 20 probes) and
+replaced two exact-text collisions before freezing (`lexnf_20` vs the guarded
+heldout, `lexnf_24` vs the positive heldout). Integrity 5/5; final hash
+`1fe0e21f3c9db0749c8347a6b3a511e60b5c1ac1097b65ebefe805b230943b37`. Result:
+26/26 statuses, 6/6 ready, 20/20 declared reasons, zero false ready, 4/4 invalid
+inputs `ValueError`, 15/15 gated probe reasons preserved, 0 calls, 0 tokens. All
+280 stored lexical probes stay abstaining; 13/79 stored ready forms still
+over-abstain, with `lexgpw_02` and `lexgrd_04` recovered and the failed heldout
+ready case `lexposh_03` now admitted (post-hoc regression only; the historical
+denial stands). Full harness: 363 tests, 3 skips, exit 0. Nothing promoted; route
+experimental and unwired.
+
+Next: fresh independent heldout with short-masculine need wording and new
+must-abstain families, one predeclared deterministic evaluation of the unchanged
+route, then a separate promotion decision. Consecutive candidate failures remain1;
+ACTIVE.

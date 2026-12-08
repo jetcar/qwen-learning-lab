@@ -147,8 +147,9 @@ _HOW_ENABLE = re.compile(
     flags=re.IGNORECASE,
 )
 _NEED_ENABLE = re.compile(
-    r"\b(?:нужн\w*|требу\w*|необходим\w*)\b[^.!?]{0,80}?(?:"
-    + _ENABLE_VERB + "|" + _ENABLE_NOUN + r")[^.!?]{0,60}?экспорт\w*",
+    r"\b(?:нужен|нужна|нужно|нужны|нужн\w*|требу\w*|необходим\w*)\b"
+    r"[^.!?]{0,80}?(?:" + _ENABLE_VERB + "|" + _ENABLE_NOUN + r")"
+    r"[^.!?]{0,60}?экспорт\w*",
     flags=re.IGNORECASE,
 )
 _WHERE_ENABLE = re.compile(
@@ -167,6 +168,11 @@ _IMPERATIVE_ENABLE = re.compile(
 )
 POSITIVE_EVIDENCE = (_HOW_ENABLE, _NEED_ENABLE, _WHERE_ENABLE, _WHERE_LOCATE)
 
+# The literal route's negation cue covers `не нужна/нужно/нужны` via `не нужн`
+# but misses the short masculine `не нужен`. This check lives only in the
+# positive boundary, so the three earlier routes stay byte-identical.
+_NEGATED_NEED = re.compile(r"\bне\s+нуж\w*", re.I)
+
 
 def route_lexical_positive(text):
     """Admit only a positively evidenced export-enable request; else abstain.
@@ -179,6 +185,8 @@ def route_lexical_positive(text):
     if not isinstance(text, str) or not text.strip():
         raise ValueError("Request must contain text")
     if CANCELLATION.search(text):
+        return {**ABSTAIN, "blocked": "cancellation"}
+    if _NEGATED_NEED.search(text):
         return {**ABSTAIN, "blocked": "cancellation"}
     decision = route_lexical(text)
     if decision.get("status") != "instruction_ready":
