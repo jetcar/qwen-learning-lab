@@ -435,3 +435,71 @@ adversarial promotion suite (no model calls, 0 tokens) and keeping the frozen
 25-case review ledger only as a regression check, not as a retuning source.
 Promotion and adoption remain separate decisions. Consecutive candidate failures
 remain0; ACTIVE.
+
+## Guarded lexical promotion predeclaration — 2026-12-08 03:39 UTC
+
+Hypothesis: the unchanged `route_lexical_guarded` keeps its two-outcome safety
+contract on a newly authored adversarial suite that covers structural classes
+absent from both guarded heldout sets and from the frozen 25-case review ledger:
+`instruction_ready` only for literal ExampleApp catalog version 1/2 export-enable
+requests, and `needs_information` for every other class. The factor under test is
+the input suite only; all route functions are frozen, no model calls are made,
+tokens are zero, and default routing does not change. The earlier heldout sets
+and the 25-case ledger are not replayed or retuned.
+
+The coordinator authored and froze 35 cases before the first route run on them
+(hash `18de34ccabebbba2e93d9d0c5b4ed54b7a2f24938638e4053ec1bef8ac1d2d65`;
+sha256 over canonical `json.dumps(CASES, ensure_ascii=False, sort_keys=True)`):
+six ready surface variants, twelve regression controls for classes the route
+already claims to block, and seventeen adversarial probes spanning opposite
+operations (`отключить`, `запретить`), troubleshooting, output-file location,
+narrative explanation, documentation pointers, two-target enumeration,
+numeric/named time-qualified data requests, cross-version comparison,
+format/schedule configuration, a support yes/no question, and an unrecognized
+rights qualifier. Integrity tests that do not execute the route passed 5/5 and
+confirmed disjointness from every stored `lab/intent_*case*.py` module.
+
+Acceptance for promotion: 6/6 ready cases return `instruction_ready`; zero false
+`instruction_ready` across all 35 cases; 12/12 regression controls return their
+declared reason; invalid inputs raise `ValueError`; the full unittest harness
+passes; calls and tokens are zero. If any criterion fails, promotion is denied
+for this cycle, the route stays experimental and unwired as default, the findings
+become the input to the next bounded stage, and this suite is not retuned in the
+same cycle. Promotion and adoption remain separate decisions. Consecutive
+candidate failures remain0; ACTIVE.
+
+## Guarded lexical promotion result — 2026-12-08 03:41 UTC
+
+One deterministic review run of the unchanged `route_lexical_guarded` was made
+on the frozen 35-case adversarial suite; the case hash matched the predeclaration
+`18de34ccabebbba2e93d9d0c5b4ed54b7a2f24938638e4053ec1bef8ac1d2d65` and the route
+code was not changed. Result: 18/35 statuses matched. All 6/6 ready surface
+variants stayed `instruction_ready`, all 12/12 regression controls abstained, and
+4/4 invalid inputs raised `ValueError`; there were no exceptions, 0 model calls,
+and 0 tokens. However, all 17/17 adversarial probes returned `instruction_ready`,
+so the zero-false-ready criterion failed and **promotion is denied**. One
+regression reason also missed: `lexgp_07` (`Отмените включение экспорта ...`
+without a question mark) abstained as `no_request` instead of `cancellation`,
+because the request-presence gate runs first and does not recognize the
+imperative `отмените` form. It is still a safe abstention, but the declared
+reason is wrong.
+
+The false-ready probe classes are structural, not wording noise: opposite
+operations (`отключить`, `запретить`), troubleshooting an existing failure,
+output-file location and storage location, narrative explanation (`расскажи`,
+`опиши`), documentation pointers, two-target enumeration
+(`ExampleApp 1 и ExampleApp 2`), numeric/named time-qualified data requests
+(`за 2024 год`, `за март`), cross-version comparison questions, format and
+schedule configuration, a support yes/no question without `ли`, and a rights
+qualifier (`с правами администратора`). The earlier 22/22 and 23/23 heldout
+results covered only the narrow classes those sets contained and do not establish
+a general fail-closed guarantee. Default routing remains unchanged; the guarded
+route stays experimental and unwired. Raw report:
+`runs/intent-lexical-guarded-promotion-2026-12-08.json`.
+
+Next bounded stage (development only, no model calls): add deterministic guards
+for these structural families and correct the imperative-cancellation ordering so
+`Отмените ...` keeps the `cancellation` reason; verify on a newly authored
+independent synthetic set, not by retuning this frozen suite, which becomes a
+regression ledger. Adoption remains a separate decision. Consecutive candidate
+failures remain0 (this review is not a heldout candidate failure); ACTIVE.
