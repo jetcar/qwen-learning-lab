@@ -168,10 +168,90 @@ _IMPERATIVE_ENABLE = re.compile(
 )
 POSITIVE_EVIDENCE = (_HOW_ENABLE, _NEED_ENABLE, _WHERE_ENABLE, _WHERE_LOCATE)
 
+# Positive-frame vetoes for the ten false-ready semantic families observed in the
+# 2026-12-08 promotion review. Each pattern fires only after the text already has
+# positive admission evidence (or an imperative enable request), so texts that
+# previously abstained keep their original reason. The frames are deliberately
+# narrow: a plain how-to/need/location/imperative export-enable request contains
+# none of them.
+_POLICY_TIMING = re.compile(
+    r"\bкогда\b|\bв\s+какое\s+время\b|\bво\s+сколько\b|\bв\s+какой\s+день\b",
+    re.I,
+)
+_FREQUENCY = re.compile(
+    r"\bкак\s+часто\b|\bс\s+какой\s+(?:частотой|периодичностью)\b"
+    r"|\bчастота\b|\bпериодичность\b",
+    re.I,
+)
+_PURPOSE = re.compile(
+    r"\bс\s+какой\s+целью\b|\bв\s+каких\s+целях\b|\bс\s+какими\s+целями\b", re.I)
+_CONDITIONS = re.compile(
+    r"\bв\s+каких\s+случаях\b|\bпри\s+каких\s+условиях\b"
+    r"|\bв\s+каком\s+случае\b|\bпри\s+каком\s+условии\b",
+    re.I,
+)
+_OWNERSHIP = re.compile(
+    r"\bкто\s+отвечает\b|\bкому\s+принадлежит\b|\bкто\s+владеет\b"
+    r"|\bчей\b|\bчья\b|\bчьё\b|\bчьи\b",
+    re.I,
+)
+_PREVIEW = re.compile(
+    r"\bпредварительн\w*\s+просмотр\w*|\bпредпросмотр\w*"
+    r"|\bкак\s+будет\s+выглядеть\b",
+    re.I,
+)
+_CONFIRMATION = re.compile(
+    r"\bподтверд\w*|\bименно\s+в\s+этом\s+порядке\b"
+    r"|\bстрого\s+по\s+этой\s+инструкции\b"
+    r"|\bв\s+указанной\s+последовательности\b"
+    r"|\bв\s+таком\s+порядке\b",
+    re.I,
+)
+_AUDIT = re.compile(
+    r"\bжурнал\w*|\bаудит\w*"
+    r"|\bистори\w*\s+(?:включени|изменени|действи|экспорт)\w*",
+    re.I,
+)
+_ELIGIBILITY = re.compile(
+    r"\bкому\s+(?:нужно|можно|доступно|разрешено|следует|положено)\b"
+    r"|\bкто\s+может\b|\bкому\s+доступн\w*"
+    r"|\bкаким\s+сотрудникам\b|\bкакие\s+роли\b",
+    re.I,
+)
+_DEPENDENCY = re.compile(
+    r"\bперед\s+(?:включени|активаци|экспорт)\w*"
+    r"|\bдо\s+(?:включени|активаци|экспорт)\w*"
+    r"|\bчто\s+(?:нужно|надо|требуется)\s+(?:установить|сделать|настроить|проверить)\b"
+    r"|\bкакие\s+(?:компоненты|условия|шаги)\s+(?:нужно|надо|требуется)\b"
+    r"|\bзависит\b"
+    r"|\bсначала\b[^.!?]{0,80}?\b(?:затем|потом)\b",
+    re.I,
+)
+
+POSITIVE_FRAME_GUARDS = (
+    (_POLICY_TIMING, "policy_timing"),
+    (_FREQUENCY, "frequency"),
+    (_PURPOSE, "purpose"),
+    (_CONDITIONS, "conditions"),
+    (_OWNERSHIP, "ownership"),
+    (_PREVIEW, "preview"),
+    (_CONFIRMATION, "confirmation"),
+    (_AUDIT, "audit"),
+    (_ELIGIBILITY, "eligibility"),
+    (_DEPENDENCY, "dependency"),
+)
+
 # The literal route's negation cue covers `не нужна/нужно/нужны` via `не нужн`
 # but misses the short masculine `не нужен`. This check lives only in the
 # positive boundary, so the three earlier routes stay byte-identical.
 _NEGATED_NEED = re.compile(r"\bне\s+нуж\w*", re.I)
+
+
+def _positive_frame_reason(text):
+    for pattern, reason in POSITIVE_FRAME_GUARDS:
+        if pattern.search(text):
+            return reason
+    return None
 
 
 def route_lexical_positive(text):
@@ -194,12 +274,17 @@ def route_lexical_positive(text):
     for pattern, reason in STRUCTURAL_GUARDS:
         if pattern.search(text):
             return {**ABSTAIN, "blocked": reason}
+    frame_reason = _positive_frame_reason(text)
     if _IMPERATIVE_ENABLE.search(text):
+        if frame_reason:
+            return {**ABSTAIN, "blocked": frame_reason}
         return decision
     if not has_request_signal(text):
         return {**ABSTAIN, "blocked": "no_request"}
     if not any(pattern.search(text) for pattern in POSITIVE_EVIDENCE):
         return {**ABSTAIN, "blocked": "no_positive_evidence"}
+    if frame_reason:
+        return {**ABSTAIN, "blocked": frame_reason}
     return decision
 
 

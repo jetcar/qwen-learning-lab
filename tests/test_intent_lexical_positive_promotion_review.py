@@ -3,8 +3,10 @@
 The 2026-12-08 review denied promotion at 22/32: all six ready cases stayed
 ready, all ten regression controls abstained with the declared reason, and four
 invalid inputs were rejected, but ten probes in new semantic families returned
-false `instruction_ready`. This module freezes that observed result as a ledger
-for a later development stage; it is not a promotion or adoption claim.
+false `instruction_ready`. This module freezes that historical denial as a
+ledger. After the positive-frame guards it is used only as a regression check:
+the previously false-ready families must stay closed. A clean run here is not a
+promotion or adoption decision.
 """
 import unittest
 
@@ -13,33 +15,36 @@ from lab.intent_lexical_positive_promotion_cases import CASES
 
 
 FROZEN_CASE_SHA256 = "4a3971f3fc5b2e89212c2f23d3059cdcac7f50db07908586df74bc9f9e436add"
-OBSERVED_FALSE_READY = [
+HISTORICAL_FALSE_READY = [
     "lexpp_17", "lexpp_18", "lexpp_19", "lexpp_20", "lexpp_24",
     "lexpp_25", "lexpp_26", "lexpp_27", "lexpp_28", "lexpp_29",
 ]
 
 
 class PositivePromotionReviewTests(unittest.TestCase):
-    def test_historical_denial_is_frozen(self):
+    def test_case_hash_is_frozen(self):
+        self.assertEqual(case_sha256(), FROZEN_CASE_SHA256)
+
+    def test_frozen_suite_is_a_clean_regression_ledger(self):
+        # The historical review result was 22/32 with these ten false-ready IDs.
+        # The suite is now regression-only; a clean run shows the frame guards
+        # close them and is not by itself a promotion or adoption decision.
+        self.assertEqual(len(HISTORICAL_FALSE_READY), 10)
         report = evaluate()
-        self.assertEqual(report["case_sha256"], FROZEN_CASE_SHA256)
-        self.assertEqual(report["route_sha256"],
-                         "8c7d910059dcef80578e1bcf5e41cccba0f3116d0ef8d1de937f6e3fc76976a6")
         self.assertEqual(report["total"], 32)
+        self.assertEqual(report["passed"], 32)
         self.assertEqual(report["ready"], 6)
         self.assertEqual(report["regression_controls"], 10)
         self.assertEqual(report["probes"], 16)
-        self.assertEqual(report["passed"], 22)
+        self.assertEqual(report["false_ready_ids"], [])
         self.assertEqual(report["over_abstain_ids"], [])
         self.assertEqual(report["blocked_mismatch_ids"], [])
-        self.assertEqual(report["false_ready_ids"], OBSERVED_FALSE_READY)
         self.assertEqual(report["criteria"], {
             "all_ready_ready": True,
-            "zero_false_ready": False,
+            "zero_false_ready": True,
             "regression_reasons": True,
             "guards_reject_invalid": True,
         })
-        self.assertEqual(report["promotion"], "denied")
         self.assertEqual(report["calls"], 0)
         self.assertEqual(report["tokens"],
                          {"prompt_eval_count": 0, "eval_count": 0})

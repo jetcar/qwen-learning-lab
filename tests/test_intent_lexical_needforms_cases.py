@@ -32,12 +32,6 @@ def _stored_probe_texts():
         module_name = "lab." + Path(path).stem
         if module_name.endswith("intent_lexical_needforms_cases"):
             continue
-        # The 2026-12-08 positive-promotion suite is a denial ledger: its ten
-        # observed false-ready probes are frozen by
-        # test_intent_lexical_positive_promotion_review.py. They are not part of
-        # the current "stored probes abstain" safety claim until repaired.
-        if module_name.endswith("intent_lexical_positive_promotion_cases"):
-            continue
         module = importlib.import_module(module_name)
         for case in getattr(module, "CASES", []):
             if (isinstance(case, dict)
