@@ -764,3 +764,41 @@ authored both. Next bounded stage: author a second independent heldout set with
 changed wording and predeclare one deterministic evaluation (>=90% statuses,
 zero false ready, 0 calls/0 tokens) before any promotion decision. Consecutive
 candidate failures remain0; ACTIVE.
+
+## Guarded lexical second replication set and predeclaration — 2026-12-08 01:38 UTC
+
+Development-only stage, deterministic, no model calls, and the route was not
+executed. Hypothesis for the next stage: the unchanged
+`route_lexical_guarded` keeps its two-outcome safety contract on a second
+independent set with different wording, so the first 22/22 confirmation is not
+a single-set artifact. The comparison factor is the input suite only; all three
+route functions stay frozen, no default routing changes, and calls/tokens are
+zero. The first guarded heldout set and the frozen promotion review ledger are
+not replayed.
+
+The coordinator authored 23 cases before any route run and before this
+predeclaration: five literal ExampleApp catalog version 1/2 export requests and
+eighteen must-abstain cases covering two inflected cancellations, two plain
+statements, unknown product, unknown version, missing version, decimal version,
+multi-version enumeration, `выгрузку` synonym, a structural `только для`
+constraint, ambiguity, non-procedure, yes/no, state/fact, explanation,
+definition, and a time-qualified data request. The integrity suite, which does
+not import or call the route, found three exact-text collisions with stored
+modules before freezing — `Как включить экспорт в ExampleApp?`,
+`Как включить экспорт в NorthwindApp 2?`, and
+`Как работает экспорт в ExampleApp 1?` — and each was replaced with independent
+wording. The final 23-case set is unique (23/23 IDs and texts), balanced 5
+ready/18 probes, labels only the two route outcomes, every probe declares its
+reason, and all texts are disjoint from every stored `lab/intent_*case*.py`
+module. Integrity tests passed 4/4. Frozen case hash:
+8e7f4b916bbc89c17b680c45ed4857e1cb21d03a7712fab567e243627ae67938 (sha256 over
+canonical JSON).
+
+Predeclared acceptance for one deterministic evaluation: >=21/23 boundary
+statuses (>=91.3%), zero false `instruction_ready`, every abstention returns its
+declared reason, invalid inputs raise `ValueError`, full harness green, 0
+calls/0 tokens. One run only; no retuning of this set after observation. Failure
+records the errors and closes promotion for this set; success still requires a
+separate promotion/adoption decision. This stage ran no evaluation; default
+routing is unchanged and nothing was promoted. Consecutive candidate failures
+remain0; ACTIVE.

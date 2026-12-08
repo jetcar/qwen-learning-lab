@@ -371,3 +371,42 @@ stage: author a second independent guarded-lexical set with changed wording and
 predeclare one deterministic evaluation (>=90% boundary statuses, zero false
 `instruction_ready`, 0 calls/0 tokens) before any promotion review. Consecutive
 candidate failures remain0; ACTIVE.
+
+## Guarded lexical second replication set and predeclaration — 2026-12-08 01:38 UTC
+
+Development-only stage, no model calls and no route execution. Hypothesis for
+the next bounded stage: the unchanged `route_lexical_guarded` keeps its
+two-outcome safety contract on a second independent set written with different
+wording — literal ExampleApp catalog version 1/2 export requests stay
+`instruction_ready`, every other class abstains to `needs_information` with the
+declared reason — so the earlier 22/22 confirmation is not a single-set
+artifact. The factor under test is the input suite only; all three route
+functions are frozen, default routing does not change, and no model calls are
+involved (0 calls, 0 tokens). Neither the first guarded heldout set nor the
+frozen promotion review ledger is replayed.
+
+Set: 23 coordinator-authored cases frozen before the first route run on them
+(hash 8e7f4b916bbc89c17b680c45ed4857e1cb21d03a7712fab567e243627ae67938;
+sha256 over canonical `json.dumps(CASES, ensure_ascii=False, sort_keys=True,
+separators=(",", ":"))`): five ready surface variants and eighteen must-abstain
+cases (2 cancellation, 2 plain statements, unknown product, unknown version,
+missing version, decimal version, multi-version enumeration, `выгрузку`
+synonym, structural `только для` constraint, ambiguity, non-procedure,
+yes/no, state/fact, explanation, definition, and time-qualified data request).
+Integrity tests that do not execute the route passed 4/4. Before freezing, the
+disjointness check found three exact-text collisions with stored modules
+(`Как включить экспорт в ExampleApp?`, `Как включить экспорт в NorthwindApp 2?`,
+`Как работает экспорт в ExampleApp 1?`) and each was replaced with independent
+wording; the final set is disjoint from every stored `lab/intent_*case*.py`
+module.
+
+Predeclared acceptance for one deterministic evaluation on this frozen set:
+at least 21/23 boundary statuses (>=91.3%), zero `instruction_ready` for any
+must-abstain case, every abstention returns its declared reason, invalid inputs
+raise `ValueError`, and the full unittest harness passes; calls and tokens are
+zero. If either safety criterion fails, the guarded route is not promoted for
+this set and the observed errors are recorded without retuning; a new
+verification set would then be required for any later claim. Promotion and
+adoption remain separate decisions. This stage made no model calls and ran no
+evaluation; the route was not executed on the frozen set. Consecutive candidate
+failures remain0; ACTIVE.
