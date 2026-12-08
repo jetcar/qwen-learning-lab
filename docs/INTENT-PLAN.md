@@ -973,3 +973,28 @@ case-specific tuning follows. This set then becomes a regression ledger. Passing
 is evidence for the declared frames, not promotion: a separate decision is still
 required, the route stays experimental and unwired, and default routing remains
 untouched. Consecutive candidate failures remain0; ACTIVE.
+
+## Positive-evidence fresh heldout result — 2026-12-08 12:38 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` was run on
+the frozen 36-case heldout; the case hash matched the predeclaration
+`01f1202376250a3c00d13ff741c78832595187cd699d3efd01209a7d62f38308` and the route
+code was not changed. Result: 35/36 boundary statuses. All 28/28 must-abstain
+probes returned `needs_information` with their declared reason, zero false
+`instruction_ready` occurred, 4/4 invalid inputs raised `ValueError`, there were
+no exceptions, calls and tokens were zero. However, one ready case over-abstained:
+`lexposh_03` (`Нужен короткий порядок включения экспорта в ExampleApp 2.`) returned
+`no_positive_evidence` because the need-form frame matches the `нужн*` stem but not
+the short masculine form `нужен` (ж→е). The predeclared `8/8 ready` criterion
+therefore failed and **acceptance is denied**; nothing was promoted, the route
+stays experimental and unwired, and default routing is unchanged. Raw report:
+`runs/intent-lexical-positive-heldout-2026-12-08.json` (gitignored). Full harness:
+351 tests, 3 skips, exit 0.
+
+This set is now a frozen regression ledger and is not retuned. The failure is a
+narrow morphology gap in the declared need-form frame, not a false admission:
+recall, not safety, was lost. Next bounded stage (development only, no model
+calls): add the short masculine `нужен`/`нужна`/`нужно`/`нужны` forms to the
+need-frame vocabulary and verify on a newly authored independent synthetic set
+(not this heldout and not any earlier ledger), after which any later claim needs
+another fresh independent heldout. Consecutive candidate failures1; ACTIVE.

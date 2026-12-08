@@ -1283,3 +1283,25 @@ One run only; no retuning of this set after observation. Passing is not
 promotion: a separate decision remains, and the route stays experimental and
 unwired. This set becomes a regression ledger. Consecutive candidate failures
 remain0; ACTIVE.
+
+## Positive-evidence fresh heldout result — 2026-12-08 12:38 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` on the
+frozen 36-case set matched the predeclaration hash
+`01f1202376250a3c00d13ff741c78832595187cd699d3efd01209a7d62f38308`; no route code
+changed. Result: 35/36 boundary statuses. All 28/28 probes abstained with their
+declared reason, zero false `instruction_ready`, 4/4 invalid inputs raised
+`ValueError`, no exceptions, 0 calls, 0 tokens. One ready case failed: `lexposh_03`
+(`Нужен короткий порядок включения экспорта в ExampleApp 2.`) abstained as
+`no_positive_evidence` because the need-form frame covers `нужн*` but not the short
+masculine `нужен` (ж→е). The `8/8 ready` criterion therefore failed and
+**acceptance is denied**; the route remains experimental and unwired, default
+routing is unchanged, and nothing was promoted. Raw report:
+`runs/intent-lexical-positive-heldout-2026-12-08.json`. Full harness: 351 tests,
+3 skips, exit 0.
+
+The failure is a narrow morphology gap in a declared positive frame, not a false
+admission, so the next bounded stage is development-only: add the short masculine
+`нужен`/`нужна`/`нужно`/`нужны` need forms and verify on a newly authored
+independent synthetic set, not this frozen ledger. Any later claim still needs a
+new independent heldout. Consecutive candidate failures1; ACTIVE.
