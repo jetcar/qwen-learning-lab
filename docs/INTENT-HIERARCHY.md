@@ -1254,3 +1254,32 @@ unchanged `route_lexical_positive` with a predeclared deterministic evaluation
 (>=90% statuses, zero false ready, declared reasons, 0 calls/0 tokens), then a
 separate promotion decision; the ledger can be used for optional local
 bookkeeping. Consecutive candidate failures remain0; ACTIVE.
+
+## Positive-evidence fresh heldout and predeclaration — 2026-12-08 11:40 UTC
+
+Development-only, deterministic, no model calls, 0 tokens; the route was not
+executed. Hypothesis: the unchanged `route_lexical_positive` keeps its
+two-outcome safety contract on a fresh independent 36-case set with changed
+wording, so zero false `instruction_ready` is not an artifact of the 30-case
+development set. The factor is the input suite only; the route code is frozen,
+default routing is unchanged, and nothing is promoted.
+
+The coordinator authored and froze `lab/intent_lexical_positive_heldout_cases.py`
+before any run: eight ready cases, two per accepted positive frame (how-to, need,
+imperative, location), and twenty-eight must-abstain cases spanning cancellation,
+request presence, product/version shape, operation synonym, constraints,
+ambiguity, execution, non-procedure, the structural families, and two fresh
+security/configuration prose families without an enable request. Case hash
+`01f1202376250a3c00d13ff741c78832595187cd699d3efd01209a7d62f38308` (sha256 over
+canonical JSON). Five exact-text collisions with stored modules were replaced
+before freezing (`lexposh_10`, `13`, `15`, `20`, `29`); the final set is disjoint
+from every stored `lab/intent_*case*.py` module. Integrity tests that do not run
+the route passed 5/5.
+
+Predeclared acceptance for one deterministic evaluation of the unchanged route:
+>=33/36 boundary statuses, 8/8 ready kept, zero false ready, 28/28 declared
+reasons, 4/4 invalid inputs `ValueError`, full harness green, 0 calls/0 tokens.
+One run only; no retuning of this set after observation. Passing is not
+promotion: a separate decision remains, and the route stays experimental and
+unwired. This set becomes a regression ledger. Consecutive candidate failures
+remain0; ACTIVE.

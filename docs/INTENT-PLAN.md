@@ -937,3 +937,39 @@ entry, or resume the deferred fresh independent heldout of the unchanged
 `route_lexical_positive` with a predeclared deterministic evaluation; the latter
 is the open verification item for that route. Consecutive candidate failures
 remain0; ACTIVE.
+
+## Positive-evidence fresh heldout and predeclaration — 2026-12-08 11:40 UTC
+
+Development-only, deterministic, no model calls, 0 tokens; the route under test
+was not executed on this set or any new text. Hypothesis: the unchanged
+`route_lexical_positive` generalizes to a fresh independent 36-case set with
+changed wording across its four accepted positive frames (how-to, need-form,
+imperative, location) and keeps zero false `instruction_ready` on new
+must-abstain prose families. The comparison factor is the input suite only; the
+route code is frozen, default routing is unchanged, and nothing is promoted.
+
+The coordinator authored and froze `lab/intent_lexical_positive_heldout_cases.py`
+before any run: eight ready cases (two per accepted frame) and twenty-eight
+must-abstain cases covering cancellation x2, request presence, product, unknown /
+decimal / multi version, operation synonym, constraint x2, ambiguity, execution,
+non-procedure, and the structural families yes/no, state/fact, explanation,
+definition, output location, opposite operation, troubleshooting, comparison,
+documentation, format/schedule, rights, enumeration, and narrative, plus two
+fresh security/configuration prose families with a catalog-shaped span but no
+enable request. Case hash
+`01f1202376250a3c00d13ff741c78832595187cd699d3efd01209a7d62f38308` (sha256 over
+canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`). Five exact-text
+collisions with stored modules were found and replaced before freezing
+(`lexposh_10`, `13`, `15`, `20`, `29`); the final texts are disjoint from every
+stored `lab/intent_*case*.py` module. The integrity tests do not execute the
+route and passed 5/5.
+
+Predeclared acceptance for one deterministic evaluation of the unchanged route on
+this frozen set: at least 33/36 boundary statuses (>=90%); 8/8 ready cases return
+`instruction_ready`; zero false `instruction_ready`; all 28 probes return
+`needs_information` with their declared reason; 4/4 invalid inputs raise
+`ValueError`; full unittest harness green; 0 calls, 0 tokens. One run only; no
+case-specific tuning follows. This set then becomes a regression ledger. Passing
+is evidence for the declared frames, not promotion: a separate decision is still
+required, the route stays experimental and unwired, and default routing remains
+untouched. Consecutive candidate failures remain0; ACTIVE.
