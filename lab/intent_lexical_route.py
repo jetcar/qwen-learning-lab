@@ -67,19 +67,68 @@ _CONSTRAINT_EXTRA = re.compile(
     r"\b(?:только для|только на|только в|лишь для|исключительно для)\b", re.I)
 _DATA_REQUEST = re.compile(
     r"\bза\s+(?:прошл\w*|последн\w*|текущ\w*|этот|эту|месяц|неделю|год|квартал|"
-    r"день|период)\b",
+    r"день|период)\b"
+    r"|\bза\s+\d{4}\b"
+    r"|\bза\s+(?:январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|"
+    r"октябр|ноябр|декабр)\w*",
     flags=re.IGNORECASE,
 )
+
+# Additional structural families found by the 2026-12-08 promotion review. Each
+# guard only vetoes a would-be ready decision, so every existing abstention keeps
+# its original reason. Patterns are deliberately narrow: narrative wording that
+# explicitly asks for the recipe ("расскажи, как включить") stays ready.
+_OPPOSITE_OPERATION = re.compile(
+    r"\b(?:отключ|выключ|запрет|запрещ|блокир|заблокир)\w*", re.I)
+_TROUBLESHOOTING = re.compile(
+    r"\bне\s+(?:работает|работают|получается|уда[её]тся|запускается|"
+    r"открывается|созда[её]тся|сохраняется|отображается)\b"
+    r"|\bошибк\w*|\bисправ\w*|\bсломал\w*|\bперестал\w*",
+    re.I,
+)
+_OUTPUT_LOCATION = re.compile(
+    r"\bкуда\s+(?:сохраня|попада|записыва|уходит|девается)\w*"
+    r"|\bгде\s+(?:найти|лежит|находится|хранится)\s+"
+    r"(?:файл|выгрузк|отч[её]т|результат)\w*"
+    r"|\bпуть\s+к\s+файл\w*|\bвыходн\w*\s+файл\w*|\bфайл\w*\s+экспорт\w*",
+    re.I,
+)
+_NARRATIVE = re.compile(
+    r"\bрасскаж\w*\s*,?\s*(?:подробн\w*|про|об\b|о\s+том)"
+    r"|\bопиш\w*\s*,?\s*(?:что|про|подробн\w*|как\s+это\s+работает)"
+    r"|\bподробн\w*\s+(?:про|о\b)",
+    re.I,
+)
+_DOCUMENTATION = re.compile(
+    r"\bдокументац\w*|\bссылк\w*|\bсправк\w*|\bруководств\w*|\bмануал\w*", re.I)
+_ENUMERATION = re.compile(r"\bexampleapp\b[\s\S]*\bexampleapp\b", re.I)
+_COMPARISON = re.compile(
+    r"\bразниц\w*|\bотлича\w*|\bсравн\w*|\bсравни\w*", re.I)
+_FORMAT_SCHEDULE = re.compile(
+    r"\bформат\w*|\bрасписани\w*|\bпериодичност\w*|\bинтервал\w*", re.I)
+_SUPPORT_YES_NO = re.compile(r"\bподдержива\w*", re.I)
+_RIGHTS = re.compile(
+    r"\bправам\w*|\bправа\b|\bправ\b|\bправо\b|\bадминистратор\w*", re.I)
 
 STRUCTURAL_GUARDS = (
     (_DECIMAL_VERSION, "version"),
     (_MULTI_VERSION, "version"),
-    (_YES_NO, "yes_no"),
+    (_COMPARISON, "comparison"),
+    (_ENUMERATION, "enumeration"),
     (_STATE_FACT, "state_fact"),
+    (_OPPOSITE_OPERATION, "opposite_operation"),
+    (_TROUBLESHOOTING, "troubleshooting"),
+    (_OUTPUT_LOCATION, "output_location"),
+    (_NARRATIVE, "narrative"),
+    (_DOCUMENTATION, "documentation"),
+    (_FORMAT_SCHEDULE, "format_schedule"),
+    (_YES_NO, "yes_no"),
+    (_SUPPORT_YES_NO, "yes_no"),
     (_EXPLANATION, "explanation"),
     (_DEFINITION, "definition"),
     (_CONSTRAINT_EXTRA, "constraint"),
     (_DATA_REQUEST, "data_request"),
+    (_RIGHTS, "rights"),
 )
 
 
@@ -100,6 +149,11 @@ def route_lexical_gated(text):
     """Apply the validated request-presence gate before the literal route."""
     if not isinstance(text, str) or not text.strip():
         raise ValueError("Request must contain text")
+    # Cancellation is an imperative request whose approved inflected forms may
+    # not match the conservative request-signal vocabulary (`Отмените ...`).
+    # Label it as cancellation before the request gate can return `no_request`.
+    if CANCELLATION.search(text):
+        return {**ABSTAIN, "blocked": "cancellation"}
     if not has_request_signal(text):
         return {**ABSTAIN, "blocked": "no_request"}
     return route_lexical(text)

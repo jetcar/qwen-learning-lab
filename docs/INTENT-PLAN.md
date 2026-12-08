@@ -503,3 +503,74 @@ for these structural families and correct the imperative-cancellation ordering s
 independent synthetic set, not by retuning this frozen suite, which becomes a
 regression ledger. Adoption remains a separate decision. Consecutive candidate
 failures remain0 (this review is not a heldout candidate failure); ACTIVE.
+
+## Second-wave structural guards predeclaration — 2026-12-08 04:39 UTC
+
+Hypothesis: adding narrow deterministic vetoes for the structural families that
+caused the denied promotion — opposite operations, troubleshooting, output/
+storage location, narrative explanation, documentation pointers, two-target
+enumeration, numeric/named time data requests, cross-version comparison,
+format/schedule configuration, support yes/no without `ли`, and rights
+qualifiers — plus moving approved cancellation forms ahead of the request gate
+will keep the two-outcome safety contract on newly authored development wording,
+while all literal ExampleApp version 1/2 export-enable requests stay ready. The
+factor under test is the guard layer and the cancellation ordering; the request
+gate, literal route, catalog, default routing, and model weights are unchanged.
+No model calls are made and tokens are zero. The frozen 35-case promotion suite
+is used only as a regression ledger and is not replayed or retuned.
+
+The coordinator authored a new 28-case development set (`lexgs_01`..`lexgs_28`:
+6 ready controls, 22 probes covering the families above with two cases for most
+families and two imperative cancellations without `?`) before the first route
+run. Expected labels use only `instruction_ready` and `needs_information`, every
+probe declares its reason, and texts must be disjoint from every stored
+`lab/intent_*case*.py` module. During development verification one ready control
+(`lexgs_03`) failed only because its wording lacked a request signal for the
+unchanged gate; it was rewritten as an explicit question before the final freeze,
+and the final case hash is
+`84a14f23e465c2f0989a9b0a09a9cef46b43ff66f87298f984fe591437b6e057`.
+
+Acceptance: 28/28 statuses and declared block reasons match; 6/6 ready controls
+stay `instruction_ready`; zero false `instruction_ready`; all 20 existing gated
+development contracts preserve status and reason; invalid inputs raise
+`ValueError`; the full unittest harness passes; calls and tokens are zero. This
+is development verification, not a heldout evaluation and not promotion. A
+failure is recorded and repaired within this development stage; the set then
+becomes a regression ledger and any later promotion claim needs a newly authored
+independent suite. Consecutive candidate failures remain0; ACTIVE.
+
+## Second-wave structural guards result — 2026-12-08 04:41 UTC
+
+Development-only, deterministic, no model calls. `route_lexical_guarded` gained
+narrow vetoes for comparison, two-target enumeration, opposite operations
+(`отключить`/`выключить`/`запретить`/`заблокировать`), troubleshooting, output and
+storage location, narrative explanation, documentation pointers, format/schedule
+configuration, support yes/no without `ли`, and rights qualifiers; the existing
+data-request guard now also covers numeric years and named months. Vetoes still
+apply only to a would-be `instruction_ready`, so prior abstention reasons are
+preserved. `route_lexical_gated` now checks approved cancellation forms before the
+request gate, so `Отмените ...` and `Отменить ...` return `cancellation` instead
+of `no_request`. The request gate, literal route, catalog, and default routing are
+unchanged.
+
+The coordinator authored the 28-case development set before the guard
+verification (6 ready controls, 22 probes; final hash
+`84a14f23e465c2f0989a9b0a09a9cef46b43ff66f87298f984fe591437b6e057`). One ready
+control initially lacked a request signal and was rewritten as an explicit
+question before the final freeze; this is recorded as a development repair, not a
+heldout result. Final verification: 28/28 statuses, 22/22 declared reasons, 6/6
+ready kept `instruction_ready`, zero false `instruction_ready`, 20/20 existing
+gated development contracts preserved with status and reason, 4/4 invalid inputs
+raised `ValueError`, 0 calls, 0 tokens. The frozen 35-case promotion suite now
+passes 35/35 as a regression ledger (the historical 18/35 denial remains recorded
+above; its test was updated to regression-only expectations, not to a promotion
+claim). Full harness: 292 tests, 3 skips, exit 0. Raw report:
+`runs/intent-lexical-guarded-structural-dev-2026-12-08.json` (gitignored).
+
+Nothing was promoted; the route stays experimental and unwired and default
+routing is unchanged. Next bounded stage: author a fresh independent heldout set
+with new wording and predeclare one deterministic evaluation of the unchanged
+`route_lexical_guarded` (>=90% statuses, zero false ready, declared reasons, 0
+calls/0 tokens), then a separate promotion decision. The 28-case set is now a
+regression ledger, not a source for retuning. Consecutive candidate failures
+remain0; ACTIVE.
