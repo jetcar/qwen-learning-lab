@@ -1155,3 +1155,51 @@ ledger. Consecutive candidate failures remain0; ACTIVE.
 ## Next stage redirected by user — 2026-12-08 10:55 UTC
 
 User decision: Qwen does not self-correct and does not choose actions; correctness remains external. The next bounded stage is the external verified-corrections store (`knowledge/understanding` plus deterministic `apply_corrections`), not the positive-route heldout. The store is coordinator-authored, `candidate` entries are audit-only, only `verified` entries may be applied, and no entry may add tools, plans, permissions or actions. Full scope and acceptance are recorded in `docs/INTENT-PLAN.md`. The fresh `route_lexical_positive` heldout is deferred.
+
+## Verified understanding-correction store predeclaration — 2026-12-08 11:39 UTC
+
+Hypothesis: an external coordinator-authored store can encode observed
+understanding fixes without giving Qwen self-correction or action choice. A
+strict-schema loader plus deterministic `apply_corrections(intent, text, entries)`
+that matches an exact intent scope and literal text trigger and applies only
+`verified`/`post_normalize` changes over existing intent slots will apply only
+inside scope, ignore candidates, reject entries that add tools/plans/permissions
+or lack evidence, and leave every existing route byte-identical. No model calls,
+zero tokens, default routing unchanged.
+
+Three `candidate` entries are authored from observed failures (export synonym,
+inflected cancellation, inflected export operation). They are audit-only and must
+never be applied. The schema allows only the existing intent slots and forbids
+additional properties at every level. Acceptance is recorded in
+`docs/INTENT-PLAN.md`: loader loads exactly the three candidates; a verified
+in-scope entry applies, while out-of-scope, `from`-mismatch, missing-trigger,
+candidate, and `few_shot` cases do not; the input is not mutated and no
+tools/plans/permissions/actions can be added; malformed or evidence-free entries
+and invalid inputs raise `ValueError`; full harness green; 0 calls, 0 tokens.
+Development only; nothing promoted or wired.
+
+## Verified understanding-correction store result — 2026-12-08 11:40 UTC
+
+Development-only, deterministic, no model calls, 0 tokens. The external store now
+exists at `knowledge/understanding`: a closed schema plus three coordinator-only
+`candidate` entries (export synonym, imperative inflected cancellation, inflected
+export operation), with canonical entry hash
+`e504f3d1b120d71d628610fafa99574262f36c00eb0b155f466a340527eacf3c`. The
+`lab/intent_corrections.py` loader validates every entry and rejects unknown
+fields anywhere, non-correctable fields, forbidden tools/plans/permissions keys,
+missing or empty evidence, bad ids/statuses/usages, and duplicate ids.
+`apply_corrections` matches exact intent scope plus a literal text trigger, applies
+only verified `post_normalize` changes over the four existing slots in order, and
+leaves input intent untouched.
+
+Focused tests: 15/15 passed. Verified in-scope application; no application for
+out-of-scope, `from` mismatch, missing trigger, candidate, or `few_shot` entries;
+input not mutated; output keys stay within the intent contract; malformed and
+evidence-free entries rejected; invalid inputs raise `ValueError`. All four
+lexical routes are byte-identical and the applier is not imported by default
+routing. Full harness: 334 tests, 3 skips, exit 0. Nothing promoted or wired.
+
+Next bounded stage: the deferred `runs/index.jsonl` provenance ledger,
+development-only with synthetic tests and no model calls; the fresh
+`route_lexical_positive` heldout stays deferred. Consecutive candidate failures
+remain0; ACTIVE.

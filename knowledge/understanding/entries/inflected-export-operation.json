@@ -1,0 +1,21 @@
+{
+  "id": "inflected-export-operation",
+  "status": "candidate",
+  "scope": {
+    "kind": "instruction_request",
+    "product": "ExampleApp"
+  },
+  "trigger": {
+    "text_contains": "экспорт"
+  },
+  "change": {
+    "field": "operation",
+    "from": "экспорта",
+    "to": "экспорт"
+  },
+  "usage": "post_normalize",
+  "evidence": {
+    "source": "Observed 2026-12-03 inflected export-operation normalization failures; coordinator review only, never applied while candidate.",
+    "cases": ["2026-12-03 operation normalizer heldout"]
+  }
+}

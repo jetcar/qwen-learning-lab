@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qwen-learning-lab/understanding-correction.v1.json",
+  "title": "Coordinator-verified understanding correction",
+  "description": "External correction for an extracted intent slot. Candidate entries are audit-only; only verified post_normalize entries may be applied. No entry can add tools, plans, permissions, commands or actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "status", "scope", "trigger", "change", "usage", "evidence"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+    },
+    "status": {
+      "enum": ["candidate", "verified"]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "kind": {"enum": ["instruction_request", "other"]},
+        "product": {"type": ["string", "null"], "minLength": 1, "maxLength": 200},
+        "version": {"type": ["string", "null"], "minLength": 1, "maxLength": 200},
+        "operation": {"type": ["string", "null"], "minLength": 1, "maxLength": 200}
+      }
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text_contains"],
+      "properties": {
+        "text_contains": {"type": "string", "minLength": 1, "maxLength": 200}
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "from", "to"],
+      "properties": {
+        "field": {"enum": ["kind", "product", "version", "operation"]},
+        "from": {"type": ["string", "null"], "minLength": 1, "maxLength": 200},
+        "to": {"type": ["string", "null"], "minLength": 1, "maxLength": 200}
+      }
+    },
+    "usage": {
+      "enum": ["post_normalize", "few_shot"]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "cases"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1, "maxLength": 500},
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {"type": "string", "minLength": 1, "maxLength": 200}
+        }
+      }
+    }
+  }
+}

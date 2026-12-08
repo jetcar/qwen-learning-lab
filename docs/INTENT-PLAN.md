@@ -811,3 +811,71 @@ Stage scope (development only, zero model calls):
 5. Existing routes stay byte-identical; nothing is promoted; the README status block is refreshed as usual.
 
 Acceptance: full harness green, zero model calls, scope and non-expansion tests pass. The `runs/index.jsonl` ledger is deferred to the stage after this one.
+
+## Verified understanding-correction store predeclaration — 2026-12-08 11:39 UTC
+
+Hypothesis: an external coordinator-authored correction store can encode observed
+understanding fixes without giving Qwen self-correction or action choice. A
+deterministic `apply_corrections(intent, text, entries)` that validates a strict
+schema, matches an exact intent scope plus a literal text trigger, and applies
+only `status=verified`, `usage=post_normalize` field changes over approved intent
+slots will apply only inside its declared scope, ignore candidate entries, reject
+entries that add tools/plans/permissions or lack evidence, and leave every
+existing route byte-identical. The factor under test is the new store, loader and
+applier; no model calls are made, tokens are zero, and default routing is
+untouched.
+
+Authored three coordinator-only `candidate` entries from already observed
+failures: (a) the `выгрузка`/`выгрузить` synonym mapped to the export operation,
+(b) an imperative inflected cancellation mapped away from an instruction request,
+and (c) an inflected export operation mapped to the canonical `экспорт`. Candidates
+are audit-only and are never applied by the loader or applier. The schema permits
+only the four existing intent slots, requires literal-trigger and evidence
+fields, and forbids additional properties at every level.
+
+Acceptance: the loader validates and loads exactly the three candidates;
+`apply_corrections` applies a verified in-scope entry, does not apply outside
+scope, on a `from` mismatch, or without the literal trigger; candidates and
+`few_shot` entries are ignored; the input intent is not mutated; the output never
+adds tools/plans/permissions/actions; malformed or evidence-free entries raise
+`ValueError`; invalid inputs raise `ValueError`; the full unittest harness passes;
+calls and tokens are zero. This is development-only: no promotion and no wiring
+into default routing.
+
+## Verified understanding-correction store result — 2026-12-08 11:40 UTC
+
+Development-only, deterministic, no model calls, 0 tokens. Added the external
+store and applier without touching any route:
+
+- `knowledge/understanding/schema.json` is a closed JSON schema
+  (`additionalProperties: false` at every level) that permits changes only to
+  `kind`, `product`, `version` and `operation`.
+- Three coordinator-authored `candidate` entries record already observed
+  failures: export synonym (`выгрузка` → `экспорт`), imperative inflected
+  cancellation (`kind=instruction_request` → `other`), and inflected export
+  operation (`экспорта` → `экспорт`). They are audit-only and were never applied.
+  Canonical entry hash:
+  `e504f3d1b120d71d628610fafa99574262f36c00eb0b155f466a340527eacf3c`.
+- `lab/intent_corrections.py` provides `validate_entry`, `load_entries` and
+  `apply_corrections`. The applier matches an exact intent scope plus a literal
+  case-insensitive text trigger, requires the current slot to equal the entry's
+  `from` value, applies only `status=verified` and `usage=post_normalize`
+  entries in list order, ignores candidates and `few_shot` entries, and returns
+  `(corrected_intent, applied_ids)` without mutating the input. Evidence remains
+  the original literal source because a correction is external coordinator
+  knowledge, not a new model extraction.
+- `tests/test_intent_corrections.py` adds 15 focused tests: loader integrity,
+  closed schema, in-scope application, case-insensitive slot scope, out-of-scope
+  / `from`-mismatch / missing-trigger / candidate / `few_shot` non-application,
+  ordered application, evidence requirement, malformed-entry rejection, rejection
+  of tools/plans/permissions, unknown-intent-field rejection, invalid inputs, and
+  output non-expansion.
+
+Verification: all 15 focused tests passed; the full harness passed 334 tests with
+3 skips and exit code 0. `route_lexical`, `route_lexical_gated`,
+`route_lexical_guarded` and `route_lexical_positive` are byte-identical, and
+`apply_corrections` is not imported by any default route. Nothing was promoted or
+wired. Next bounded stage: implement the deferred `runs/index.jsonl` provenance
+ledger as a development-only change with synthetic tests and no model calls; the
+fresh `route_lexical_positive` heldout remains deferred. Consecutive candidate
+failures remain0; ACTIVE.

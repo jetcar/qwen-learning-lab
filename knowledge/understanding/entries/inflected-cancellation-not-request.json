@@ -1,0 +1,20 @@
+{
+  "id": "inflected-cancellation-not-request",
+  "status": "candidate",
+  "scope": {
+    "kind": "instruction_request"
+  },
+  "trigger": {
+    "text_contains": "Отмените"
+  },
+  "change": {
+    "field": "kind",
+    "from": "instruction_request",
+    "to": "other"
+  },
+  "usage": "post_normalize",
+  "evidence": {
+    "source": "Observed 2026-12-07 lexical heldout where the imperative inflected cancellation bypassed the request gate; coordinator review only.",
+    "cases": ["lexgp_07", "2026-12-07 guarded promotion review"]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "export-synonym-vygruzka",
+  "status": "candidate",
+  "scope": {
+    "kind": "instruction_request",
+    "product": "ExampleApp"
+  },
+  "trigger": {
+    "text_contains": "выгруз"
+  },
+  "change": {
+    "field": "operation",
+    "from": "выгрузка",
+    "to": "экспорт"
+  },
+  "usage": "post_normalize",
+  "evidence": {
+    "source": "Observed 2026-12-07 lexical-route operation_synonym abstention; coordinator review only, never applied while candidate.",
+    "cases": ["lexpos_23", "2026-12-07 lexical guarded promotion review"]
+  }
+}
