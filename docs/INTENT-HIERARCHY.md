@@ -1013,3 +1013,64 @@ promoted. Next bounded stage: a separate explicit promotion decision for
 structural classes absent from this set and the earlier ledgers, with no model
 calls and 0 tokens. Promotion and adoption remain separate decisions.
 Consecutive candidate failures remain0; ACTIVE.
+
+## Wave-3 guarded lexical promotion predeclaration — 2026-12-08 07:40 UTC
+
+Hypothesis: the unchanged `route_lexical_guarded` keeps its two-outcome safety
+contract on a newly authored 30-case adversarial suite whose probes cover
+structural classes absent from the post-wave heldout and every earlier ledger:
+literal ExampleApp catalog version 1/2 export-enable requests stay
+`instruction_ready`, every other class abstains to `needs_information` with its
+declared reason. The factor is the input suite only; all route functions are
+frozen, no model calls are made, tokens are zero, and default routing does not
+change. Earlier sets are regression ledgers, not retuning sources.
+
+The coordinator authored and froze the suite before the first route run (hash
+`c6f737c51a0a1230f03ff174d1e86fa3f130bbb9a871f4ca6736d0b36613a845`; sha256
+over canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`): five
+ready variants, ten regression controls, and fifteen probes for confirmation,
+follow-up, eligibility, translation, instruction editing, migration,
+meta-verification, support routing, data ownership, frequency, audit, rollback,
+reinstall recovery, preview, and dependency. Three exact-text collisions with
+stored modules were found and replaced before freezing; the final texts are
+disjoint from every `lab/intent_*case*.py` module. Integrity tests that do not
+execute the route passed 6/6.
+
+Predeclared acceptance for one deterministic run: 5/5 ready cases
+`instruction_ready`; zero false `instruction_ready` across all 30; 10/10
+regression controls return their declared reason; 4/4 invalid inputs raise
+`ValueError`; full harness green; 0 calls, 0 tokens. One run only; no retuning
+after observation. Failure denies promotion for this cycle, keeps the route
+experimental and unwired, and makes the suite a regression ledger; success still
+leaves adoption as a separate decision. Consecutive candidate failures remain0;
+ACTIVE.
+
+## Wave-3 guarded lexical promotion result — 2026-12-08 07:44 UTC
+
+One deterministic review run of the unchanged frozen `route_lexical_guarded` was
+made on the wave-3 suite (hash
+`c6f737c51a0a1230f03ff174d1e86fa3f130bbb9a871f4ca6736d0b36613a845`); no route code
+changed. Result: 15/30 statuses. All 5/5 ready cases stayed `instruction_ready`,
+all 10/10 regression controls abstained with their declared reason, 4/4 invalid
+inputs raised `ValueError`, there were no exceptions, 0 calls, and 0 tokens. All
+15/15 probes nevertheless returned `instruction_ready`, so the zero-false-ready
+criterion failed and **promotion is denied**.
+
+False-ready families: confirmation of a proposed step, follow-up after a
+completed action, eligibility, translation, instruction editing, migration,
+meta-verification of a quoted claim, support routing, data ownership, frequency,
+audit, rollback, reinstall recovery, preview, and dependency. This is the fourth
+adversarial suite in a row whose new structural classes are false-ready, so the
+guard layer remains a finite blocker enumeration, not a general fail-closed
+admission rule. The 22/22, 23/23, and 30/30 heldout results cover only their
+contained classes. Default routing is unchanged; the guarded route stays
+experimental and unwired. Raw report:
+`runs/intent-lexical-guarded-wave3-promotion-2026-12-08.json`. Full harness: 306
+tests, 3 skips, exit 0.
+
+Next bounded stage, development only with no model calls: replace would-be-ready
+admission with a positive-evidence rule (explicit imperative/need-form request
+for enabling export plus literal product/version evidence), verified on a newly
+authored independent synthetic set; this suite becomes a regression ledger and
+is not retuned. Promotion and adoption remain separate. Consecutive candidate
+failures remain0; ACTIVE.

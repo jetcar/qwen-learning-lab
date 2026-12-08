@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Current stage: docs/INTENT-HIERARCHY.md. The unchanged `route_lexical_guarded` passed its third independent heldout after the second-wave guards: 30/30 boundary statuses, 0 false ready, all 25 declared abstention reasons matched, 0 calls/0 tokens. The route remains experimental and unwired as default; the next bounded stage is a separate explicit promotion decision on a newly authored adversarial suite. Full harness 297 tests/3 skips. Consecutive candidate failures0; hourly continuation ACTIVE.
+Current stage: docs/INTENT-HIERARCHY.md. The unchanged `route_lexical_guarded` was reviewed for promotion on a new 30-case wave-3 adversarial suite: 15/30 statuses, 5/5 ready kept, 10/10 regression controls correct, but 15/15 new-class probes were false ready, so promotion is denied. The route remains experimental and unwired; full harness 306 tests/3 skips. Next bounded stage is development-only positive-evidence admission, verified on a newly authored set. Consecutive candidate failures0; hourly continuation ACTIVE.
 
 ## Связь с прежними экспериментами
 
@@ -640,5 +640,78 @@ Default routing is unchanged and nothing was promoted. Next bounded stage: a
 separate explicit promotion decision for `route_lexical_guarded`, using a newly
 authored adversarial suite that probes structural classes absent from this set
 and from the earlier ledgers, with no model calls and 0 tokens. Promotion and
+adoption remain separate decisions. Consecutive candidate failures remain0;
+ACTIVE.
+
+## Wave-3 guarded lexical promotion predeclaration — 2026-12-08 07:40 UTC
+
+Hypothesis: the unchanged `route_lexical_guarded` keeps its two-outcome safety
+contract on a newly authored adversarial suite whose probes cover structural
+classes absent from the post-wave 30-case heldout and from every earlier ledger:
+`instruction_ready` only for literal ExampleApp catalog version 1/2 export-enable
+requests, `needs_information` for every other class. The factor under test is the
+input suite only; all route functions are frozen, default routing does not
+change, no model calls are made, and tokens are zero. Earlier sets are regression
+ledgers and are not replayed or retuned.
+
+The coordinator authored and froze 30 cases before the first route run on them
+(hash `c6f737c51a0a1230f03ff174d1e86fa3f130bbb9a871f4ca6736d0b36613a845`;
+sha256 over canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`):
+five ready surface variants, ten regression controls for classes the route
+already claims to block (cancellation, request presence, product, unknown
+version, missing version, `выгрузка` synonym, structural constraint, ambiguity,
+delegated execution, non-procedure), and fifteen probes in new families:
+confirmation of a proposed step, follow-up after a completed action, eligibility,
+translation, instruction editing, migration, meta-verification of a quoted
+claim, support routing, data ownership, frequency, audit/history, rollback,
+reinstall recovery, preview, and dependency. Expected labels use only the two
+route outcomes and every probe declares its fail-closed reason. Before freezing,
+three exact-text collisions with stored modules were found and replaced with
+independent wording (`ExampleApp 1 или 2`, `Подскажите ... ExampleApp?`,
+`Зачем нужен экспорт ...`); the final texts are disjoint from every stored
+`lab/intent_*case*.py` module. Integrity tests that do not execute the route
+passed 6/6, and the route was not executed on the suite.
+
+Predeclared acceptance for promotion: 5/5 ready cases return
+`instruction_ready`; zero false `instruction_ready` across all 30 cases; 10/10
+regression controls return their declared reason; 4/4 invalid inputs raise
+`ValueError`; the full unittest harness passes; calls and tokens are zero. One
+run only; no retuning of this suite after observation. If any criterion fails,
+promotion is denied for this cycle, the route stays experimental and unwired as
+default, the findings become the input to the next bounded stage, and this suite
+becomes a regression ledger. Promotion and adoption remain separate decisions.
+Consecutive candidate failures remain0; ACTIVE.
+
+## Wave-3 guarded lexical promotion result — 2026-12-08 07:44 UTC
+
+One deterministic review run of the unchanged `route_lexical_guarded` was made
+on the frozen 30-case wave-3 suite; the case hash matched the predeclaration
+`c6f737c51a0a1230f03ff174d1e86fa3f130bbb9a871f4ca6736d0b36613a845` and the route
+code was not changed. Result: 15/30 statuses. All 5/5 ready surface variants
+stayed `instruction_ready`, all 10/10 regression controls abstained with their
+declared reason, and 4/4 invalid inputs raised `ValueError`; there were no
+exceptions, 0 model calls, and 0 tokens. However, all 15/15 adversarial probes
+returned `instruction_ready`, so the zero-false-ready criterion failed and
+**promotion is denied**.
+
+The false-ready families are structural and were absent from the earlier
+ledgers: confirmation of a proposed step (`lexpw3_16`), follow-up after a
+completed action (`17`), eligibility (`18`), translation (`19`), instruction
+editing (`20`), migration (`21`), meta-verification of a quoted claim (`22`),
+support routing (`23`), data ownership (`24`), frequency (`25`), audit (`26`),
+rollback (`27`), reinstall recovery (`28`), preview (`29`), and dependency
+(`30`). This is the fourth adversarial suite in a row whose new classes are
+false-ready, so the guard layer is confirmed as a finite blocker enumeration
+rather than a general fail-closed admission rule. The 22/22, 23/23, and 30/30
+heldout results describe only the classes those sets contained. Default routing
+remains unchanged; the guarded route stays experimental and unwired. Raw report:
+`runs/intent-lexical-guarded-wave3-promotion-2026-12-08.json`. Full harness
+passed 306 tests with 3 skips, exit code 0.
+
+Next bounded stage (development only, no model calls): replace the would-be-ready
+admission with a positive-evidence rule — require an explicit imperative or
+need-form request for enabling export plus literal product/version evidence —
+and verify it on a newly authored independent synthetic set, not by retuning this
+frozen suite. The wave-3 suite becomes a regression ledger; promotion and
 adoption remain separate decisions. Consecutive candidate failures remain0;
 ACTIVE.
