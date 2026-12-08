@@ -1152,3 +1152,76 @@ evidence. Next bounded stage: a separate explicit promotion decision on a newly
 authored adversarial suite (not this ledger), deterministic with no model calls;
 adoption remains a further separate decision. Consecutive candidate failures
 reset to0; ACTIVE.
+
+## Positive-evidence promotion predeclaration — 2026-12-08 16:40 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` keeps its two-outcome safety
+contract on a newly authored adversarial suite whose probes are absent from the
+earlier ledgers — policy/timing, frequency, purpose, condition-of-use, document
+translation, document authoring, document editing, ownership, preview,
+confirmation, audit-log, eligibility, and prerequisite questions that embed an
+accepted positive frame or literal catalog spans but ask for something other than
+the built-in export-enable recipe — returning `instruction_ready` only for the
+six literal ExampleApp version 1/2 enable-export requests and
+`needs_information` for all sixteen probes plus the ten regression controls. The
+factor under test is the input suite only; the route code is frozen, default
+routing does not change, no model calls are made, and tokens are zero. The
+need-form heldout and every earlier lexical set remain regression ledgers and are
+not replayed or retuned.
+
+The coordinator authored and froze 32 cases before the first route run on them
+(`lexpp_01`..`lexpp_32`: 6 ready, 10 regression, 16 probes; hash
+`4a3971f3fc5b2e89212c2f23d3059cdcac7f50db07908586df74bc9f9e436add`, sha256 over
+canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`). Before
+freezing, four exact-text collisions with stored modules were found and replaced
+with independent wording (`lexpp_07` twice, `lexpp_10`, `lexpp_14`, `lexpp_15`);
+the final texts are disjoint from every stored `lab/intent_*case*.py` module.
+Integrity tests that do not execute the route passed 7/7 before the run.
+
+Predeclared acceptance for promotion: 6/6 ready cases return `instruction_ready`;
+zero false `instruction_ready` across the 26 non-ready cases; 10/10 regression
+controls return their declared reason; 4/4 invalid inputs raise `ValueError`; the
+full unittest harness passes; calls and tokens are zero. One run only; no
+retuning of this suite after observation. If any criterion fails, promotion is
+denied for this cycle, the route stays experimental and unwired as default, the
+findings become the input to the next bounded stage, and this suite becomes a
+regression ledger. Promotion and adoption remain separate decisions.
+Consecutive candidate failures remain0; ACTIVE.
+
+## Positive-evidence promotion result — 2026-12-08 16:43 UTC
+
+One deterministic review run of the unchanged `route_lexical_positive` was made
+on the frozen 32-case suite; the case hash matched the predeclaration
+`4a3971f3fc5b2e89212c2f23d3059cdcac7f50db07908586df74bc9f9e436add`, the route
+source stayed byte-identical (sha256
+`8c7d910059dcef80578e1bcf5e41cccba0f3116d0ef8d1de937f6e3fc76976a6`), and no
+route code was changed. Result: 22/32 statuses. All 6/6 ready cases stayed
+`instruction_ready`; all 10/10 regression controls abstained with their declared
+reason; 4/4 invalid inputs raised `ValueError`; there were no exceptions, 0 model
+calls, and 0 tokens. However, 10/16 probes returned false `instruction_ready`, so
+the zero-false-ready criterion failed and **promotion is denied**.
+
+The false-ready families are structural gaps in the positive-admission rule, not
+wording noise: policy/timing (`lexpp_17`), frequency (`18`), purpose (`19`),
+conditions of use (`20`), ownership (`24`), preview (`25`), confirmation (`26`),
+audit-log (`27`), eligibility (`28`), and prerequisite/dependency (`29`). Each
+text embeds an accepted need/how-to frame, so the positive rule admits it even
+though the question is not a request for the enable recipe. Six probes abstained
+safely: translation/authoring/editing (`21`–`23`) failed the request-presence
+gate as `no_request`; meta-verification (`30`) hit `yes_no`; support routing
+(`31`) hit `constraint`; rollback (`32`) hit `cancellation`. The zero false-ready
+criterion nevertheless failed, so the route stays experimental and unwired and
+default routing is unchanged. Raw report:
+`runs/intent-lexical-positive-promotion-2026-12-08.json` (gitignored). Full
+harness passed 378 tests with 3 skips, exit code 0; the existing
+"stored lexical probes never become ready" checks now exclude this denial ledger,
+and `tests/test_intent_lexical_positive_promotion_review.py` freezes the observed
+22/32 denial as a regression record.
+
+Next bounded stage (development only, no model calls): add narrow positive-frame
+guards for these ten semantic families while preserving the six ready frames,
+verify on a newly authored independent synthetic set rather than retuning this
+suite, and then require a fresh independent heldout before any later claim. This
+suite becomes a regression ledger; promotion and adoption remain separate
+decisions. Consecutive candidate failures remain0 (this review is not a heldout
+candidate failure); ACTIVE.

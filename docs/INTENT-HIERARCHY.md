@@ -1415,3 +1415,67 @@ experimental/unwired, default routing unchanged. The set is now regression-only.
 Next: separate explicit promotion decision on a newly authored adversarial suite,
 deterministic and without model calls; adoption stays separate. Consecutive
 candidate failures reset to0; ACTIVE.
+
+## Positive-evidence promotion predeclaration — 2026-12-08 16:40 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` keeps its two-outcome safety
+contract on a newly authored 32-case adversarial suite. The sixteen probes are
+semantic classes absent from the earlier lexical ledgers — policy/timing,
+frequency, purpose, condition-of-use, document translation, authoring and
+editing, ownership, preview, confirmation, audit-log, eligibility, and
+prerequisite questions — and each embeds an accepted positive frame or literal
+catalog spans while asking for something other than the built-in export-enable
+recipe. The route should keep all 6 ready cases `instruction_ready`, keep the 10
+regression controls abstaining with their declared reason, and abstain on every
+probe with zero false ready. The factor is the input suite only; the route is
+frozen, default routing is unchanged, no model calls are made, and tokens are
+zero. Earlier ledgers are not replayed or retuned.
+
+The coordinator authored and froze `lab/intent_lexical_positive_promotion_cases.py`
+before any route run: 6 ready, 10 regression, 16 probes; frozen hash
+`4a3971f3fc5b2e89212c2f23d3059cdcac7f50db07908586df74bc9f9e436add` (sha256 over
+canonical JSON). Four exact-text collisions with stored modules were replaced
+before freezing (`lexpp_07` twice, `lexpp_10`, `lexpp_14`, `lexpp_15`); the final
+texts are disjoint from every stored `lab/intent_*case*.py` module. Integrity
+tests that do not execute the route passed 7/7.
+
+Predeclared acceptance for promotion: 6/6 ready cases `instruction_ready`; zero
+false `instruction_ready` across the 26 non-ready cases; 10/10 regression reasons
+matched; 4/4 invalid inputs `ValueError`; full harness green; 0 calls, 0 tokens.
+One run only; no retuning after observation. Failure denies promotion for this
+cycle, keeps the route experimental/unwired, records the findings for the next
+bounded stage, and makes this suite a regression ledger. Promotion and adoption
+remain separate decisions. Consecutive candidate failures remain0; ACTIVE.
+
+## Positive-evidence promotion result — 2026-12-08 16:43 UTC
+
+One deterministic review run of the unchanged `route_lexical_positive` on the
+frozen 32-case suite; the case hash matched
+`4a3971f3fc5b2e89212c2f23d3059cdcac7f50db07908586df74bc9f9e436add`, the route
+source stayed byte-identical (sha256
+`8c7d910059dcef80578e1bcf5e41cccba0f3116d0ef8d1de937f6e3fc76976a6`), and no
+route code changed. Result: 22/32 statuses. 6/6 ready cases stayed
+`instruction_ready`; 10/10 regression controls returned their declared reason;
+4/4 invalid inputs raised `ValueError`; no exceptions, 0 calls, 0 tokens.
+However, 10/16 probes returned false `instruction_ready`, so **promotion is
+denied**.
+
+False-ready families: policy/timing (`lexpp_17`), frequency (`18`), purpose
+(`19`), conditions (`20`), ownership (`24`), preview (`25`), confirmation (`26`),
+audit-log (`27`), eligibility (`28`), and prerequisite/dependency (`29`). Each
+embeds an accepted need/how-to frame but asks for something other than the enable
+recipe. Translation/authoring/editing (`21`–`23`) abstained as `no_request`;
+meta-verification (`30`) as `yes_no`; support (`31`) as `constraint`; rollback
+(`32`) as `cancellation`. The zero-false-ready criterion failed, so the route
+stays experimental and unwired and default routing is unchanged. Report:
+`runs/intent-lexical-positive-promotion-2026-12-08.json` (gitignored). Full
+harness: 378 tests, 3 skips, exit 0.
+`tests/test_intent_lexical_positive_promotion_review.py` freezes the 22/32 denial
+as a regression record; the two "stored lexical probes never become ready" checks
+now exclude this denial ledger.
+
+Next: development-only positive-frame guards for the ten families while keeping
+the six ready frames, verified on a newly authored independent synthetic set (no
+model calls, 0 tokens), then a fresh independent heldout before any later claim.
+This suite becomes a regression ledger; promotion and adoption remain separate.
+Consecutive candidate failures remain0; ACTIVE.
