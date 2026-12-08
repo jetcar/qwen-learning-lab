@@ -1203,3 +1203,54 @@ Next bounded stage: the deferred `runs/index.jsonl` provenance ledger,
 development-only with synthetic tests and no model calls; the fresh
 `route_lexical_positive` heldout stays deferred. Consecutive candidate failures
 remain0; ACTIVE.
+
+## Runs provenance ledger predeclaration — 2026-12-08 12:38 UTC
+
+Hypothesis: a deterministic append-only provenance ledger can record what each
+stage verified without becoming a raw-log store. `runs/` is gitignored and holds
+historical private artefacts, so the ledger must not backfill from those files
+and must not carry prompts, responses, logs, secrets or document text.
+`lab/run_index.py` will validate a closed flat schema (version, run id, UTC
+timestamp, stage, route, case-set name, case hash, calls, tokens, result,
+single-line summary, short commit), reject unknown/missing/nested/forbidden
+fields, append exactly one compact JSON line without rewriting earlier bytes,
+reject duplicate run ids, and validate every line on read. The factor under test
+is the new module and its synthetic test file; no route, default routing, model
+weight or global setting changes, and no model calls are made (0 calls,
+0 tokens). No real `runs/` entry is created, inspected or rewritten.
+
+Acceptance: focused tests cover round-trip append/read, byte-preserving append,
+deterministic line format, duplicate ids, closed schema, forbidden prompt/log/
+secret keys, value formats and ranges, malformed ledger rejection, missing file
+as empty, and independent-copy validation. The default path resolves to the
+repository `runs/index.jsonl` while tests use temporary directories only. All
+focused tests pass, the four lexical routes are byte-identical, the full harness
+passes, and calls/tokens are zero. A failure is recorded as a failed development
+attempt and the ledger is not wired. Consecutive candidate failures remain0;
+ACTIVE.
+
+## Runs provenance ledger result — 2026-12-08 12:39 UTC
+
+Development-only, deterministic, no model calls, 0 tokens. `lab/run_index.py`
+now implements `validate_entry`, `read_index`, `append_entry` and
+`default_index_path`. The schema is closed and flat; forbidden prompt/log/secret/
+document keys, non-scalar values, unknown or missing fields, malformed ids,
+timestamps, hashes and commits, negative or bool counts, multi-line or oversized
+summaries are rejected. `append_entry` validates the existing ledger, rejects
+duplicate run ids, then appends one compact sorted-key UTF-8 line ending in `\n`
+without changing earlier bytes. Reads validate every line and reject blanks,
+bad JSON, invalid entries and duplicate ids.
+
+Verification: `tests/test_run_index.py` passed 12/12 focused tests; the full
+harness passed 346 tests with 3 skips and exit code 0. Only
+`docs/INTENT-PLAN.md`, `lab/run_index.py` and `tests/test_run_index.py` changed,
+so all four lexical routes are byte-identical. Every test used a temporary
+directory; no real ledger file was created, read or backfilled, and existing
+`runs/` artefacts were untouched. Nothing was promoted or wired; default routing
+is unchanged.
+
+Next bounded stage: resume the deferred fresh independent heldout of the
+unchanged `route_lexical_positive` with a predeclared deterministic evaluation
+(>=90% statuses, zero false ready, declared reasons, 0 calls/0 tokens), then a
+separate promotion decision; the ledger can be used for optional local
+bookkeeping. Consecutive candidate failures remain0; ACTIVE.

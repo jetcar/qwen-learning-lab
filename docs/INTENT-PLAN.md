@@ -879,3 +879,61 @@ wired. Next bounded stage: implement the deferred `runs/index.jsonl` provenance
 ledger as a development-only change with synthetic tests and no model calls; the
 fresh `route_lexical_positive` heldout remains deferred. Consecutive candidate
 failures remain0; ACTIVE.
+
+## Runs provenance ledger predeclaration — 2026-12-08 12:38 UTC
+
+Hypothesis: a small deterministic, append-only provenance ledger can record what
+each stage actually verified without becoming a raw-log store. `runs/` is
+gitignored and already contains historical bank and harness artefacts, so the
+ledger must never backfill from those files and must never carry prompts,
+responses, raw logs, secrets or document text. The new module
+`lab/run_index.py` will validate a closed flat schema (version, run id, UTC
+timestamp, stage, route, case-set name, case hash, calls, tokens, result,
+single-line summary, short commit id), reject unknown or forbidden keys and any
+non-scalar value, append exactly one compact JSON line without rewriting earlier
+bytes, reject duplicate run ids, and validate every line when reading. The factor
+under test is this ledger module plus a newly written synthetic test module; no
+existing route, default routing, model weights or global settings change, and no
+model calls are made (0 calls, 0 tokens). No real `runs/` entry is created,
+rewritten or inspected during this stage.
+
+Acceptance: focused tests cover round-trip append/read, byte-preserving append,
+deterministic line format, duplicate-id rejection, closed-schema rejection of
+missing/unknown/nested fields, forbidden prompt/log/secret keys, value-range and
+format checks (including timestamps, hashes, commits, non-negative integer
+counts and no bool-as-int), malformed-line and duplicate-id ledger rejection,
+missing-file read as empty, and an independent-copy `validate_entry`. The
+default path resolves to the repository `runs/index.jsonl` but the tests use only
+temporary directories. All focused tests pass; all four lexical routes are
+byte-identical; the full unittest harness passes; calls and tokens are zero. If
+any criterion fails, the ledger is recorded as a failed development attempt and
+not wired. The ledger is a coordinator bookkeeping tool, not model memory, and
+nothing is promoted. Consecutive candidate failures remain0; ACTIVE.
+
+## Runs provenance ledger result — 2026-12-08 12:39 UTC
+
+Development-only, deterministic, no model calls, 0 tokens. Added
+`lab/run_index.py` with a closed flat schema and `validate_entry`, `read_index`,
+`append_entry` and `default_index_path` under the predeclared rules: unknown,
+missing, nested or forbidden (prompt/log/secret/document) fields are rejected;
+counts must be non-negative integers with no bool-as-int; timestamps, run ids,
+routes, 64-hex case hashes and short commits are format-checked; summaries are
+single-line and capped at 240 characters. Appending validates the whole existing
+ledger first, rejects duplicate run ids, then writes exactly one compact
+sorted-key JSON line in UTF-8 with `\n` and never rewrites earlier bytes. The
+default path is the repository `runs/index.jsonl`.
+
+Verification: the new `tests/test_run_index.py` passed 12/12 focused tests and
+the full harness passed 346 tests with 3 skips and exit code 0. All four lexical
+routes are byte-identical (only `docs/INTENT-PLAN.md` and the two new files
+changed). No real ledger file was created, read, rewritten or backfilled; every
+test used a temporary directory, so existing `runs/` artefacts were untouched.
+Calls and tokens are zero. Nothing was promoted or wired into default routing.
+
+The ledger is bookkeeping, not model memory: it cannot carry prompts, responses
+or raw logs, and it is not a substitute for the frozen case reports. Next bounded
+stage: either record this stage in the ledger through a synthetic-safe manual
+entry, or resume the deferred fresh independent heldout of the unchanged
+`route_lexical_positive` with a predeclared deterministic evaluation; the latter
+is the open verification item for that route. Consecutive candidate failures
+remain0; ACTIVE.
