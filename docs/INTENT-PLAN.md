@@ -1311,3 +1311,41 @@ plus new ones, then predeclare one deterministic evaluation of the unchanged
 declared reasons, 0 calls/0 tokens), followed by a separate promotion decision.
 This 26-case set becomes a regression ledger. Consecutive candidate failures
 remain0; ACTIVE.
+
+## Positive-frame heldout predeclaration — 2026-12-08 18:39 UTC
+
+Development-only, deterministic, no model calls, 0 tokens, route NOT executed on
+the new set. Authored/froze `lab/intent_positive_frame_heldout_cases.py`, a fresh
+independent 42-case heldout for the unchanged `route_lexical_positive`: 8 ready
+(two surface variants per accepted frame — how-to, need, imperative, location)
+and 34 must-abstain probes. Twenty of the probes are two changed-wording cases
+each for the ten repaired families (policy/timing, frequency, purpose,
+conditions, ownership, preview, confirmation, audit, eligibility, dependency);
+the other fourteen cover cancellation (short masculine negation), request
+presence, product, unknown and decimal version, operation synonym, constraint,
+ambiguity, delegated execution, yes/no, state/fact, explanation, time-qualified
+data, and need without an enable request. Labels use only `instruction_ready`
+and `needs_information`; every probe declares its expected reason.
+
+Frozen hash `0d592edec99f1a25b0ebdf96e5118fe9310a78dff2d1e54e89d6b30946ed95e9`
+(sha256 over canonical JSON). Thirteen exact-text collisions with stored modules
+were replaced before freezing (1 in the 26-case need-form development set, 3 in
+the positive-frame development set, 3 in the 32-case promotion denial ledger, 6
+in the 39-case need-form heldout); the final texts are disjoint from every stored
+`lab/intent_*case*.py` module. The filename omits `lexical` so the existing
+development verification globs (`lab/intent_*lexical*case*.py`) do not consume
+the heldout set. Integrity tests that never execute the route passed 6/6. The
+route source stayed byte-identical (sha256
+`aa9687162810638016de65649c42f08c614762b735fdc8db724261167368f7ee`); the
+earlier routes, request gate, structural guards, default routing and model
+weights are unchanged. Full harness: 398 tests, 3 skips, exit code 0.
+
+Predeclared single evaluation (next bounded stage): run the unchanged
+`route_lexical_positive` once on this frozen set and accept only if at least
+38/42 boundary statuses match (>=90%), all 8/8 ready cases stay
+`instruction_ready`, zero false `instruction_ready` across the 34 probes, all
+34/34 declared reasons match, 4/4 invalid inputs raise `ValueError`, the full
+harness stays green, and calls/tokens are zero. No retuning after observation;
+a failure makes this suite a regression ledger and keeps the route
+experimental/unwired. Promotion and adoption remain separate decisions.
+Consecutive candidate failures remain0; ACTIVE.

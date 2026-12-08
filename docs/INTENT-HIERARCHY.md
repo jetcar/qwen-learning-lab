@@ -1543,3 +1543,36 @@ families and new must-abstain wording; one predeclared deterministic evaluation 
 the unchanged route (>=90% statuses, all ready kept, zero false ready, declared
 reasons, 0 calls/0 tokens), then a separate promotion decision. This 26-case set
 is now regression-only. Consecutive candidate failures remain0; ACTIVE.
+
+## Positive-frame heldout predeclaration — 2026-12-08 18:39 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` keeps its two-outcome safety
+contract on a newly authored independent heldout that combines the four accepted
+positive frames with new wording in the ten repaired false-ready families and
+fresh must-abstain families. The route is frozen, default routing is unchanged,
+no model calls are made, and tokens are zero. This is a fresh heldout, not the
+26-case development set and not the 32-case promotion denial ledger; those sets
+and every earlier lexical ledger are regression-only and are not replayed.
+
+The coordinator authored and froze `lab/intent_positive_frame_heldout_cases.py`
+before the first route run: 8 ready cases (two per accepted frame) and 34 probes,
+including two changed-wording probes per repaired family (policy/timing,
+frequency, purpose, conditions, ownership, preview, confirmation, audit,
+eligibility, dependency) plus cancellation, no-request, product, unknown/decimal
+version, operation synonym, constraint, ambiguity, execution, yes/no, state/fact,
+explanation, data-request, and need-without-enable wording. Frozen hash
+`0d592edec99f1a25b0ebdf96e5118fe9310a78dff2d1e54e89d6b30946ed95e9` (sha256 over
+canonical JSON). Thirteen exact-text collisions with stored case modules were
+replaced before freezing; final texts are disjoint from every stored
+`lab/intent_*case*.py`. Integrity tests that do not execute the route passed 6/6.
+Route source sha256
+`aa9687162810638016de65649c42f08c614762b735fdc8db724261167368f7ee` is unchanged.
+Full harness: 398 tests, 3 skips, exit 0.
+
+Predeclared acceptance for the one evaluation: >=38/42 boundary statuses
+(>=90%), 8/8 ready kept `instruction_ready`, zero false `instruction_ready`,
+34/34 declared reasons matched, 4/4 invalid inputs `ValueError`, full harness
+green, 0 calls/0 tokens. One run only; no retuning after observation. A failure
+makes the suite a regression ledger and keeps the route experimental/unwired.
+Promotion and adoption remain separate. Consecutive candidate failures remain0;
+ACTIVE.
