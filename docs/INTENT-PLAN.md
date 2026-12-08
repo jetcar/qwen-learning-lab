@@ -574,3 +574,44 @@ with new wording and predeclare one deterministic evaluation of the unchanged
 calls/0 tokens), then a separate promotion decision. The 28-case set is now a
 regression ledger, not a source for retuning. Consecutive candidate failures
 remain0; ACTIVE.
+
+## Post-wave guarded lexical heldout set and predeclaration — 2026-12-08 05:39 UTC
+
+Development-only stage: no model calls, zero tokens, and the route was not
+executed on the new set. Hypothesis for the next bounded stage: the unchanged
+`route_lexical_guarded` keeps its two-outcome safety contract on fresh wording
+after the second wave of structural guards — literal ExampleApp catalog version
+1/2 export requests stay `instruction_ready`, every other class abstains to
+`needs_information` with the declared reason — so the 28/28 development result
+is not a single-set artifact and the guarded route is fit for a later explicit
+promotion decision. The factor under test is the input suite only; all route
+functions are frozen, default routing does not change, and calls/tokens are
+zero. The 28-case development set and the frozen 35-case promotion suite are
+regression ledgers and are not replayed or retuned.
+
+The coordinator authored 30 cases before any route run on them: five ready
+surface variants and twenty-five must-abstain probes covering cancellation (2),
+request presence, unknown product, unknown/decimal/multi version, operation
+synonym, ambiguity, non-procedure, yes/no, state/fact, explanation, definition,
+constraint, time-qualified data request, output location, opposite operation,
+troubleshooting, comparison, format/schedule, rights, documentation, narrative,
+and two-target enumeration. Expected labels use only the two route outcomes and
+every probe declares its block reason. Before freezing, the disjointness check
+found two exact-text collisions and both were replaced with independent wording:
+`Как включить экспорт в ExampleApp версии 1 и 2?` (second guarded replication
+set) and `Объясни, как работает экспорт в ExampleApp 2.` (25-case review
+ledger). The final texts are disjoint from every stored `lab/intent_*case*.py`
+module. Frozen case hash:
+`83dcf0a87c592c3c5b6fce0d63b0e268bfc58e8f86ce2dccdb75fa3912b07f3b` (sha256 over
+`json.dumps(CASES, sort_keys=True, ensure_ascii=False)`). Integrity tests that do
+not execute the route passed 5/5.
+
+Predeclared acceptance for one deterministic evaluation: at least 27/30
+boundary statuses (>=90%), zero `instruction_ready` for any must-abstain case,
+every abstention returns its declared reason, invalid inputs raise
+`ValueError`, the full unittest harness passes, and calls/tokens are zero. One
+run only; no retuning of this set after observation. Failure records the errors
+and closes promotion for this set; success still requires a separate promotion
+and adoption decision. This stage made no model calls and ran no evaluation;
+default routing is unchanged and nothing was promoted. Consecutive candidate
+failures remain0; ACTIVE.
