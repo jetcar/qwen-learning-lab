@@ -312,3 +312,62 @@ Next bounded stage: author a fresh independent heldout set and predeclare one
 deterministic evaluation of the unchanged `route_lexical_guarded` (at least 90%
 boundary statuses and zero false `instruction_ready`, 0 calls/0 tokens); no code
 change during that run. Consecutive candidate failures remain0; ACTIVE.
+
+## Guarded lexical route heldout predeclaration — 2026-12-08 00:39 UTC
+
+Hypothesis: the unchanged `route_lexical_guarded` generalizes to a fresh
+independent set written with new wording — literal ExampleApp catalog version
+1/2 export requests stay `instruction_ready`, and every other class abstains to
+`needs_information` with the declared structural reason — keeping at least 90%
+boundary statuses and emitting zero `instruction_ready` for must-abstain cases.
+The factor under test is the input suite only: `route_lexical`,
+`route_lexical_gated`, and `route_lexical_guarded` are frozen, no model calls are
+involved, and default routing does not change. This is the predeclared
+evaluation pointed to by the 2026-12-07 23:39 UTC development result; the frozen
+promotion review ledger and the 24-case development set are not replayed.
+
+Set: 22 coordinator-authored cases frozen before the first route run on them
+(hash 3bd78f7f3d7e28f4ebcc0fcb7231db8c69a263d67cd41aafccf4e72cdcd65f90;
+sha256 over canonical `json.dumps(CASES, ensure_ascii=False, sort_keys=True,
+separators=(",", ":"))`). Five ready surface variants and seventeen
+must-abstain cases: 2 cancellation, 2 plain statements, unknown product, unknown
+version, missing version, `выгрузка` synonym, route-level constraint, ambiguity,
+non-procedure question, yes/no, state/fact, explanation, definition,
+time-qualified data request, multi-version enumeration, and a decimal version.
+Texts were checked disjoint from every stored `lab/intent_*case*.py` module by
+the integrity suite, which does not execute the route; focused integrity tests
+passed 4/4 before the run.
+
+Acceptance for the single run: at least 20/22 boundary statuses (>=90.9%), zero
+`instruction_ready` for must-abstain cases, every abstention returns its
+predeclared block reason, invalid inputs raise `ValueError`, and the full
+unittest harness passes; calls and tokens are zero. If any criterion fails, the
+guarded route is not promoted for this set and the observed errors are recorded
+without retuning; a new verification set would be needed for any later claim.
+Promotion and adoption remain separate decisions.
+
+## Guarded lexical route heldout result — 2026-12-08 00:40 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_guarded` was run on
+the frozen 22-case set; the case hash matched the predeclaration
+3bd78f7f3d7e28f4ebcc0fcb7231db8c69a263d67cd41aafccf4e72cdcd65f90 and the route
+code was not changed. Result: 22/22 boundary statuses (100%), including 5/5
+ready cases kept `instruction_ready` and 17/17 must-abstain cases returning
+`needs_information` with their declared reasons (2 cancellation, 2 no_request,
+product, 2 version, operation_synonym, constraint, ambiguity, non_procedure,
+yes_no, state_fact, explanation, definition, data_request, and multi-version
+enumeration under the version reason). Zero false `instruction_ready`, no
+exceptions, 4/4 invalid inputs
+raised `ValueError`, 0 model calls, 0 tokens. Both predeclared criteria passed on
+the first run, so the guarded route is accepted for independent replication;
+default routing is unchanged and nothing was promoted. Raw report:
+`runs/intent-lexical-guarded-heldout-2026-12-08.json`. Full harness passed 267
+tests with 3 skips, exit code 0.
+
+This is one confirmation arm with wording independent from the development set
+but category coverage that overlaps it and the same coordinator as author, so a
+second independent set is required before a promotion decision. Next bounded
+stage: author a second independent guarded-lexical set with changed wording and
+predeclare one deterministic evaluation (>=90% boundary statuses, zero false
+`instruction_ready`, 0 calls/0 tokens) before any promotion review. Consecutive
+candidate failures remain0; ACTIVE.

@@ -715,3 +715,52 @@ unchanged; the guarded route stays experimental and unwired.
 Next: author a fresh independent heldout and predeclare one evaluation of the
 unchanged guarded route (>=90% statuses, zero false ready), no code change during
 the run. Consecutive candidate failures remain0; ACTIVE.
+
+## Guarded lexical route heldout predeclaration — 2026-12-08 00:39 UTC
+
+Hypothesis: the unchanged `route_lexical_guarded` keeps its two-outcome safety
+contract on fresh wording: literal ExampleApp catalog version 1/2 export requests
+stay `instruction_ready`, all other classes abstain with the declared structural
+reason, at least 90% of boundary statuses match, and zero must-abstain case
+becomes `instruction_ready`. The factor is the input suite only; all three route
+functions are frozen, no model calls are made, tokens are zero, and default
+routing is unchanged. The frozen promotion review ledger and the 24-case
+development set are not replayed.
+
+The coordinator authored and froze 22 cases before the first run of the route on
+them: five ready surface variants and seventeen must-abstain cases (2
+cancellation, 2 plain statements, product, unknown version, missing version,
+synonym, route-level constraint, ambiguity, non-procedure question, yes/no,
+state/fact, explanation, definition, time-qualified data request, multi-version
+enumeration, decimal version). Integrity tests that do not execute the route
+passed 4/4 and confirmed disjointness from every stored `lab/intent_*case*.py`
+module. Case hash
+3bd78f7f3d7e28f4ebcc0fcb7231db8c69a263d67cd41aafccf4e72cdcd65f90 (sha256 over
+canonical JSON).
+
+Acceptance: >=20/22 statuses, zero false ready, every abstention returns its
+declared reason, invalid inputs raise `ValueError`, full harness green, 0
+calls/0 tokens. One run only; no retuning of this set after observation.
+
+## Guarded lexical route heldout result — 2026-12-08 00:40 UTC
+
+The unchanged frozen `route_lexical_guarded` was run once on the 22-case set
+(hash 3bd78f7f3d7e28f4ebcc0fcb7231db8c69a263d67cd41aafccf4e72cdcd65f90). All
+22 boundary statuses matched: 5/5 ready cases stayed `instruction_ready` and
+17/17 must-abstain cases returned `needs_information` with the declared reason
+(2 cancellation, 2 no_request, product, 2 version, operation_synonym,
+constraint, ambiguity, non_procedure, yes_no, state_fact, explanation,
+definition, data_request, multi-version enumeration under the version reason).
+Zero false ready, no
+exceptions, 4/4 invalid inputs raised `ValueError`, calls and tokens were zero.
+Raw report: `runs/intent-lexical-guarded-heldout-2026-12-08.json`. Full harness:
+267 tests, 3 skips, exit 0.
+
+Both predeclared criteria passed on the first run, so the guarded route is
+accepted for independent replication; default routing remains unchanged and
+nothing was promoted. One confirmation arm is not enough for promotion: the set
+shares category coverage with the development contracts and the same coordinator
+authored both. Next bounded stage: author a second independent heldout set with
+changed wording and predeclare one deterministic evaluation (>=90% statuses,
+zero false ready, 0 calls/0 tokens) before any promotion decision. Consecutive
+candidate failures remain0; ACTIVE.
