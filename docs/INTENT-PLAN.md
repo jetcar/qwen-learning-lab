@@ -800,3 +800,14 @@ evaluation of the unchanged `route_lexical_positive` (>=90% statuses, zero false
 ready, declared reasons, 0 calls/0 tokens), followed by a separate promotion
 decision. This 30-case set becomes a regression ledger and is not replayed as
 verification. Consecutive candidate failures remain0; ACTIVE.
+
+2026-12-08 10:55 UTC: USER DIRECTION (overrides the previously recorded next stage). Qwen must not self-correct and does not choose actions; correctness is decided externally by the coordinator, labels, tests and fresh sets. The next bounded stage is a development-only external store of coordinator-verified understanding corrections; the fresh heldout of `route_lexical_positive` is deferred to a later cycle.
+
+Stage scope (development only, zero model calls):
+1. Add `knowledge/understanding/` JSON entries plus a schema and loader. Entries are authored only by the coordinator and carry `scope`, `trigger`, a `from`/`to` field change, `usage` (`post_normalize` or `few_shot`), `evidence` and `status`.
+2. Author 2-3 `candidate` entries from already observed failures (synonym `выгрузка`/`выгрузить`, inflected cancellation, inflected operation). Candidates are audit-only and are never applied.
+3. Add deterministic `apply_corrections(intent, text, entries)` that matches strict scope and applies only `verified` entries; keep it unwired from the default route.
+4. Tests: applies inside scope, does not apply outside scope, ignores candidates, rejects entries that add tools/plans/permissions, requires evidence, validates the schema.
+5. Existing routes stay byte-identical; nothing is promoted; the README status block is refreshed as usual.
+
+Acceptance: full harness green, zero model calls, scope and non-expansion tests pass. The `runs/index.jsonl` ledger is deferred to the stage after this one.

@@ -1151,3 +1151,7 @@ new must-abstain families, predeclare one deterministic evaluation of the
 unchanged route (>=90% statuses, zero false ready, declared reasons, 0 calls/0
 tokens), then a separate promotion decision. This set becomes a regression
 ledger. Consecutive candidate failures remain0; ACTIVE.
+
+## Next stage redirected by user — 2026-12-08 10:55 UTC
+
+User decision: Qwen does not self-correct and does not choose actions; correctness remains external. The next bounded stage is the external verified-corrections store (`knowledge/understanding` plus deterministic `apply_corrections`), not the positive-route heldout. The store is coordinator-authored, `candidate` entries are audit-only, only `verified` entries may be applied, and no entry may add tools, plans, permissions or actions. Full scope and acceptance are recorded in `docs/INTENT-PLAN.md`. The fresh `route_lexical_positive` heldout is deferred.
