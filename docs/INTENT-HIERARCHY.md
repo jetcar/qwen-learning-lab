@@ -1576,3 +1576,30 @@ green, 0 calls/0 tokens. One run only; no retuning after observation. A failure
 makes the suite a regression ledger and keeps the route experimental/unwired.
 Promotion and adoption remain separate. Consecutive candidate failures remain0;
 ACTIVE.
+
+## Positive-frame heldout result — 2026-12-08 19:38 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` was run on
+the frozen 42-case set; the case hash matched
+`0d592edec99f1a25b0ebdf96e5118fe9310a78dff2d1e54e89d6b30946ed95e9`, the route
+source stayed byte-identical (sha256
+`aa9687162810638016de65649c42f08c614762b735fdc8db724261167368f7ee`), and no route
+code changed. Evaluator: `lab/intent_positive_frame_heldout_evaluate.py`; report:
+`runs/intent-lexical-positive-frame-heldout-2026-12-08.json` (gitignored).
+
+Result: 42/42 boundary statuses. 8/8 ready cases stayed `instruction_ready`;
+34/34 probes returned `needs_information` with the declared reason (2 each for
+policy_timing, frequency, purpose, conditions, ownership, preview, confirmation,
+audit, eligibility, dependency; plus cancellation, no_request, product, unknown
+and decimal version, operation_synonym, constraint, ambiguity, execution,
+yes_no, state_fact, explanation, data_request, and no_positive_evidence). Zero
+false `instruction_ready`, no exceptions, 4/4 invalid inputs raised `ValueError`,
+0 calls, 0 tokens. All five predeclared criteria passed on the first run; the set
+is accepted as evidence for the declared frames and becomes a regression ledger,
+not a fresh source for later claims. Full harness: 398 tests, 3 skips, exit 0.
+
+Nothing was promoted; the route stays experimental and unwired and default
+routing is unchanged. Next: a separate explicit promotion decision on a newly
+authored adversarial suite covering structural classes absent from this set and
+every earlier ledger, deterministic with no model calls and 0 tokens. Promotion
+and adoption remain separate. Consecutive candidate failures remain0; ACTIVE.

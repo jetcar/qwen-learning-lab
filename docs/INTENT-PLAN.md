@@ -1349,3 +1349,33 @@ harness stays green, and calls/tokens are zero. No retuning after observation;
 a failure makes this suite a regression ledger and keeps the route
 experimental/unwired. Promotion and adoption remain separate decisions.
 Consecutive candidate failures remain0; ACTIVE.
+
+## Positive-frame heldout result — 2026-12-08 19:38 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` was run on
+the frozen 42-case positive-frame heldout. The case hash matched the
+predeclaration `0d592edec99f1a25b0ebdf96e5118fe9310a78dff2d1e54e89d6b30946ed95e9`,
+the route source stayed byte-identical (sha256
+`aa9687162810638016de65649c42f08c614762b735fdc8db724261167368f7ee`), and no route
+code was changed. The evaluator is
+`lab/intent_positive_frame_heldout_evaluate.py`; the raw report is the gitignored
+`runs/intent-lexical-positive-frame-heldout-2026-12-08.json`.
+
+Result: 42/42 boundary statuses (100%). All 8/8 ready cases stayed
+`instruction_ready`; all 34/34 probes returned `needs_information` with their
+declared reason — 20 across the ten repaired families (2 each: policy_timing,
+frequency, purpose, conditions, ownership, preview, confirmation, audit,
+eligibility, dependency) plus cancellation, no_request, product, version x2
+(unknown and decimal), operation_synonym, constraint, ambiguity, execution,
+yes_no, state_fact, explanation, data_request, and no_positive_evidence. Zero
+false `instruction_ready`, no exceptions, 4/4 invalid inputs raised `ValueError`,
+and calls/tokens were zero. All five predeclared criteria passed on the first
+run, so the frozen set is accepted as evidence for the declared frames and
+becomes a regression ledger; it is not replayed as fresh evidence.
+
+Nothing was promoted; `route_lexical_positive` stays experimental and unwired and
+default routing is unchanged. Full harness: 398 tests, 3 skips, exit code 0. Next
+bounded stage: a separate explicit promotion decision on a newly authored
+adversarial suite with structural classes absent from this set and every earlier
+ledger, deterministic with no model calls and 0 tokens; promotion and adoption
+remain separate decisions. Consecutive candidate failures remain0; ACTIVE.
