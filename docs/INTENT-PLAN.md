@@ -715,3 +715,88 @@ and verify it on a newly authored independent synthetic set, not by retuning thi
 frozen suite. The wave-3 suite becomes a regression ledger; promotion and
 adoption remain separate decisions. Consecutive candidate failures remain0;
 ACTIVE.
+
+## Positive-evidence admission predeclaration — 2026-12-08 08:41 UTC
+
+Hypothesis: replacing would-be-ready admission with a positive-evidence rule
+removes the observed false-ready families without losing explicitly requested
+catalog cases. The new development boundary `route_lexical_positive` keeps the
+literal catalog route, the approved cancellation forms, the request-presence
+gate, and all structural vetoes, but a would-be `instruction_ready` decision now
+stands only when the text contains an explicit request frame for enabling
+export: how-to (`как ... включить/активировать ... экспорт`), need-form
+(`нужн*/требу*/необходим* ... включени*/активировать ... экспорт`), an approved
+imperative (`Включите/Активируйте ... экспорт`), or a location question about the
+setting (`где ... включить ... экспорт`, `где находится включение экспорта`).
+Everything else abstains, so the failure mode moves from false admission to
+over-abstention, which is the accepted direction for a fail-closed boundary. The
+factor under test is the admission rule plus a newly authored suite; no model
+calls are made, tokens are zero, and default routing does not change.
+
+The coordinator authored and froze a 30-case independent development set before
+running the new rule on it (8 ready, 22 probes; hash
+`dd061c2b222fe369bf767ecebee4b8ff36167b05d6f7935635ee8250075475d9`; sha256 over
+canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`). The ready
+cases cover two forms per frame: how-to, need-form, imperative, and location.
+Nine probes are the wave-3 false-ready families without positive evidence
+(confirmation, follow-up, eligibility, translation, instruction editing,
+meta-verification, frequency, preview, support routing); thirteen probes are
+regression controls whose reasons already exist (cancellation, no_request,
+product, unknown version, decimal version, operation synonym, constraint,
+ambiguity, delegated execution, non-procedure, time-qualified data request,
+yes/no, state fact). Before freezing, four exact-text collisions with stored
+modules were found and replaced with independent wording (the repaired cases were
+`lexpos_04`, `12`, `18`, `23`); the final texts are disjoint from every stored
+`lab/intent_*case*.py` module. Integrity tests that do not execute the route
+passed 5/5.
+
+Predeclared acceptance for one deterministic development run: 8/8 ready cases
+return `instruction_ready`; 22/22 probes return `needs_information` with their
+declared reason; zero false `instruction_ready`; the 15 stored gated development
+probes keep their abstention status and reason; no stored lexical probe (the
+wave-3 suite and all earlier lexical ledgers) becomes `instruction_ready`;
+invalid inputs raise `ValueError`; the full unittest harness is green; calls and
+tokens are zero. One run only; failures are recorded and this set is not
+retuned. Passing is a development result only: no promotion or adoption is
+claimed, the existing routes stay unchanged, and default routing remains
+untouched. Consecutive candidate failures remain0; ACTIVE.
+
+## Positive-evidence admission result — 2026-12-08 08:42 UTC
+
+Development-only, deterministic, no model calls, 0 tokens. `route_lexical_positive`
+was added in `lab/intent_lexical_route.py`; `route_lexical`,
+`route_lexical_gated`, and `route_lexical_guarded` are byte-identical and default
+routing is unchanged. The new boundary runs cancellation, the literal catalog
+route, and the structural vetoes first (so their abstention reasons survive),
+then admits only an imperative enable request or a would-be-ready decision with
+how-to, need-form, or location positive evidence.
+
+One deterministic run on the frozen 30-case set; the case hash matched
+`dd061c2b222fe369bf767ecebee4b8ff36167b05d6f7935635ee8250075475d9`. Result:
+30/30 statuses (8/8 ready `instruction_ready`, 22/22 probes `needs_information`
+with their declared reason), zero false `instruction_ready`, no exceptions, 4/4
+invalid inputs `ValueError`, and 15/15 stored gated development probe reasons
+preserved. All 230 stored lexical probes across the wave-3 suite and every
+earlier lexical ledger abstain under the new rule, so the observed false-ready
+families are closed on the ledgers that exposed them. Calls and tokens were zero.
+Full harness: 319 tests, 3 skips, exit 0. Raw report:
+`runs/intent-lexical-positive-dev-2026-12-08.json` (gitignored).
+
+The cost is explicit and was not retuned: 15 of 63 stored lexical ready surface
+forms now over-abstain with `no_positive_evidence` (`lexg_02`, `lexg_05`,
+`lexgh_02`, `lexgh_04`, `lexgr_01`, `lexgd_05`, `lexgpw_02`, `lexgp_04`,
+`lexgrd_02`, `lexgrd_04`, `lexpw3_03`, `lexh_03`, `lexh_04`, `lexpr_02`,
+`lexpr_03`). The wave-3 suite is now 29/30 (4/5 ready kept, 10/10 regression
+reasons, 15/15 probes abstain), the 35-case ledger 34/35 (5/6 ready), and the
+25-case ledger 23/25 (3/5 ready); the lost forms ask for order, steps, or a
+location without the accepted frame. The hypothesis is supported for the
+declared frames, but the boundary trades recall for fail-closed admission, and
+the 230-probe check is regression evidence on observed sets, not a general proof.
+
+Nothing was promoted; the route stays experimental and unwired. Next bounded
+stage: author a fresh independent heldout set with new wording covering the four
+accepted frames and new must-abstain families, then predeclare one deterministic
+evaluation of the unchanged `route_lexical_positive` (>=90% statuses, zero false
+ready, declared reasons, 0 calls/0 tokens), followed by a separate promotion
+decision. This 30-case set becomes a regression ledger and is not replayed as
+verification. Consecutive candidate failures remain0; ACTIVE.

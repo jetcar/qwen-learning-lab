@@ -131,6 +131,69 @@ STRUCTURAL_GUARDS = (
     (_RIGHTS, "rights"),
 )
 
+# Positive admission evidence for the positive-evidence boundary. A would-be
+# ready decision is accepted only when the text explicitly asks for the
+# export-enable procedure in a recognized request frame. The rule is
+# intentionally narrow and fail-closed: the frames below are the only positive
+# evidence the boundary accepts, and anything else abstains.
+_ENABLE_VERB = (
+    r"\b(?:включить|включать|включаете|включают|включается|включаются|"
+    r"включите|включи|активировать|активируйте|активируй|активируется|"
+    r"активируются)\b"
+)
+_ENABLE_NOUN = r"\b(?:включени\w*|активаци\w*)\b"
+_HOW_ENABLE = re.compile(
+    r"\bкак\b[^.!?]{0,80}?" + _ENABLE_VERB + r"[^.!?]{0,60}?экспорт\w*",
+    flags=re.IGNORECASE,
+)
+_NEED_ENABLE = re.compile(
+    r"\b(?:нужн\w*|требу\w*|необходим\w*)\b[^.!?]{0,80}?(?:"
+    + _ENABLE_VERB + "|" + _ENABLE_NOUN + r")[^.!?]{0,60}?экспорт\w*",
+    flags=re.IGNORECASE,
+)
+_WHERE_ENABLE = re.compile(
+    r"\bгде\b[^.!?]{0,60}?" + _ENABLE_VERB + r"[^.!?]{0,40}?экспорт\w*",
+    flags=re.IGNORECASE,
+)
+_WHERE_LOCATE = re.compile(
+    r"\bгде\b[^.!?]{0,60}?\b(?:находится|расположен\w*)\b[^.!?]{0,30}?"
+    + _ENABLE_NOUN + r"\s+экспорт\w*",
+    flags=re.IGNORECASE,
+)
+_IMPERATIVE_ENABLE = re.compile(
+    r"(?:^|[.!?]\s*)(?:пожалуйста[,\s]+)?(?:включи(?:те)?|активируй(?:те))\b"
+    r"[^.!?]{0,60}?экспорт\w*",
+    flags=re.IGNORECASE,
+)
+POSITIVE_EVIDENCE = (_HOW_ENABLE, _NEED_ENABLE, _WHERE_ENABLE, _WHERE_LOCATE)
+
+
+def route_lexical_positive(text):
+    """Admit only a positively evidenced export-enable request; else abstain.
+
+    The boundary reuses the literal catalog route and the structural vetoes, but
+    inverts the admission default: a would-be ready decision stands only when an
+    explicit how-to, need, imperative, or location frame requests enabling
+    export. Blocking cues run first so their abstention reasons are preserved.
+    """
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("Request must contain text")
+    if CANCELLATION.search(text):
+        return {**ABSTAIN, "blocked": "cancellation"}
+    decision = route_lexical(text)
+    if decision.get("status") != "instruction_ready":
+        return decision
+    for pattern, reason in STRUCTURAL_GUARDS:
+        if pattern.search(text):
+            return {**ABSTAIN, "blocked": reason}
+    if _IMPERATIVE_ENABLE.search(text):
+        return decision
+    if not has_request_signal(text):
+        return {**ABSTAIN, "blocked": "no_request"}
+    if not any(pattern.search(text) for pattern in POSITIVE_EVIDENCE):
+        return {**ABSTAIN, "blocked": "no_positive_evidence"}
+    return decision
+
 
 def route_lexical_guarded(text):
     """Veto a would-be ready decision that a structural guard class covers."""
