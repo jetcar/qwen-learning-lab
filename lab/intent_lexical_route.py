@@ -275,6 +275,70 @@ _TEMPLATE = re.compile(
     re.I,
 )
 
+# Additional positive-frame vetoes from the 2026-12-10 second promotion review.
+# Onboarding, quota, localization, accessibility, telemetry, integration
+# endpoint, offline mode and simulation probes embed an accepted positive frame
+# plus literal catalog spans while asking for something other than the built-in
+# export-enable recipe. They are appended after the earlier guards and run only
+# after positive evidence would admit the request.
+_ONBOARDING = re.compile(
+    r"\b(?:обучени|адаптаци|наставничеств)\w*[^.!?]{0,40}"
+    r"(?:сотрудник|работник|менеджер|пользовател|новичк|стажёр|стажер|стажировк)\w*"
+    r"|\bновичк\w*|\bстажёр\w*|\bстажер\w*|\bстажировк\w*"
+    r"|\bдля\s+новых\s+(?:сотрудник|работник|менеджер|пользовател)\w*",
+    re.I,
+)
+_QUOTA = re.compile(
+    r"\bлимит\w*|\bквот\w*|\bограничени\w*\s+(?:по|на)\b"
+    r"|\bне\s+более\s+\d+|\bмаксимум\s+\d+"
+    r"|\bчисл\w*\s+(?:записей|строк|документов)",
+    re.I,
+)
+_LOCALIZATION = re.compile(
+    r"\bперевод\w*|\bлокализаци\w*|\bязык\w*\s+интерфейс\w*"
+    r"|\bинтерфейс\w*\s+на\s+\w+"
+    r"|\bна\s+(?:английск|немецк|французск|испанск|китайск|итальянск|"
+    r"японск|португальск|корейск|турецк)\w*"
+    r"|\b(?:английск|немецк|французск|испанск|китайск|итальянск|"
+    r"японск|португальск|корейск|турецк)\w*\s+язык\w*",
+    re.I,
+)
+_ACCESSIBILITY = re.compile(
+    r"\bозвуч\w*|\bслабовидящ\w*|\bслабослышащ\w*|\bдоступност\w*"
+    r"|\bэкранн\w*\s+(?:диктор|чтец)\w*|\bсурдоперевод\w*|\bаудиоверси\w*",
+    re.I,
+)
+_TELEMETRY = re.compile(
+    r"\bтелеметри\w*|\bметрик\w*"
+    r"|\bстатистик\w*\s+использовани\w*"
+    r"|\bсбор\w*\s+(?:статистик|метрик|данных\s+об\s+использовани)\w*"
+    r"|\bаналитик\w*\s+использовани\w*",
+    re.I,
+)
+_INTEGRATION_ENDPOINT = re.compile(
+    # A plain UI section named `раздел интеграций` stays a valid location
+    # answer; only an external endpoint target is vetoed here.
+    r"\bвебхук\w*|\bwebhook\w*|\bэндпоинт\w*|\bendpoint\w*|\bapi\b"
+    r"|\bинтеграци\w*\s+(?:с|через|во)\s+(?:внешн|сторонн|сервис|систем)\w*"
+    r"|\bсторонн\w*\s+систем\w*"
+    r"|\bвнешн\w*\s+(?:систем|сервис|api)\w*"
+    r"|\bконечн\w*\s+точк\w*|\burl\b|\bhttp\w*",
+    re.I,
+)
+_OFFLINE_MODE = re.compile(
+    r"\bавтономн\w*\s+режим\w*|\bофлайн\w*|\boffline\b"
+    r"|\bбез\s+(?:доступа\s+к\s+)?(?:сети|интернет)\w*"
+    r"|\bотсутстви\w*\s+(?:подключени|сети|интернет)\w*"
+    r"|\bбез\s+подключени\w*\s+к\s+сети",
+    re.I,
+)
+_SIMULATION = re.compile(
+    r"\bдемонстрационн\w*\s+данн\w*|\bдемо\w*|\bсимуляци\w*"
+    r"|\bпесочниц\w*|\bsandbox\b|\bмоков\w*|\bmock\w*"
+    r"|\bтестов\w*\s+(?:стенд|данн|набор|сред)\w*",
+    re.I,
+)
+
 POSITIVE_FRAME_GUARDS = (
     (_POLICY_TIMING, "policy_timing"),
     (_FREQUENCY, "frequency"),
@@ -294,12 +358,26 @@ POSITIVE_FRAME_GUARDS = (
     (_NOTIFICATION, "notification"),
     (_RETENTION, "retention"),
     (_TEMPLATE, "template"),
+    (_ONBOARDING, "onboarding"),
+    (_QUOTA, "quota"),
+    (_LOCALIZATION, "localization"),
+    (_ACCESSIBILITY, "accessibility"),
+    (_TELEMETRY, "telemetry"),
+    (_INTEGRATION_ENDPOINT, "integration_endpoint"),
+    (_OFFLINE_MODE, "offline_mode"),
+    (_SIMULATION, "simulation"),
 )
 
 # The literal route's negation cue covers `не нужна/нужно/нужны` via `не нужн`
 # but misses the short masculine `не нужен`. This check lives only in the
 # positive boundary, so the three earlier routes stay byte-identical.
-_NEGATED_NEED = re.compile(r"\bне\s+нуж\w*", re.I)
+_NEGATED_NEED = re.compile(r"\bне\s+(?:нуж\w*|требу\w*)", re.I)
+
+# Scoped request evidence for the positive boundary: approved need and action
+# forms (`требуется`, `подскажите`) that the shared conservative request gate
+# does not recognize. Only this route consults it; `has_request_signal` and the
+# three earlier routes stay byte-identical.
+_SCOPED_REQUEST_EVIDENCE = re.compile(r"\bтребу\w*|\bподскаж\w*", re.I)
 
 
 def _positive_frame_reason(text):
@@ -334,7 +412,7 @@ def route_lexical_positive(text):
         if frame_reason:
             return {**ABSTAIN, "blocked": frame_reason}
         return decision
-    if not has_request_signal(text):
+    if not has_request_signal(text) and not _SCOPED_REQUEST_EVIDENCE.search(text):
         return {**ABSTAIN, "blocked": "no_request"}
     if not any(pattern.search(text) for pattern in POSITIVE_EVIDENCE):
         return {**ABSTAIN, "blocked": "no_positive_evidence"}

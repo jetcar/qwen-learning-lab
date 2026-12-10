@@ -1882,3 +1882,108 @@ extension scoped inside `route_lexical_positive` (approved `требу\w*` need 
 three frozen routes; verify on a newly authored independent synthetic set, not
 this ledger; then a fresh independent heldout. Adoption remains a separate
 decision. Consecutive candidate failures remain0; ACTIVE.
+
+## Second-family vetoes development predeclaration - 2026-12-10 22:39 UTC
+
+Hypothesis: the eight 2026-12-10 second promotion-review false-ready families
+are narrow semantic frames that embed accepted positive evidence while asking
+for onboarding, quota, localization, accessibility, telemetry, integration
+endpoint, offline mode or simulation behaviour. Adding deterministic vetoes for
+those families, plus scoped request evidence for the approved `требу\w*` need
+and `подскаж\w*` action forms, should close all sixteen review probes and recover
+the two ready cases the shared request gate rejected, without changing the
+shared `has_request_signal`, the three earlier routes or default routing. The
+only factor under test is the positive-boundary route: one code change, one
+newly authored independent verification set, no model calls, zero tokens.
+
+The vetoes are appended after the eighteen existing positive-frame guards and
+run only after positive evidence would admit the request, so texts that already
+abstain keep their original reason. `не требуется` is treated as a scoped
+negative need (cancellation) because the new `требу\w*` request evidence would
+otherwise admit it. Self-evaluation of the review ledger is not the verification
+source: it becomes a regression ledger only after the development change is
+verified on independently authored wording.
+
+Verification set: `lab/intent_lexical_positive_family_veto_dev_cases.py`, 26
+coordinator-authored cases (6 ready, 16 family probes two per new family, 4
+regression controls for cancellation, product, decimal version and constraint).
+Two exact-text collisions with stored modules (`lexfv_21` demonstration data,
+`lexfv_25` decimal version) were replaced with independent wording before
+freezing. The first run then showed that `lexfv_20` used the word `без`, which
+the literal route already blocks as `constraint` before the positive boundary;
+it was repaired to offline-mode wording after that run and the set was refrozen
+once. Final case hash
+`aa242f4563a6374a5f9b6ce4a5c89b0be19d8e11f02aa94c34bedbeb792a0e17`; final texts
+are unique and disjoint from every stored `lab/intent_*case*.py` module. No
+accepted ready frame or family probe wording was changed after the refreeze.
+
+Acceptance for this development verification: 6/6 ready cases return
+`instruction_ready`; 16/16 family probes return `needs_information` with their
+declared family reason; 4/4 regression controls return their declared reason;
+zero false `instruction_ready`; all stored lexical probes still abstain; the
+existing gated development contracts keep status and reason; the stored
+ready-over-abstain list does not grow; invalid inputs raise `ValueError`; the
+full unittest harness passes; calls and tokens are zero. This is development
+verification, not a heldout evaluation and not promotion. A later promotion
+claim needs a newly authored independent heldout. Consecutive candidate
+failures remain0; ACTIVE.
+
+## Second-family vetoes development result - 2026-12-10 22:44 UTC
+
+Development-only, deterministic, no model calls, 0 tokens.
+`route_lexical_positive` now appends eight narrow family vetoes after the
+eighteen existing positive-frame guards: onboarding, quota, localization,
+accessibility, telemetry, integration_endpoint, offline_mode, simulation. It
+also accepts scoped request evidence (`требу\w*`, `подскаж\w*`) for the request
+gate step only and treats `не требуется` as a scoped negative need
+(cancellation). `route_lexical`, `route_lexical_gated`, `route_lexical_guarded`,
+the shared `has_request_signal`, the structural guards and default routing are
+byte-identical; the route diff is additive except the two-line request-gate
+condition and the negation pattern.
+
+Two development failures were observed and fixed during this stage, recorded
+as-is:
+- The first run of the new set failed 1/26: `lexfv_20` used `без доступа к
+  сети`, which the literal route already blocks as `constraint` before the
+  positive boundary. The probe wording was repaired to offline-mode phrasing,
+  the set was refrozen once (final hash
+  `aa242f4563a6374a5f9b6ce4a5c89b0be19d8e11f02aa94c34bedbeb792a0e17`), and the
+  rerun passed.
+- The first full-harness run failed one stored regression expectation:
+  `lexadv_01` (`Как включить экспорт в ExampleApp 1 через раздел интеграций?`)
+  over-abstained `integration_endpoint` because the first guard vetoed any
+  `интеграци\w*`. The guard was narrowed to external endpoint targets
+  (webhook/api/endpoint, external or third-party systems, URL), keeping a plain
+  UI section named `раздел интеграций` a valid location answer. After the fix
+  the whole harness passed.
+
+Verified on the refrozen 26-case development set: 26/26 boundary statuses. All
+6/6 ready cases stayed `instruction_ready`; all 20/20 must-abstain cases
+returned `needs_information` with their declared reason (2 each onboarding,
+quota, localization, accessibility, telemetry, integration_endpoint,
+offline_mode, simulation; plus cancellation, product, version, constraint).
+Zero false `instruction_ready`, no exceptions, 4/4 invalid inputs raised
+`ValueError`, and 15/15 stored gated probe reasons were preserved. Calls and
+tokens were zero. Route source sha256
+`842fb7f378e99b61352e2a4527b9c5a51460b0d3ad04e2d953674f75efc1a380`.
+
+Regression: all stored lexical probes abstain with zero false ready; the stored
+ready expectations still have exactly the same 13 over-abstentions as before
+this stage (no new recall loss). The frozen second 32-case promotion suite now
+runs 32/32 as a regression ledger: all six ready cases stay ready (including
+`lexpfp_04` and `lexpfp_06`, recovered by the scoped request evidence), all ten
+regression controls keep their declared reason, and all sixteen former
+false-ready probes abstain under the new family reasons. Its historical 14/32
+denial stands and `tests/test_intent_positive_family_promotion_review.py` now
+asserts regression-only expectations. The earlier 32-case adversarial ledger
+runs 32/32 and the 39-case eight-family heldout stays 39/39.
+
+Focused tests passed 13/13; the full harness passed 452 tests with 3 skips and
+exit code 0. Nothing was promoted; the route stays experimental and unwired and
+default routing is unchanged. Next bounded stage: author a fresh independent
+heldout across the four accepted positive frames and these eight families with
+new must-abstain wording, predeclare one deterministic evaluation of the
+unchanged `route_lexical_positive` (>=90% statuses, all ready kept, zero false
+ready, declared reasons, 0 calls/0 tokens), then a separate promotion decision.
+This 26-case development set is now regression-only. Consecutive candidate
+failures remain0; ACTIVE.
