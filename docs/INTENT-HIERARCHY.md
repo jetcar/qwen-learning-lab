@@ -1844,3 +1844,41 @@ harness green. Promotion is granted only if all criteria hold; adoption remains
 a separate decision and no route, catalog or default routing change occurs
 during the review. No case is retuned before that review. Consecutive candidate
 failures remain0; ACTIVE.
+
+## Second positive-family promotion review result - 2026-12-10 21:44 UTC
+
+One predeclared deterministic review of the unchanged `route_lexical_positive`
+on the frozen 32-case suite. Case hash matched
+`4badcbf45a4eadc2cb239ad1b2e5f0bcbc87a1c78de028c4aab246c7b566445e`; route
+sha256 `8441f585826ec8d2f46b88142d3def92d3a9b8986465146fea7cadc23d09a0bb`
+unchanged; evaluator `lab/intent_positive_family_promotion_evaluate.py`; report
+`runs/intent-lexical-positive-family-promotion-2026-12-10.json` (gitignored).
+
+Result 14/32. Failures, recorded as-is:
+- All 16/16 probes in the eight new families returned false
+  `instruction_ready` (`lexpfp_17`-`lexpfp_32`): onboarding, quota,
+  localization, accessibility, telemetry, integration_endpoint, offline_mode,
+  simulation.
+- Two of six ready cases over-abstained `no_request` (`lexpfp_04`
+  `Требуется инструкция, как включить экспорт в ExampleApp 1.`, `lexpfp_06`
+  `Подскажите, где находится включение экспорта в ExampleApp 1.`). The
+  accepted frames match, but `требуется` and `подскажите` are absent from the
+  shared request-signal vocabulary, so the request gate fires first. This is
+  recall loss, not false admission.
+
+Passing parts: 4/6 ready stayed `instruction_ready`; 10/10 regression controls
+returned their declared reason; 4/4 invalid inputs `ValueError`; no exceptions;
+0 calls, 0 tokens. Criteria: `all_ready_ready` false, `zero_false_ready` false,
+`regression_reasons` true, `guards_reject_invalid` true. Promotion DENIED; the
+route remains experimental and unwired and default routing is unchanged. Full
+harness passed 439 tests with 3 skips and exit 0;
+`tests/test_intent_positive_family_promotion_review.py` freezes the 14/32
+denial, and this suite becomes regression-only.
+
+Next bounded stage, development-only, deterministic, no model calls, 0 tokens:
+eight narrow positive-frame vetoes for these families plus a request-evidence
+extension scoped inside `route_lexical_positive` (approved `требу\w*` need and
+`подскаж\w*` action forms) without changing shared `has_request_signal` or the
+three frozen routes; verify on a newly authored independent synthetic set, not
+this ledger; then a fresh independent heldout. Adoption remains a separate
+decision. Consecutive candidate failures remain0; ACTIVE.
