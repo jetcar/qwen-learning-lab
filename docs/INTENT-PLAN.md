@@ -1452,7 +1452,7 @@ false-ready, confirming that the positive-admission rule is a finite frame
 enumeration rather than a general fail-closed rule. The 42/42 heldout and the
 earlier heldouts cover only the classes they contained. Default routing remains
 unchanged; the route stays experimental and unwired. Raw report:
-`runs/intent-lexical-positive-adversarial-2026-12-08.json` (gitignored). Full
+`runs/intent-lexical-positive-adversarial-2026-12-10.json` (gitignored). Full
 harness passed 409 tests with 3 skips, exit code 0;
 `tests/test_intent_positive_adversarial_review.py` freezes the observed 16/32
 denial as a regression record.

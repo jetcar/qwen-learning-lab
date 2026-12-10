@@ -1661,7 +1661,7 @@ existing guards. This is the fifth adversarial suite in a row with false-ready
 new classes, so the positive-admission boundary remains a finite frame
 enumeration; the 42/42 heldout covers only its contained classes. The route
 stays experimental and unwired and default routing is unchanged. Report:
-`runs/intent-lexical-positive-adversarial-2026-12-08.json` (gitignored). Full
+`runs/intent-lexical-positive-adversarial-2026-12-10.json` (gitignored). Full
 harness: 409 tests, 3 skips, exit 0. The new
 `tests/test_intent_positive_adversarial_review.py` freezes the 16/32 denial as a
 ledger.
