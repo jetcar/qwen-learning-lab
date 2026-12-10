@@ -1639,3 +1639,35 @@ ledger. Promotion and adoption remain separate. Consecutive candidate failures
 remain0; ACTIVE.
 
 This stage ran no evaluation; the route was not executed on the suite.
+
+## Positive-evidence adversarial promotion result — 2026-12-08 20:41 UTC
+
+One deterministic review run of the unchanged `route_lexical_positive` on the
+frozen 32-case suite matched the predeclaration hash
+`90810c8dd9219f85f15d3c5c63d66a398b2d87f0151d096863dfe6facc5e2391`; the route
+source stayed byte-identical (sha256
+`aa9687162810638016de65649c42f08c614762b735fdc8db724261167368f7ee`) and no route
+code changed. Result: 16/32 statuses. 6/6 ready cases stayed `instruction_ready`;
+10/10 regression controls returned their declared reason; 4/4 invalid inputs
+raised `ValueError`; no exceptions, 0 calls, 0 tokens. All 16/16 probes returned
+false `instruction_ready`, so **promotion is denied**.
+
+False-ready families, two cases each: scheduled recurrence (`lexadv_17`, `18`),
+approval workflow (`19`, `20`), event trigger (`21`, `22`), delivery channel
+(`23`, `24`), export data scope (`25`, `26`), notification (`27`, `28`),
+retention (`29`, `30`), and custom template/branding (`31`, `32`). Each embeds an
+accepted positive frame plus literal catalog spans, and none is closed by the
+existing guards. This is the fifth adversarial suite in a row with false-ready
+new classes, so the positive-admission boundary remains a finite frame
+enumeration; the 42/42 heldout covers only its contained classes. The route
+stays experimental and unwired and default routing is unchanged. Report:
+`runs/intent-lexical-positive-adversarial-2026-12-08.json` (gitignored). Full
+harness: 409 tests, 3 skips, exit 0. The new
+`tests/test_intent_positive_adversarial_review.py` freezes the 16/32 denial as a
+ledger.
+
+Next: development-only guards for these eight families, verified on a newly
+authored independent synthetic set (no model calls, 0 tokens), then a fresh
+independent heldout before any later claim. This suite becomes regression-only.
+Promotion and adoption remain separate. Consecutive candidate failures remain0;
+ACTIVE.

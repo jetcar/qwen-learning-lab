@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Current stage: docs/INTENT-HIERARCHY.md. `route_lexical_positive` had promotion denied at 22/32 on a 32-case adversarial suite; the ten false-ready families were then closed by development-only positive-frame guards, verified 26/26 on a new 26-case set (6/6 ready, 20/20 declared reasons) with zero false ready and the historical suite now a clean 32/32 regression ledger. The route remains experimental and unwired; full harness 392 tests/3 skips. Next bounded stage is a fresh independent heldout with one predeclared deterministic evaluation. Consecutive candidate failures0; hourly continuation ACTIVE.
+Current stage: docs/INTENT-HIERARCHY.md. `route_lexical_positive` passed a fresh 42/42 positive-frame heldout, but a newly authored 32-case adversarial promotion review was denied at 16/32: 6/6 ready cases and 10/10 regression controls passed, while all 16 probes in eight new semantic families (scheduled recurrence, approval, trigger, delivery, data scope, notification, retention, template) returned false `instruction_ready`. The route remains experimental and unwired; full harness 409 tests/3 skips. Next bounded stage is development-only guards for those eight families, verified on a newly authored independent set. Consecutive candidate failures0; hourly continuation ACTIVE.
 
 ## Связь с прежними экспериментами
 
@@ -1426,3 +1426,41 @@ failures remain0; ACTIVE.
 This stage made no model calls and ran no evaluation; the route was not executed
 on the frozen suite. Verified for this stage: 8/8 integrity tests, all texts
 disjoint, route source unchanged.
+
+## Positive-evidence adversarial promotion result — 2026-12-08 20:41 UTC
+
+One deterministic review run of the unchanged `route_lexical_positive` was made
+on the frozen 32-case suite; the case hash matched the predeclaration
+`90810c8dd9219f85f15d3c5c63d66a398b2d87f0151d096863dfe6facc5e2391`, the route
+source stayed byte-identical (sha256
+`aa9687162810638016de65649c42f08c614762b735fdc8db724261167368f7ee`), and no route
+code was changed. Result: 16/32 statuses. All 6/6 ready cases stayed
+`instruction_ready`; all 10/10 regression controls abstained with their declared
+reason; 4/4 invalid inputs raised `ValueError`; there were no exceptions,
+0 model calls, and 0 tokens. However, all 16/16 probes returned false
+`instruction_ready`, so the zero-false-ready criterion failed and **promotion is
+denied**.
+
+Every new family was false-ready, two cases each: scheduled recurrence
+(`lexadv_17`, `18`), approval workflow (`19`, `20`), event trigger (`21`, `22`),
+delivery channel (`23`, `24`), export data scope (`25`, `26`), notification
+(`27`, `28`), retention (`29`, `30`), and custom template/branding (`31`, `32`).
+Each embeds an accepted need/how-to frame plus literal ExampleApp/version/export
+spans, and none is closed by the existing structural or positive-frame guards.
+This is the fifth adversarial suite in a row whose new semantic classes are
+false-ready, confirming that the positive-admission rule is a finite frame
+enumeration rather than a general fail-closed rule. The 42/42 heldout and the
+earlier heldouts cover only the classes they contained. Default routing remains
+unchanged; the route stays experimental and unwired. Raw report:
+`runs/intent-lexical-positive-adversarial-2026-12-08.json` (gitignored). Full
+harness passed 409 tests with 3 skips, exit code 0;
+`tests/test_intent_positive_adversarial_review.py` freezes the observed 16/32
+denial as a regression record.
+
+Next bounded stage (development only, no model calls): add narrow deterministic
+vetoes for these eight families inside `route_lexical_positive`, verify on a
+newly authored independent synthetic set rather than retuning this frozen suite,
+then require a fresh independent heldout before any later claim. This suite
+becomes a regression ledger; promotion and adoption remain separate decisions.
+Consecutive candidate failures remain0 (this review is not a heldout candidate
+failure); ACTIVE.
