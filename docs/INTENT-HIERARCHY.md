@@ -1752,3 +1752,35 @@ unchanged `route_lexical_positive` (>=90% statuses, all ready kept, zero false
 ready, declared reasons, 0 calls/0 tokens), then a separate promotion decision.
 This 26-case set is now regression-only. Consecutive candidate failures remain0;
 ACTIVE.
+
+## Eight-family heldout frozen and one evaluation predeclared — 2026-12-10 19:39 UTC
+
+Development-only, deterministic, no model calls, 0 tokens, route NOT executed on
+the new set. Hypothesis: the unchanged `route_lexical_positive` with the eight
+family vetoes added on 2026-12-10 18:41 UTC generalizes beyond their development
+wording — the four accepted positive frames stay `instruction_ready`, and new
+wording in schedule_time, approval, trigger, delivery, data_scope, notification,
+retention and template abstains with the declared family reason, as do fresh
+cancellation, no_request, product, version, operation_synonym, constraint,
+ambiguity, execution, yes_no, state_fact, explanation, data_request and
+no_positive_evidence texts.
+
+The coordinator authored and froze `lab/intent_family_heldout_cases.py`: 39
+cases (8 ready, two surface variants per accepted frame; 16 family probes, two
+per family; 15 other must-abstain probes). Five exact-text collisions with
+stored modules (`lexfamh_06`, `28`, `29`, `31`, `33`) were replaced with
+independent wording before freezing. Final case hash
+`1f56d70e70175b1421225690201f307425f38da6a13765cc79ec7c5d26bda1dc`; the final
+texts are disjoint from every other stored `lab/intent_*case*.py` module. The
+filename omits `lexical` so stored-lexical development globs do not consume the
+set. `tests/test_intent_family_heldout_cases.py` checks structure, labels,
+reason coverage, frozen hash and disjointness only; it never executes the route.
+
+Predeclared acceptance for one deterministic evaluation of the unchanged
+`route_lexical_positive` on this frozen set: at least 36/39 boundary statuses;
+8/8 ready cases return `instruction_ready`; zero false `instruction_ready`; all
+31 probes return `needs_information` with their declared reason; 4/4 invalid
+inputs raise `ValueError`; full unittest harness green; 0 calls and 0 tokens. The
+route is not executed on this set and no case is retuned before that evaluation.
+Nothing is promoted or wired; adoption remains a separate decision.
+Consecutive candidate failures remain0; ACTIVE.
