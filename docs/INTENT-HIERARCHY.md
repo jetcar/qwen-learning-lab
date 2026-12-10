@@ -1812,3 +1812,35 @@ unchanged. Next: separate explicit promotion decision on a newly authored
 independent adversarial suite absent from all ledgers, deterministic, no model
 calls, 0 tokens; adoption separate. Consecutive candidate failures remain0;
 ACTIVE.
+
+## Second positive-family promotion suite frozen and review predeclared - 2026-12-10 21:39 UTC
+
+Development-only, deterministic, no model calls, 0 tokens, route NOT executed on
+the new suite. Hypothesis: the unchanged `route_lexical_positive` (route sha256
+`8441f585826ec8d2f46b88142d3def92d3a9b8986465146fea7cadc23d09a0bb`) generalizes
+to promotion on an independent adversarial suite whose probes cover eight
+semantic families absent from every stored ledger - onboarding, export quota,
+localization, accessibility, usage telemetry, external integration endpoint,
+offline mode and simulation data - while the four accepted positive frames stay
+`instruction_ready` and ten regression controls keep their declared reasons.
+
+The coordinator authored and froze `lab/intent_positive_family_promotion_cases.py`:
+32 cases (6 ready, 10 regression controls, 16 probes, two per new family). One
+exact-text collision with a stored module (`lexpfp_07`, cancellation) was
+replaced with independent wording before freezing. Final case hash
+`4badcbf45a4eadc2cb239ad1b2e5f0bcbc87a1c78de028c4aab246c7b566445e`; the final
+texts are disjoint from every stored `lab/intent_*case*.py` module. The filename
+omits `lexical` so stored-lexical development globs do not consume the suite.
+`tests/test_intent_positive_family_promotion_cases.py` checks structure, labels,
+reason coverage, frozen hash and disjointness only; it never executes the route
+on the suite. Integrity tests passed 7/7.
+
+Predeclared acceptance for one deterministic review of the unchanged
+`route_lexical_positive` on this frozen suite: 6/6 ready cases return
+`instruction_ready`; zero false `instruction_ready` among the 26 must-abstain
+cases; 10/10 regression controls return their declared reason; 4/4 invalid
+inputs raise `ValueError`; no exceptions; 0 calls and 0 tokens; full unittest
+harness green. Promotion is granted only if all criteria hold; adoption remains
+a separate decision and no route, catalog or default routing change occurs
+during the review. No case is retuned before that review. Consecutive candidate
+failures remain0; ACTIVE.
