@@ -228,6 +228,53 @@ _DEPENDENCY = re.compile(
     re.I,
 )
 
+# Additional positive-frame vetoes from the 2026-12-10 promotion review. These
+# eight families embed an accepted positive frame while asking for a schedule,
+# approval, trigger, delivery, data scope, notification, retention or template
+# decision. They are appended after the ten earlier guards so every text that
+# already abstained keeps its original reason, and they run only after positive
+# evidence would admit the request.
+_SCHEDULE_TIME = re.compile(
+    r"\bкажд\w*\s+(?:утр\w*|день|дня|недел\w*|месяц\w*|смен\w*|выходн\w*|"
+    r"понедельник\w*|вторник\w*|сред\w*|четверг\w*|пятниц\w*|суббот\w*|"
+    r"воскресень\w*)"
+    r"|\bпо\s+(?:понедельникам|вторникам|средам|четвергам|пятницам|субботам|"
+    r"воскресеньям|будням|выходным)\b"
+    r"|\b(?:ежедневно|еженедельно|ежемесячно|ежеквартально|ежечасно)\b"
+    r"|\bраз\s+в\s+(?:час|день|неделю|месяц|год)\b"
+    r"|\bпо\s+расписанию\b",
+    re.I,
+)
+_APPROVAL = re.compile(r"\b(?:соглас\w*|утверд\w*|одобр\w*)", re.I)
+_TRIGGER = re.compile(
+    r"\bпри\s+(?:появлени|создани|закрыти|завершени|наступлени|получени|"
+    r"отправк|регистраци)\w*"
+    r"|\bпосле\s+(?:закрыти|появлени|создани|завершени|окончани|отправк|"
+    r"получени|регистраци)\w*"
+    r"|\bкак\s+только\b|\bпри\s+каждом\b",
+    re.I,
+)
+_DELIVERY = re.compile(
+    r"\bотправк\w*|\bдоставк\w*|\bна\s+почт\w*|\bв\s+хранилищ\w*"
+    r"|\bв\s+облак\w*|\bполучател\w*",
+    re.I,
+)
+_DATA_SCOPE = re.compile(
+    r"\bс\s+(?:полями|набором\s+полей|выбранными\s+полями)\b"
+    r"|\bнабор\w*\s+полей\b|\bвыбранн\w*\s+пол\w*|\bтолько\s+пол\w*"
+    r"|\bполя\s+клиент\w*|\bвключить\s+в\s+экспорт\b|\bсостав\s+экспорт\w*",
+    re.I,
+)
+_NOTIFICATION = re.compile(
+    r"\bуведомлени\w*|\bоповещени\w*|\bнапомн\w*|\bписьм\w*\s+о\b", re.I)
+_RETENTION = re.compile(
+    r"\bхранени\w*|\bхранить\b|\bархив\w*|\bархивир\w*", re.I)
+_TEMPLATE = re.compile(
+    r"\bшаблон\w*|\bлоготип\w*|\bбренд\w*"
+    r"|\bфирменн\w*\s+(?:стил|оформлени|логотип)\w*|\bпо\s+образцу\b",
+    re.I,
+)
+
 POSITIVE_FRAME_GUARDS = (
     (_POLICY_TIMING, "policy_timing"),
     (_FREQUENCY, "frequency"),
@@ -239,6 +286,14 @@ POSITIVE_FRAME_GUARDS = (
     (_AUDIT, "audit"),
     (_ELIGIBILITY, "eligibility"),
     (_DEPENDENCY, "dependency"),
+    (_SCHEDULE_TIME, "schedule_time"),
+    (_APPROVAL, "approval"),
+    (_TRIGGER, "trigger"),
+    (_DELIVERY, "delivery"),
+    (_DATA_SCOPE, "data_scope"),
+    (_NOTIFICATION, "notification"),
+    (_RETENTION, "retention"),
+    (_TEMPLATE, "template"),
 )
 
 # The literal route's negation cue covers `не нужна/нужно/нужны` via `не нужн`

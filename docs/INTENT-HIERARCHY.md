@@ -1671,3 +1671,84 @@ authored independent synthetic set (no model calls, 0 tokens), then a fresh
 independent heldout before any later claim. This suite becomes regression-only.
 Promotion and adoption remain separate. Consecutive candidate failures remain0;
 ACTIVE.
+
+## Positive-adversarial family guards development predeclaration — 2026-12-10 18:39 UTC
+
+Hypothesis: the eight 2026-12-10 promotion false-ready families — scheduled
+recurrence, approval workflow, event trigger, delivery channel, export data
+scope, notification, retention, and custom template/branding — are narrow
+semantic frames that embed an accepted positive frame while asking for something
+other than the export-enable recipe. Deterministic vetoes inside
+`route_lexical_positive`, appended after the existing ten positive-frame guards
+and executed only after positive evidence would admit the request, should make
+these probes abstain with a declared family reason on new wording while all six
+accepted ready frames stay `instruction_ready`. Only `route_lexical_positive`
+changes; the three earlier routes, request gate, structural guards, default
+routing and weights are unchanged. No model calls, zero tokens.
+
+Verification set: a newly authored 26-case set
+(`lab/intent_lexical_positive_adversarial_dev_cases.py`): 6 ready variants and 20
+must-abstain cases (two per repaired family plus four regression controls for
+cancellation, product, constraint and data request), each family probe embedding
+an accepted positive frame and literal catalog spans. Texts must be disjoint from
+every stored `lab/intent_*case*.py` module; the frozen 32-case adversarial denial
+ledger is regression-only and not retuned. The route is not executed on the new
+set before the predeclaration is recorded.
+
+Acceptance: 6/6 ready stay ready; 20/20 probes abstain with declared reason; zero
+false ready; all stored lexical probes stay abstaining; existing gated contracts
+preserve status and reason; invalid inputs raise `ValueError`; full harness green;
+0 calls/0 tokens. Development only: nothing is promoted or wired, and a later
+claim needs a fresh independent heldout. The 32-case denial ledger becomes a clean
+regression ledger only through this verified change; its historical 16/32 denial
+stays in the record. Consecutive candidate failures remain0; ACTIVE.
+
+## Positive-adversarial family guards development result — 2026-12-10 18:41 UTC
+
+Development-only, deterministic, no model calls, 0 tokens.
+`route_lexical_positive` now appends eight narrow family vetoes after the ten
+existing positive-frame guards: `schedule_time`, `approval`, `trigger`,
+`delivery`, `data_scope`, `notification`, `retention`, `template`. They run only
+after positive evidence would admit the request, so texts that already abstained
+keep their original reason. `route_lexical`, `route_lexical_gated`,
+`route_lexical_guarded`, the request gate, the structural guards and default
+routing are byte-identical; the route-file diff is pure insertion.
+
+The coordinator authored `lab/intent_lexical_positive_adversarial_dev_cases.py`
+(26 cases: 6 ready, 16 family probes two per family, 4 regression controls for
+cancellation, product, constraint and data request). One exact-text collision
+with the frozen 32-case adversarial ledger was replaced with independent wording
+before freezing. Final case hash
+`843c094dd4d60d3cfdce94e98e46401f09a9011338d73612e6080a40d9e74c40`; integrity
+tests that do not execute the route passed 6/6 and the final texts are disjoint
+from every stored `lab/intent_*case*.py` module.
+
+One deterministic run on the frozen set: 26/26 boundary statuses. All 6/6 ready
+cases kept `instruction_ready`; all 20/20 must-abstain cases returned
+`needs_information` with their declared reason (2 each schedule_time, approval,
+trigger, delivery, data_scope, notification, retention, template; plus
+cancellation, product, constraint, data_request). Zero false
+`instruction_ready`, no exceptions, 4/4 invalid inputs raised `ValueError`, and
+15/15 stored gated probe reasons were preserved. Calls and tokens were zero.
+Route source sha256 `8441f585826ec8d2f46b88142d3def92d3a9b8986465146fea7cadc23d09a0bb`
+(the previous value covered the pre-guard source; the diff is additive only).
+
+Stored-lexical regression: 346 must-abstain probes produced zero false ready;
+97 ready expectations remain, 13 still over-abstain with the same IDs as before
+this stage (no new recall loss). The frozen 32-case adversarial suite now runs
+32/32 as a clean regression ledger: all six ready cases stay ready, all ten
+regression controls keep their declared reason, and the sixteen former
+false-ready probes abstain under the new family reasons. Its historical 16/32
+denial remains recorded above, and
+`tests/test_intent_positive_adversarial_review.py` now asserts regression-only
+expectations rather than a promotion claim.
+
+Focused tests passed 13/13; the full harness passed 422 tests with 3 skips and
+exit code 0. Nothing was promoted; the route stays experimental and unwired and
+default routing is unchanged. Next bounded stage: author a fresh independent
+heldout across the four accepted positive frames and these eight families with
+new must-abstain wording, predeclare one deterministic evaluation of the
+unchanged `route_lexical_positive` (>=90% statuses, all ready kept, zero false
+ready, declared reasons, 0 calls/0 tokens), then a separate promotion decision.
+This 26-case set is now regression-only. Consecutive candidate failures remain0;
+ACTIVE.
