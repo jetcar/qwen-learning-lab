@@ -1784,3 +1784,31 @@ inputs raise `ValueError`; full unittest harness green; 0 calls and 0 tokens. Th
 route is not executed on this set and no case is retuned before that evaluation.
 Nothing is promoted or wired; adoption remains a separate decision.
 Consecutive candidate failures remain0; ACTIVE.
+
+## Eight-family heldout evaluation result — 2026-12-10 20:38 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` on the
+frozen 39-case family heldout, using the new one-shot evaluator
+`lab/intent_family_heldout_evaluate.py`. Report
+`runs/intent-lexical-family-heldout-2026-12-10.json` (gitignored). No route code
+change: route sha256
+`8441f585826ec8d2f46b88142d3def92d3a9b8986465146fea7cadc23d09a0bb`, the
+post-family-guard value from 2026-12-10 18:41 UTC. Case hash matched
+`1f56d70e70175b1421225690201f307425f38da6a13765cc79ec7c5d26bda1dc`.
+
+Verified numbers: 39/39 boundary statuses. 8/8 ready cases stayed
+`instruction_ready`; 31/31 probes returned `needs_information` with their declared
+reason (schedule_time, approval, trigger, delivery, data_scope, notification,
+retention, template two each; cancellation x2, no_request, product, unknown
+version, decimal version, operation_synonym, constraint, ambiguity, execution,
+yes_no, state_fact, explanation, data_request, no_positive_evidence). Zero false
+`instruction_ready`; no exceptions; 4/4 invalid inputs `ValueError`; 0 calls,
+0 tokens. All five predeclared criteria passed first run. No acceptance failure
+to report; the set is regression-only and was not retuned during evaluation.
+
+Full harness 429 tests/3 skips exit0. This is confirmation of the declared frames
+on one fresh independent set, not promotion: route experimental/unwired, default
+unchanged. Next: separate explicit promotion decision on a newly authored
+independent adversarial suite absent from all ledgers, deterministic, no model
+calls, 0 tokens; adoption separate. Consecutive candidate failures remain0;
+ACTIVE.

@@ -1585,3 +1585,33 @@ inputs raise `ValueError`; full unittest harness green; 0 calls and 0 tokens. Th
 route is not executed on this set and no case is retuned before that evaluation.
 Nothing is promoted or wired; adoption remains a separate decision.
 Consecutive candidate failures remain0; ACTIVE.
+
+## Eight-family heldout evaluation result — 2026-12-10 20:38 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` on the
+frozen 39-case family heldout. The route source was not modified:
+sha256 `8441f585826ec8d2f46b88142d3def92d3a9b8986465146fea7cadc23d09a0bb`,
+matching the post-family-guard value recorded on 2026-12-10 18:41 UTC. The case hash
+matched the frozen predeclaration
+`1f56d70e70175b1421225690201f307425f38da6a13765cc79ec7c5d26bda1dc`. The new
+one-shot evaluator is `lab/intent_family_heldout_evaluate.py`; its report is
+`runs/intent-lexical-family-heldout-2026-12-10.json` (gitignored).
+
+Result: 39/39 boundary statuses. All 8/8 ready cases returned
+`instruction_ready`; all 31/31 probes returned `needs_information` with their
+declared reason (two each for schedule_time, approval, trigger, delivery,
+data_scope, notification, retention and template, plus cancellation x2,
+no_request, product, unknown version, decimal version, operation_synonym,
+constraint, ambiguity, execution, yes_no, state_fact, explanation, data_request,
+no_positive_evidence). Zero false `instruction_ready`; no exceptions; 4/4 invalid
+inputs raised `ValueError`; 0 calls, 0 tokens. All five predeclared criteria
+passed on the first run.
+
+The set was not retuned during the run and is now regression-only. This is
+confirmation of the declared frames on one fresh independent set, not promotion:
+the route remains experimental and unwired and default routing is unchanged. The
+full unittest harness passed 429 tests with 3 skips and exit code 0. Next bounded
+stage: a separate explicit promotion decision on a newly authored independent
+adversarial suite absent from all ledgers, deterministic, no model calls, 0
+tokens; adoption remains a separate decision. Consecutive candidate failures
+remain0; ACTIVE.
