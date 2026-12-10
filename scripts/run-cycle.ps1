@@ -2,7 +2,10 @@ param([switch]$DryRun)
 
 $ErrorActionPreference = 'Continue'
 $root = 'E:\repo\qwen-learning-lab'
-$oc = Join-Path $env:APPDATA 'ai.opencode.desktop\cli\2.1.2-x64\opencode-cli.exe'
+$cliRoot = Join-Path $env:APPDATA 'ai.opencode.desktop\cli'
+$oc = Get-ChildItem $cliRoot -Recurse -Filter 'opencode-cli.exe' -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1 -ExpandProperty FullName
 $logDir = Join-Path $env:LOCALAPPDATA 'qwen-agent\cycle-logs'
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null
 $stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')
