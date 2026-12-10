@@ -1987,3 +1987,71 @@ unchanged `route_lexical_positive` (>=90% statuses, all ready kept, zero false
 ready, declared reasons, 0 calls/0 tokens), then a separate promotion decision.
 This 26-case development set is now regression-only. Consecutive candidate
 failures remain0; ACTIVE.
+
+## Second-family heldout predeclaration - 2026-12-10 23:39 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` (route sha256
+`842fb7f378e99b61352e2a4527b9c5a51460b0d3ad04e2d953674f75efc1a380`) generalizes
+to a fresh independent heldout written with new wording — the four accepted
+positive frames (how-to, need, imperative, location) stay `instruction_ready`,
+while onboarding, quota, localization, accessibility, telemetry,
+integration-endpoint, offline-mode and simulation probes abstain to
+`needs_information` with their declared family reason, and the other
+must-abstain classes keep their declared reason. The factor under test is the
+input suite only: no route, catalog or default-routing change occurs during the
+run, and no model calls are made (0 calls, 0 tokens).
+
+Set: `lab/intent_family2_heldout_cases.py`, 39 coordinator-authored cases frozen
+before the first route run on them (hash
+`5bece6f1968234a016e0d2c8839c8056613af77647bd3b38b1987259b87ab7dc`; sha256 over
+canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`): 8 ready
+(two surface variants per accepted frame) and 31 must-abstain probes (two each
+for the eight families, plus cancellation x2, no_request, product, unknown and
+decimal version, operation_synonym, constraint, ambiguity, execution, yes_no,
+state_fact, explanation, data_request, no_positive_evidence). Seven exact-text
+collisions with stored modules were replaced with independent wording before
+freezing: five on the first integrity pass (`lexgp_07`, `lexpp_13`, `lexadv_12`,
+`lexpfp_11`, `lexpfp_27`) and two more on recheck (`lexfamh_25` and a second
+`lexpfp_27` wording). The final texts are disjoint from every stored
+`lab/intent_*case*.py` module. The filename omits `lexical` so stored-lexical development globs do not
+consume the set. `tests/test_intent_family2_heldout_cases.py` checks structure,
+labels, reason coverage, frozen hash and disjointness only; it never executes the
+route on the suite. Integrity tests passed 6/6 before the run.
+
+Predeclared acceptance for one deterministic evaluation on this frozen set:
+>=36/39 boundary statuses (>=92.3%), 8/8 ready cases return `instruction_ready`,
+zero false `instruction_ready` among the 31 must-abstain cases, 31/31 probes
+return their declared reason, 4/4 invalid inputs raise `ValueError`, no
+exceptions, 0 calls and 0 tokens, and the full unittest harness passes. If any
+criterion fails, the route is not promoted for this set and the observed errors
+are recorded without retuning; a new verification set would then be required
+for any later claim. Promotion and adoption remain separate decisions.
+Consecutive candidate failures remain0; ACTIVE.
+
+## Second-family heldout result - 2026-12-10 23:40 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` was run
+on the frozen 39-case second-family heldout. The case hash matched the
+predeclaration
+`5bece6f1968234a016e0d2c8839c8056613af77647bd3b38b1987259b87ab7dc`; route
+sha256 `842fb7f378e99b61352e2a4527b9c5a51460b0d3ad04e2d953674f75efc1a380`
+was unchanged during the run. Result: 39/39 boundary statuses. All 8/8 ready
+cases stayed `instruction_ready`; all 31/31 must-abstain cases returned
+`needs_information` with their declared reason (2 each onboarding, quota,
+localization, accessibility, telemetry, integration_endpoint, offline_mode,
+simulation; plus cancellation x2, no_request, product, unknown and decimal
+version, operation_synonym, constraint, ambiguity, execution, yes_no,
+state_fact, explanation, data_request, no_positive_evidence). Zero false
+`instruction_ready`, no exceptions, 4/4 invalid inputs raised `ValueError`,
+0 model calls, 0 tokens. All five predeclared criteria passed on the first run.
+
+This is one fresh independent confirmation of the declared frames and families,
+not promotion: default routing is unchanged, the route stays experimental and
+unwired, and the set is now regression-only. Raw report:
+`runs/intent-lexical-family2-heldout-2026-12-10.json` (gitignored). The full
+unittest harness passed 458 tests with 3 skips and exit code 0.
+
+Next bounded stage: a separate explicit promotion decision on a newly authored
+independent adversarial suite absent from every ledger, deterministic, no model
+calls, 0 tokens; adoption remains a separate decision. Consecutive candidate
+failures remain0; ACTIVE.
