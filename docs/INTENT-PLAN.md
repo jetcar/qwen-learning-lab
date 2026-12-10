@@ -1380,7 +1380,7 @@ adversarial suite with structural classes absent from this set and every earlier
 ledger, deterministic with no model calls and 0 tokens; promotion and adoption
 remain separate decisions. Consecutive candidate failures remain0; ACTIVE.
 
-## Positive-evidence adversarial promotion predeclaration — 2026-12-08 20:38 UTC
+## Positive-evidence adversarial promotion predeclaration — 2026-12-10 17:55 UTC
 
 Hypothesis: the unchanged `route_lexical_positive` keeps its two-outcome safety
 contract on a newly authored adversarial suite whose probes cover semantic
@@ -1427,7 +1427,7 @@ This stage made no model calls and ran no evaluation; the route was not executed
 on the frozen suite. Verified for this stage: 8/8 integrity tests, all texts
 disjoint, route source unchanged.
 
-## Positive-evidence adversarial promotion result — 2026-12-08 20:41 UTC
+## Positive-evidence adversarial promotion result — 2026-12-10 18:00 UTC
 
 One deterministic review run of the unchanged `route_lexical_positive` was made
 on the frozen 32-case suite; the case hash matched the predeclaration
