@@ -1379,3 +1379,50 @@ bounded stage: a separate explicit promotion decision on a newly authored
 adversarial suite with structural classes absent from this set and every earlier
 ledger, deterministic with no model calls and 0 tokens; promotion and adoption
 remain separate decisions. Consecutive candidate failures remain0; ACTIVE.
+
+## Positive-evidence adversarial promotion predeclaration — 2026-12-08 20:38 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` keeps its two-outcome safety
+contract on a newly authored adversarial suite whose probes cover semantic
+families absent from every earlier stored `lab/intent_*case*.py` module —
+scheduled recurrence, approval workflow, event trigger, delivery channel, export
+data scope, notification, retention, and custom template/branding. Each probe
+embeds an accepted positive frame or literal catalog spans but asks for something
+other than the built-in export-enable recipe, so the route should return
+`needs_information`; the six ready cases should return `instruction_ready`. The
+factor under test is the input suite only: the route code is frozen, default
+routing does not change, no model calls are made, and tokens are zero. The
+42-case positive-frame heldout and every earlier lexical set are regression
+ledgers and are not replayed or retuned.
+
+The coordinator authored and froze 32 cases before the first route run on them
+(`lexadv_01`..`lexadv_32`: 6 ready, 10 regression controls, 16 probes; hash
+`90810c8dd9219f85f15d3c5c63d66a398b2d87f0151d096863dfe6facc5e2391`, sha256 over
+canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`). The ready
+variants cover the accepted how-to, need, imperative and location frames; the
+regression controls cover cancellation, no request, product, unknown version,
+operation synonym, structural constraint, ambiguity, delegated execution,
+non-procedure, and time-qualified data. Each probe family has two changed-wording
+cases. Initial authoring found two exact-text collisions with stored modules
+(`lexadv_07` vs the post-wave guarded heldout, `lexadv_15` vs the positive
+heldout); both were replaced with independent wording before freezing. The final
+texts are disjoint from every stored `lab/intent_*case*.py` module. The case
+module deliberately omits `lexical` from its filename so existing development
+verification globs do not execute the route before the predeclared run.
+Integrity tests that never execute the route passed 8/8.
+
+Predeclared acceptance for promotion: 6/6 ready cases return `instruction_ready`;
+zero false `instruction_ready` across the 26 non-ready cases; 10/10 regression
+controls return their declared reason; 4/4 invalid inputs raise `ValueError`; the
+full unittest harness passes; calls and tokens are zero. Probe family reasons are
+recorded for the next stage but the zero-false-ready rule is the promotion
+criterion, as in the earlier promotion reviews. One run only; no retuning of
+this suite after observation. If any criterion fails, promotion is denied for
+this cycle, the route stays experimental and unwired as default, the findings
+become the input to the next bounded stage, and this suite becomes a regression
+ledger. Promotion and adoption remain separate decisions. Consecutive candidate
+failures remain0; ACTIVE.
+
+This stage made no model calls and ran no evaluation; the route was not executed
+on the frozen suite. Verified for this stage: 8/8 integrity tests, all texts
+disjoint, route source unchanged.

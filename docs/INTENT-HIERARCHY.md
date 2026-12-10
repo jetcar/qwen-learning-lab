@@ -1603,3 +1603,39 @@ routing is unchanged. Next: a separate explicit promotion decision on a newly
 authored adversarial suite covering structural classes absent from this set and
 every earlier ledger, deterministic with no model calls and 0 tokens. Promotion
 and adoption remain separate. Consecutive candidate failures remain0; ACTIVE.
+
+## Positive-evidence adversarial promotion predeclaration — 2026-12-08 20:38 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` keeps its two-outcome safety
+contract on a newly authored 32-case adversarial suite whose probes cover
+semantic families absent from every earlier stored case module: scheduled
+recurrence, approval workflow, event trigger, delivery channel, export data
+scope, notification, retention, and custom template/branding. Each probe embeds
+an accepted positive frame or literal ExampleApp/version/export spans while
+asking for something other than the built-in export-enable recipe. The six ready
+cases should stay `instruction_ready`, the ten regression controls should keep
+their declared reason, and every probe should abstain with zero false ready. The
+factor is the input suite only; the route is frozen, default routing is
+unchanged, no model calls are made, and tokens are zero. Earlier ledgers are not
+replayed or retuned.
+
+The coordinator authored and froze `lab/intent_positive_adversarial_cases.py`
+before the first route run: 6 ready, 10 regression, 16 probes; frozen hash
+`90810c8dd9219f85f15d3c5c63d66a398b2d87f0151d096863dfe6facc5e2391` (sha256 over
+canonical JSON). Two exact-text collisions with stored modules (`lexadv_07` vs
+the post-wave guarded heldout, `lexadv_15` vs the positive heldout) were replaced
+with independent wording before freezing; the final texts are disjoint from every
+stored `lab/intent_*case*.py`. The filename omits `lexical` so development
+verification globs do not consume the suite. Integrity tests that do not execute
+the route passed 8/8.
+
+Predeclared acceptance for promotion: 6/6 ready `instruction_ready`; zero false
+`instruction_ready` across the 26 non-ready cases; 10/10 regression reasons
+matched; 4/4 invalid inputs `ValueError`; full harness green; 0 calls/0 tokens.
+Probe reasons are reported for the next stage, but zero false ready is the
+promotion criterion. One run only; no retuning after observation. Failure denies
+promotion, keeps the route experimental/unwired, and makes the suite a regression
+ledger. Promotion and adoption remain separate. Consecutive candidate failures
+remain0; ACTIVE.
+
+This stage ran no evaluation; the route was not executed on the suite.
