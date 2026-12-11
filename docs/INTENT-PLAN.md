@@ -2038,3 +2038,49 @@ frames and these eight families with new must-abstain wording, then one
 predeclared deterministic evaluation of the unchanged route (>=90% statuses, all
 ready kept, zero false ready, declared reasons, 0 calls/0 tokens), then a
 separate promotion decision. Consecutive candidate failures remain0; ACTIVE.
+
+## Wave-6 positive-family heldout predeclaration — 2026-12-11 06:39 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` with the eight wave-6 vetoes
+generalizes to fresh wording: the four accepted positive frames remain
+`instruction_ready`, while watermark, compression, sorting, grouping, pagination,
+barcode, numbering and rounding probes, plus fresh regression controls, abstain
+with their declared reasons. The only comparison factor is the input suite; the
+route source is frozen at sha256
+`28b64cd33fadc1e244657db9b7e40415da5e6d30f29ea372d902e5ead3fafe81`, default
+routing is unchanged, and calls/tokens are zero.
+
+The coordinator authored and froze `lab/intent_positive_wave6_cases.py`: 39
+cases (6 ready, 16 new-family probes, 17 regression controls). The canonical
+case hash is
+`8a3ce08e32267ff767f21725470b4fe917b216b0f75c48919882cb384bf61ee7`.
+Integrity passed 4/4; texts are disjoint from stored case modules. The route has
+not been executed on this set.
+
+Acceptance for one deterministic evaluation: at least 36/39 boundary statuses;
+6/6 ready cases remain `instruction_ready`; zero false `instruction_ready`;
+all 33 probes return `needs_information` with their declared reason; 4/4 invalid
+inputs raise `ValueError`; no exceptions; full unittest harness passes; 0 calls
+and 0 tokens. No retuning follows the run. Success is evidence for these
+declared frames only, not promotion; failure denies this cycle and makes the set
+a regression ledger. Adoption remains separate.
+
+## Wave-6 positive-family heldout result — 2026-12-11 06:40 UTC
+
+One deterministic evaluation of the unchanged route was run on the frozen
+39-case set. Case hash and route hash matched the predeclaration:
+`8a3ce08e32267ff767f21725470b4fe917b216b0f75c48919882cb384bf61ee7` and
+`28b64cd33fadc1e244657db9b7e40415da5e6d30f29ea372d902e5ead3fafe81`.
+Result: 39/39 boundary statuses, 6/6 ready, zero false ready, 4/4 invalid
+inputs raised `ValueError`, no exceptions, 0 calls and 0 tokens. Two declared
+reason checks failed: `lexw6h_28` returned `enumeration` instead of
+`ambiguity`, and `lexw6h_35` returned `format_schedule` instead of
+`schedule_time`. Therefore acceptance is denied for this set despite perfect
+status and safety counts; the route remains experimental and unwired, and
+default routing is unchanged. Full unittest harness: 516 tests, 3 skips,
+exit 0. Report: `runs/intent-lexical-positive-wave6-heldout-2026-12-11.json`.
+
+No tuning or rerun follows observation. The set is a regression ledger. Next
+bounded stage: author a new independent verification set for the reason-boundary
+failure before any promotion decision; adoption remains separate. Consecutive
+candidate failures: 1.

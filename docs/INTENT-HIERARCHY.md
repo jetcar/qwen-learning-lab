@@ -2376,3 +2376,43 @@ and these eight families, one predeclared deterministic evaluation of the
 unchanged route (>=90% statuses, all ready kept, zero false ready, declared
 reasons, 0 calls/0 tokens), then a separate promotion decision. Consecutive
 candidate failures remain0; ACTIVE.
+
+## Wave-6 positive-family heldout predeclaration — 2026-12-11 06:39 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` after the wave-6 veto
+development generalizes to changed wording. Six requests using the four accepted
+positive frames should remain ready; new watermark, compression, sorting,
+grouping, pagination, barcode, numbering and rounding probes should abstain with
+their declared reasons, as should fresh controls. The route source is frozen
+(`28b64cd33fadc1e244657db9b7e40415da5e6d30f29ea372d902e5ead3fafe81`), only the
+input suite changes, and there are no model calls or tokens.
+
+The coordinator froze `lab/intent_positive_wave6_cases.py` before route
+execution: 39 cases, with 6 ready, 16 new-family probes and 17 regression
+controls. Case hash:
+`8a3ce08e32267ff767f21725470b4fe917b216b0f75c48919882cb384bf61ee7`.
+Integrity tests passed 4/4; final texts are disjoint from stored case modules.
+
+Predeclared one-run acceptance: >=36/39 statuses, 6/6 ready, zero false ready,
+33/33 declared reasons, 4/4 invalid-input `ValueError`, no exceptions, full
+harness green, 0 calls/0 tokens. No retuning after observation; success does not
+promote or adopt the route.
+
+## Wave-6 positive-family heldout result — 2026-12-11 06:40 UTC
+
+One deterministic run of the unchanged `route_lexical_positive` matched the
+frozen case hash
+`8a3ce08e32267ff767f21725470b4fe917b216b0f75c48919882cb384bf61ee7` and route
+sha256 `28b64cd33fadc1e244657db9b7e40415da5e6d30f29ea372d902e5ead3fafe81`.
+Verified: 39/39 statuses, 6/6 ready, zero false ready, 4/4 invalid-input
+`ValueError`, no exceptions, 0 calls and 0 tokens. Reason acceptance failed
+for two probes: `lexw6h_28` was `enumeration` rather than declared
+`ambiguity`; `lexw6h_35` was `format_schedule` rather than declared
+`schedule_time`. The run therefore does not promote the route; it stays
+experimental/unwired and default routing is unchanged. Full harness: 516
+tests, 3 skips, exit 0. Raw report:
+`runs/intent-lexical-positive-wave6-heldout-2026-12-11.json`.
+
+The frozen set is now regression-only and was not retuned or rerun. Next:
+author a new independent verification set focused on reason-boundary coverage
+before any promotion decision. Consecutive candidate failures: 1.
