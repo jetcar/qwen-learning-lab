@@ -2246,3 +2246,28 @@ this set after observation. If a criterion fails, the route is not promoted for
 this set and the errors are recorded; a new set would then be required. Promotion
 and adoption remain separate decisions. Consecutive candidate failures remain0;
 ACTIVE.
+
+## Third-family heldout evaluation result — 2026-12-11 03:38 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` on the
+frozen 39-case third-family heldout. Case hash matched the predeclaration
+`6a8bd8acd9121f4ddf94833311f8fd4a2c149b97bde3482d7b44358254d1a37e`; route source
+sha256 `5d8730687c64efe9a651f302f0f7a3e1335168f2337a375c03cbf0fefac725e8` was
+unchanged, and the one-shot evaluator is `lab/intent_family3_heldout_evaluate.py`.
+
+Result: 39/39 boundary statuses. All 8/8 ready cases stayed `instruction_ready`;
+all 31/31 probes returned `needs_information` with their declared reason (2 each
+printing, signature, encryption, filtering, deduplication, backup, timezone,
+currency; plus cancellation x2, no_request, product, unknown and decimal version,
+operation_synonym, constraint, ambiguity, execution, yes_no, state_fact,
+explanation, data_request, no_positive_evidence). Zero false `instruction_ready`,
+no exceptions, 4/4 invalid inputs raised `ValueError`, 0 calls, 0 tokens. All five
+predeclared criteria passed on the first run. Full harness: 488 tests, 3 skips,
+exit 0. Report `runs/intent-lexical-family3-heldout-2026-12-11.json` (gitignored).
+
+This confirms only the declared frames and the eight repaired families; it is not
+promotion. The route stays experimental and unwired, default routing is unchanged,
+and the 39-case set is now regression-only. Next bounded stage: a separate explicit
+promotion decision on a newly authored independent adversarial suite absent from
+every ledger, deterministic, no model calls, 0 tokens; adoption separate.
+Consecutive candidate failures remain0; ACTIVE.

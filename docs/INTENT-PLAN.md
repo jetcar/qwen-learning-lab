@@ -65,7 +65,7 @@ Qwen не выбирает инструменты, не планирует ша�
 
 Перед этапом прочитать этот план, объявить гипотезу и проверку, выполнить ограниченную реализацию и записать фактический результат. Для каждого этапа различать «запланировано», «реализовано» и «проверено». Не объявлять весь план выполненным по отдельному успешному тесту.
 
-Current stage: docs/INTENT-HIERARCHY.md. The 2026-12-11 development stage added eight narrow positive-boundary vetoes (printing, signature, encryption, filtering, deduplication, backup, timezone, currency), applied only after positive evidence would admit; the three earlier routes, request gate, structural guards and default routing stayed byte-identical (route sha256 `5d8730687c64efe9a651f302f0f7a3e1335168f2337a375c03cbf0fefac725e8`). A newly authored 26-case development set passed 26/26 (6/6 ready, 20/20 declared reasons, zero false ready; one probe reworded once before refreeze). The frozen fourth 32-case suite is now a clean 32/32 regression ledger with the historical 16/32 denial preserved, stored lexical probes show zero false ready and the same 13 over-abstentions, and the full harness passed 481 tests/3 skips. On 2026-12-11 02:39 UTC the coordinator froze a fresh independent 39-case heldout (`lab/intent_family3_heldout_cases.py`, hash `6a8bd8acd9121f4ddf94833311f8fd4a2c149b97bde3482d7b44358254d1a37e`) across the four accepted frames and the eight repaired families, and predeclared one deterministic evaluation of the unchanged route (>=36/39 statuses, 8/8 ready, zero false ready, 31/31 declared reasons, 4/4 invalid inputs, 0 calls/0 tokens). No route was executed on the set. Next: run that single evaluation, then a separate promotion decision. Consecutive candidate failures0; hourly continuation ACTIVE.
+Current stage: docs/INTENT-HIERARCHY.md. On 2026-12-11 03:38 UTC the single predeclared deterministic evaluation of the unchanged `route_lexical_positive` on the frozen 39-case third-family heldout returned 39/39 boundary statuses: 8/8 ready stayed `instruction_ready`, 31/31 probes returned `needs_information` with their declared reason, zero false ready, 4/4 invalid inputs raised `ValueError`, no exceptions, 0 calls/0 tokens. Case hash `6a8bd8acd9121f4ddf94833311f8fd4a2c149b97bde3482d7b44358254d1a37e` and route sha256 `5d8730687c64efe9a651f302f0f7a3e1335168f2337a375c03cbf0fefac725e8` matched the predeclaration; the full harness passed 488 tests/3 skips. This confirms the set's declared frames only; nothing was promoted, the route stays experimental/unwired, and default routing is unchanged. Next: a separate promotion decision on a newly authored independent adversarial suite absent from every ledger. Consecutive candidate failures0; hourly continuation ACTIVE.
 
 ## Связь с прежними экспериментами
 
@@ -1890,3 +1890,33 @@ route is not promoted for this set and the observed errors are recorded without
 retuning; a new verification set would then be required for any later claim.
 Promotion and adoption remain separate decisions. Consecutive candidate failures
 remain0; ACTIVE.
+
+## Third-family heldout evaluation result — 2026-12-11 03:38 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` was run on
+`lab/intent_family3_heldout_cases.py`; the case hash matched the predeclaration
+`6a8bd8acd9121f4ddf94833311f8fd4a2c149b97bde3482d7b44358254d1a37e` and the route
+source sha256 was `5d8730687c64efe9a651f302f0f7a3e1335168f2337a375c03cbf0fefac725e8`
+(no route edit during the run). The new one-shot evaluator is
+`lab/intent_family3_heldout_evaluate.py`; it applies exactly the predeclared
+criteria and writes the raw report to the gitignored `runs/` directory.
+
+Result: 39/39 boundary statuses. All 8/8 ready cases stayed
+`instruction_ready`; all 31/31 probes returned `needs_information` with their
+declared reason (2 each printing, signature, encryption, filtering,
+deduplication, backup, timezone, currency; plus cancellation x2, no_request,
+product, unknown and decimal version, operation_synonym, constraint, ambiguity,
+execution, yes_no, state_fact, explanation, data_request, no_positive_evidence).
+Zero false `instruction_ready`, no exceptions, 4/4 invalid inputs raised
+`ValueError`, calls and tokens were zero. The five predeclared criteria
+(status threshold, all ready ready, zero false ready, declared reasons, invalid
+guards) all passed on the first run. Full harness: 488 tests, 3 skips, exit 0.
+Report: `runs/intent-lexical-family3-heldout-2026-12-11.json` (gitignored).
+
+This is one fresh independent confirmation of the declared frames and the eight
+repaired families only. Nothing was promoted, the route remains experimental and
+unwired, and default routing is unchanged; the 39-case set is now regression-only.
+Next bounded stage: a separate explicit promotion decision on a newly authored
+independent adversarial suite whose classes are absent from every ledger, with no
+model calls and 0 tokens. Promotion and adoption remain separate decisions.
+Consecutive candidate failures remain0; ACTIVE.
