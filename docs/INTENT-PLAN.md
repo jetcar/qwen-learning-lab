@@ -2485,3 +2485,22 @@ or promotion change was made.
 Next: run the single predeclared evaluation on this frozen set only after the
 known harness independence blocker is separately accounted for; do not replay
 or retune any prior set.
+
+## Reason-precedence ninth verification result — 2026-12-11 22:39 UTC
+
+The one predeclared deterministic evaluation of unchanged
+`route_lexical_positive` ran on the frozen 24-case set. The case hash matched
+`132ca94be1b54856b160149e848f3f22849cb64fca73211d3261cdba99e2da68`; route
+sha256 remained `848c6f146b8aacf764d7c50a1b5dcd0da6596a01a605c65ff4c9522acd9e48e0`.
+Result: 22/24 statuses, zero false `instruction_ready`, and 4/4 invalid-input
+guards passed. `lexrb9_02` and `lexrb9_04` over-abstained; declared reasons
+also mismatched for `lexrb9_02`, `lexrb9_04`, `lexrb9_21`, and `lexrb9_23`.
+Calls/tokens were 0/0. Acceptance is denied; no rerun, retuning, promotion,
+route change, or default-routing change occurred.
+
+The focused boundary-9 integrity test passed 1/1. The mandatory full harness
+ran 526 tests with 3 skips and failed 5 known independence-collision checks;
+the boundary-9 test itself passed and no new blocker was inferred. The set is
+regression-only. Next: author a new independently disjoint verification set
+after these failures; do not replay or retune this set. Consecutive candidate
+failures: 7; ACTIVE.
