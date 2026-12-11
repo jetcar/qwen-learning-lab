@@ -2791,3 +2791,19 @@ The focused boundary-9 integrity test passed 1/1. The mandatory harness ran
 boundary-9 integrity test passed and no new blocker was inferred. This set is
 regression-only. Next: author a new independently disjoint verification set
 after these failures; do not replay or retune this set.
+
+## Reason-precedence tenth verification set frozen — 2026-12-11 23:39 UTC
+
+Development-only set authoring and integrity verification completed for
+`lab/intent_reason_boundary10_cases.py`; the route was not run and calls/tokens
+are 0/0. The final 24-case hash is
+`0617f08ef80cffd81a1ac840da3792207c0ce8e17e6b85e21f296b5a17a4ffde` after
+three exact-text collisions were replaced. The set has six ready controls,
+eight reason-precedence probes and ten safety controls.
+
+The dedicated integrity test passed 1/1. The mandatory full unittest command
+ran 527 tests with 3 skips and exited 1 on five known legacy
+independence-collision checks; boundary-10 integrity passed and no new blocker
+was inferred. No route/default change or promotion occurred. Next: separately
+account for the known harness blocker, then run the one predeclared evaluation
+on this frozen set without retuning. Consecutive candidate failures: 7.
