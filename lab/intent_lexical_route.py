@@ -452,6 +452,34 @@ _NEGATED_NEED = re.compile(r"\bне\s+(?:нуж\w*|требу\w*)", re.I)
 # three earlier routes stay byte-identical.
 _SCOPED_REQUEST_EVIDENCE = re.compile(r"\bтребу\w*|\bподскаж\w*", re.I)
 
+# Explicit local precedence for reason-boundary decisions.
+_RECURRENCE = re.compile(
+    r"\bкажд\w*\s+(?:утр\w*|день|дня|недел\w*|месяц\w*|смен\w*|выходн\w*|"
+    r"понедельник\w*|вторник\w*|сред\w*|четверг\w*|пятниц\w*|суббот\w*|"
+    r"воскресень\w*)"
+    r"|\bпо\s+(?:понедельникам|вторникам|средам|четвергам|пятницам|субботам|"
+    r"воскресеньям|будням|выходным)\b"
+    r"|\b(?:ежедневно|еженедельно|ежемесячно|ежеквартально|ежечасно)\b"
+    r"|\bраз\s+в\s+(?:час|день|неделю|месяц|год)\b",
+    re.I,
+)
+_SINGLE_TARGET_ALTERNATIVE = re.compile(
+    r"\b(?:или|либо)\b[^.!?]{0,40}\b(?:друг(?:ой|ого)|вариант|способ)\w*",
+    re.I,
+)
+
+
+def _reason_boundary_reason(text):
+    if _ENUMERATION.search(text):
+        return "enumeration"
+    if _SINGLE_TARGET_ALTERNATIVE.search(text):
+        return "ambiguity"
+    if _RECURRENCE.search(text) and not _FORMAT_SCHEDULE.search(text):
+        return "schedule_time"
+    if _FORMAT_SCHEDULE.search(text):
+        return "format_schedule"
+    return None
+
 
 def _positive_frame_reason(text):
     for pattern, reason in POSITIVE_FRAME_GUARDS:
@@ -477,6 +505,9 @@ def route_lexical_positive(text):
     decision = route_lexical(text)
     if decision.get("status") != "instruction_ready":
         return decision
+    boundary_reason = _reason_boundary_reason(text)
+    if boundary_reason:
+        return {**ABSTAIN, "blocked": boundary_reason}
     for pattern, reason in STRUCTURAL_GUARDS:
         if pattern.search(text):
             return {**ABSTAIN, "blocked": reason}

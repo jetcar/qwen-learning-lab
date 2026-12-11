@@ -2166,4 +2166,44 @@ failure is a precedence distinction: the two-target text was labeled
 `ambiguity` but the unchanged route returned `enumeration`. Next bounded stage:
 development-only explicit reason-precedence decision, or another independent
 verification set; promotion/adoption remain separate. Consecutive candidate
-failures: 3; ACTIVE.
+ failures: 3; ACTIVE.
+
+## Reason-precedence development predeclaration — 2026-12-11 11:38 UTC
+
+Hypothesis: an explicit reason-precedence boundary in the unchanged
+`route_lexical_positive` admission path resolves the remaining reason collision
+without changing ready admission or status safety. Two-target requests take
+`enumeration`; single-target alternatives take `ambiguity`; recurrence wording
+without explicit schedule-format terms takes `schedule_time`; explicit
+schedule/periodicity/interval wording takes `format_schedule`.
+
+Development-only verification uses a new independent 18-case synthetic set:
+six ready controls, six reason-boundary probes, and six safety controls. The
+old reason-boundary sets are regression-only and will not be replayed or
+retuned. Calls and tokens are zero; default routing and the other lexical
+routes remain unchanged.
+
+Acceptance: 18/18 status/reason matches, 6/6 ready, zero false-ready,
+4/4 invalid-input guards raise `ValueError`, and the full unittest harness
+passes. Failure closes this development attempt; promotion/adoption remain
+separate.
+
+## Reason-precedence development result — 2026-12-11 11:41 UTC
+
+Implemented the local precedence boundary in `route_lexical_positive`:
+enumeration precedes single-target alternatives, recurrence precedes explicit
+schedule-format wording, and the latter remains `format_schedule`. The
+coordinator's 18-case development set is disjoint from stored case modules
+(case hash `a70eae76b27a8cd08472ebb50a37671a90f6ba3104428e0e919b03d9f7da0dac`);
+route hash is `848c6f146b8aacf764d7c50a1b5dcd0da6596a01a605c65ff4c9522acd9e48e0`.
+
+Final verification: 18/18 statuses and reasons, 6/6 ready, zero false-ready,
+4/4 invalid guards, focused tests 3/3, and full harness 521 tests with 3 skips,
+exit 0. No model calls or tokens; default routing and the other lexical routes
+remain unchanged. An initial draft exposed one mislabeled two-target control
+and text collisions; both were corrected before final verification, without
+running or retuning either old heldout set.
+
+This development hypothesis is verified on its synthetic set only; nothing was
+promoted. Next: author a fresh independent verification/heldout set for the
+precedence boundary, then make a separate promotion decision.

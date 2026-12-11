@@ -2489,3 +2489,43 @@ failure confirms a remaining two-target precedence ambiguity. Next bounded
 stage: development-only explicit reason-precedence decision or a new
 independent verification set. Promotion and adoption remain separate.
 Consecutive candidate failures: 3.
+
+## Reason-precedence development predeclaration — 2026-12-11 11:38 UTC
+
+Hypothesis: an explicit reason-precedence boundary in the unchanged
+`route_lexical_positive` admission path resolves the remaining reason collision
+without changing ready admission or status safety. Two-target requests take
+`enumeration`; single-target alternatives take `ambiguity`; recurrence wording
+without explicit schedule-format terms takes `schedule_time`; explicit
+schedule/periodicity/interval wording takes `format_schedule`.
+
+The new coordinator-authored development set has 18 cases: six ready controls,
+six reason-boundary probes, and six safety controls. It is disjoint from the
+two failed reason-boundary ledgers. The old sets are regression-only and will
+not be replayed or retuned. No model calls or tokens are used; default routing
+and the other lexical routes remain unchanged.
+
+Acceptance: 18/18 status/reason matches, 6/6 ready, zero false-ready,
+4/4 invalid-input guards, and a green full unittest harness. This is
+development verification only; promotion/adoption remain separate.
+
+## Reason-precedence development result — 2026-12-11 11:41 UTC
+
+Implemented an explicit local precedence boundary in
+`route_lexical_positive`: two-target enumeration precedes single-target
+alternatives, recurrence precedes explicit schedule-format wording, and the
+latter remains `format_schedule`. The 18-case development set is disjoint from
+stored case modules; case hash
+`a70eae76b27a8cd08472ebb50a37671a90f6ba3104428e0e919b03d9f7da0dac`, route hash
+`848c6f146b8aacf764d7c50a1b5dcd0da6596a01a605c65ff4c9522acd9e48e0`.
+
+Final verification: 18/18 status/reason matches, 6/6 ready, zero false-ready,
+4/4 invalid guards, focused tests 3/3, and full harness 521 tests with 3
+skips, exit 0. Calls/tokens were 0/0; default routing and the other lexical
+routes remain unchanged. The initial draft's mislabeled two-target control and
+text collisions were corrected before final verification; old heldouts were
+not rerun or retuned.
+
+This is development evidence only; no promotion occurred. Next: a fresh
+independent verification/heldout set for this precedence boundary, followed
+by a separate promotion decision.
