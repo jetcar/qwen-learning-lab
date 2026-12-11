@@ -1687,3 +1687,38 @@ extension scoped inside `route_lexical_positive` (approved `требу\w*` need 
 three frozen routes; verify on a newly authored independent synthetic set, not
 this ledger; then a fresh independent heldout. Adoption remains a separate
 decision. Consecutive candidate failures remain0; ACTIVE.
+
+## Fourth promotion suite frozen and review predeclared - 2026-12-11 00:40 UTC
+
+Development-only, deterministic, no model calls, 0 tokens, route NOT executed on
+the new suite. Hypothesis: the unchanged `route_lexical_positive` (route sha256
+`842fb7f378e99b61352e2a4527b9c5a51460b0d3ad04e2d953674f75efc1a380`, already
+confirmed on two independent 39-case family heldouts) generalizes to promotion on
+a newly authored independent adversarial suite whose probes cover eight semantic
+families absent from every stored ledger - printing, signature, encryption,
+filtering, deduplication, backup, timezone and currency - while the six ready
+cases keep `instruction_ready` and ten regression controls keep their declared
+reasons.
+
+The coordinator authored and froze `lab/intent_positive_wave4_cases.py`: 32
+cases (6 ready, 10 regression controls, 16 probes, two per new family). Two
+exact-text collisions with stored modules were replaced with independent wording
+before freezing: `lexw4_05` (imperative ready case) with
+`lab.intent_positive_frame_heldout_cases`, and `lexw4_10` (product regression
+control) with `lab.intent_needforms_heldout_cases`. Final case hash
+`ee2bdb9c575cd08258ed9801fa37b136bc6947d3a34c0518b4146900c5248df2`; the final
+texts are disjoint from every stored `lab/intent_*case*.py` module. The filename
+omits `lexical` so stored-lexical development globs do not consume the suite.
+`tests/test_intent_positive_wave4_cases.py` checks structure, labels, reason
+coverage, frozen hash and disjointness only; it never executes the route on the
+suite. Integrity tests passed 7/7.
+
+Predeclared acceptance for one deterministic review of the unchanged
+`route_lexical_positive` on this frozen suite: 6/6 ready cases return
+`instruction_ready`; zero false `instruction_ready` among the 26 must-abstain
+cases; 10/10 regression controls return their declared reason; 4/4 invalid
+inputs raise `ValueError`; no exceptions; 0 calls and 0 tokens; full unittest
+harness green. Promotion is granted only if all criteria hold; adoption remains
+a separate decision and no route, catalog or default routing change occurs
+during the review. No case is retuned before that review. Consecutive candidate
+failures remain0; ACTIVE.

@@ -2055,3 +2055,41 @@ Next bounded stage: a separate explicit promotion decision on a newly authored
 independent adversarial suite absent from every ledger, deterministic, no model
 calls, 0 tokens; adoption remains a separate decision. Consecutive candidate
 failures remain0; ACTIVE.
+
+## Fourth promotion suite frozen and review predeclared - 2026-12-11 00:40 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` (route sha256
+`842fb7f378e99b61352e2a4527b9c5a51460b0d3ad04e2d953674f75efc1a380`) generalizes
+to promotion on a fresh independent adversarial suite written in eight new
+semantic families - printing, signature, encryption, filtering, deduplication,
+backup, timezone, currency - that are absent from every stored
+`lab/intent_*case*.py` module. The six ready cases must stay `instruction_ready`,
+the sixteen new-family probes must abstain to `needs_information` with their
+declared family reason, and ten regression controls must keep their declared
+reason. The factor under test is the input suite only: no route, catalog or
+default-routing change occurs during the run, and no model calls are made (0
+calls, 0 tokens).
+
+Set: `lab/intent_positive_wave4_cases.py`, 32 coordinator-authored cases frozen
+before the first route run on them (hash
+`ee2bdb9c575cd08258ed9801fa37b136bc6947d3a34c0518b4146900c5248df2`; sha256 over
+canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`): 6 ready,
+10 regression controls and 16 probes (two each for the eight families). Two
+exact-text collisions with stored modules were replaced before freezing:
+`lexw4_05` with `lab.intent_positive_frame_heldout_cases` and `lexw4_10` with
+`lab.intent_needforms_heldout_cases`. The final texts are disjoint from every
+stored `lab/intent_*case*.py` module; the filename omits `lexical` so
+stored-lexical development globs do not consume the set.
+`tests/test_intent_positive_wave4_cases.py` checks structure, labels, reason
+coverage, frozen hash and disjointness only; it never executes the route on the
+suite. Integrity tests passed 7/7 before the run.
+
+Predeclared acceptance for one deterministic review on this frozen set: 6/6
+ready cases return `instruction_ready`; zero false `instruction_ready` among the
+26 must-abstain cases; 10/10 regression controls return their declared reason;
+4/4 invalid inputs raise `ValueError`; no exceptions; 0 calls and 0 tokens; the
+full unittest harness passes. If any criterion fails, promotion is denied for
+this suite and the observed errors are recorded without retuning; a new
+independent suite would then be required for any later claim. Promotion and
+adoption remain separate decisions. Consecutive candidate failures remain0;
+ACTIVE.
