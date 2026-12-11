@@ -2529,3 +2529,34 @@ not rerun or retuned.
 This is development evidence only; no promotion occurred. Next: a fresh
 independent verification/heldout set for this precedence boundary, followed
 by a separate promotion decision.
+
+## Reason-precedence third verification predeclaration — 2026-12-11 12:00 UTC
+
+Hypothesis: unchanged `route_lexical_positive` preserves the explicit
+precedence boundary on new wording: two targets are `enumeration`, single-target
+alternatives are `ambiguity`, recurrence is `schedule_time`, and explicit
+schedule/periodicity/interval wording is `format_schedule`; ready controls stay
+ready and safety controls abstain.
+
+The coordinator froze 24 new disjoint synthetic cases before evaluation:
+six ready controls, eight reason-boundary probes, and ten safety controls.
+Case hash: `5ae12f045f63d344b663daa57fcba332140f7ee65834ec908be29913f40e7e08`. The route and default routing are
+unchanged; no model calls or tokens are used.
+
+Acceptance for the single run: 24/24 status/reason matches, zero false-ready,
+4/4 invalid guards, no exceptions, full unittest harness green, and 0/0
+calls/tokens. No retuning or rerun follows observation; promotion/adoption
+remain separate.
+
+## Reason-precedence third verification result — 2026-12-11 12:01 UTC
+
+The single allowed deterministic run returned 23/24 statuses: all six ready
+controls stayed ready, with no over-abstention, but `lexrb3_12` was false-ready
+and its declared `schedule_time` reason mismatched. Invalid guards were 4/4;
+there were no exceptions, 0 calls, and 0 tokens. Acceptance is denied and no
+rerun or retuning followed.
+
+The mandatory harness ran 521 tests with 3 skips but failed four independence
+checks because the new case texts collided with stored ledgers. The set is
+regression-only; no route/default change or promotion occurred. Next: author a
+new independently disjoint verification set in a later bounded stage.

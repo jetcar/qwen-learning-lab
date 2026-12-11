@@ -2207,3 +2207,37 @@ running or retuning either old heldout set.
 This development hypothesis is verified on its synthetic set only; nothing was
 promoted. Next: author a fresh independent verification/heldout set for the
 precedence boundary, then make a separate promotion decision.
+
+## Reason-precedence third verification predeclaration — 2026-12-11 12:00 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` keeps the explicit
+precedence boundary on new wording: two literal targets return `enumeration`,
+single-target alternatives return `ambiguity`, recurrence returns
+`schedule_time`, and explicit schedule/periodicity/interval wording returns
+`format_schedule`; accepted frames remain ready and safety controls abstain.
+
+The coordinator authored and froze 24 disjoint synthetic cases before route
+evaluation: six ready controls, eight precedence probes, and ten safety
+controls.
+Case hash: `5ae12f045f63d344b663daa57fcba332140f7ee65834ec908be29913f40e7e08`.
+The route source and default routing are unchanged; calls and tokens are
+predeclared at zero and the route has not been run on this set.
+
+Acceptance for one deterministic evaluation: 24/24 statuses and declared
+reasons, zero false-ready, 4/4 invalid-input guards raise `ValueError`, no
+exceptions, full unittest harness green, and 0 calls/0 tokens. No tuning or
+rerun follows observation; failure closes this verification claim and the set
+becomes regression-only. Promotion/adoption remain separate.
+
+## Reason-precedence third verification result — 2026-12-11 12:01 UTC
+
+The one allowed deterministic run on the frozen set produced 23/24 statuses:
+all six ready cases remained ready, but `lexrb3_12` was false-ready and its
+declared `schedule_time` reason mismatched. Invalid guards were 4/4 and
+calls/tokens were 0/0. Acceptance is denied; no route or default change was
+made and no rerun or tuning followed.
+
+The required full harness ran 521 tests with 3 skips but failed four
+independence checks because the new case texts collided with stored ledgers.
+This set is regression-only. Next: author a new set disjoint from all stored
+ledgers and verify it in a later bounded stage.
