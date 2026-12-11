@@ -2205,3 +2205,44 @@ of the unchanged `route_lexical_positive` (>=90% statuses, all ready kept, zero
 false ready, declared reasons, 0 calls/0 tokens), then a separate promotion
 decision. This 26-case development set is now regression-only. Consecutive
 candidate failures remain0; ACTIVE.
+
+## Third-family heldout frozen and one evaluation predeclared — 2026-12-11 02:39 UTC
+
+Development-only, deterministic, no model calls, 0 tokens; the route was not
+executed on the new set. Hypothesis: the unchanged `route_lexical_positive`
+(route sha256
+`5d8730687c64efe9a651f302f0f7a3e1335168f2337a375c03cbf0fefac725e8`, i.e. the
+post-veto source) generalizes to fresh wording — the four accepted positive
+frames stay `instruction_ready`, new printing, signature, encryption, filtering,
+deduplication, backup, timezone and currency probes abstain with the declared
+family reason, and fresh other must-abstain classes keep their declared reason.
+The factor under test is the input suite only; no route, catalog or
+default-routing change occurs during the evaluation.
+
+Set: `lab/intent_family3_heldout_cases.py`, 39 coordinator-authored cases frozen
+before the first run (hash
+`6a8bd8acd9121f4ddf94833311f8fd4a2c149b97bde3482d7b44358254d1a37e`; sha256 over
+canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`): 8 ready (two
+variants per accepted frame) and 31 probes (2 each printing, signature,
+encryption, filtering, deduplication, backup, timezone, currency; plus
+cancellation x2, no_request, product, unknown and decimal version,
+operation_synonym, constraint, ambiguity, execution, yes_no, state_fact,
+explanation, data_request, no_positive_evidence). One exact-text collision with a
+stored module was found and replaced before freezing: `lexfam3h_29` against
+`lab.intent_lexical_needforms_cases.py`. Final texts are disjoint from every
+stored `lab/intent_*case*.py` module; the filename omits `lexical` so
+stored-lexical development globs do not consume the set.
+`tests/test_intent_family3_heldout_cases.py` checks structure, labels, reason
+coverage, frozen hash and disjointness only and never executes the route:
+7/7 passed. Full harness: 488 tests, 3 skips, exit 0. All routes and default
+routing unchanged; nothing promoted.
+
+Predeclared acceptance for one deterministic evaluation of the unchanged
+`route_lexical_positive` on this frozen set: >=36/39 boundary statuses (>=92.3%),
+8/8 ready cases `instruction_ready`, zero false `instruction_ready`, 31/31 probes
+return their declared reason, 4/4 invalid inputs raise `ValueError`, no
+exceptions, 0 calls/0 tokens, full harness green. One run only; no retuning of
+this set after observation. If a criterion fails, the route is not promoted for
+this set and the errors are recorded; a new set would then be required. Promotion
+and adoption remain separate decisions. Consecutive candidate failures remain0;
+ACTIVE.
