@@ -2272,6 +2272,23 @@ promotion decision on a newly authored independent adversarial suite absent from
 every ledger, deterministic, no model calls, 0 tokens; adoption separate.
 Consecutive candidate failures remain0; ACTIVE.
 
+## Reason-precedence eighth verification set predeclaration — 2026-12-11 17:38 UTC
+
+Development-only, deterministic, and without model calls. Hypothesis: changed
+wording in a new 24-case set will test the unchanged
+`route_lexical_positive` reason-precedence boundary without changing the route,
+catalog, or default routing. The set contains six ready cases, eight
+precedence cases (enumeration, ambiguity, schedule time, and format schedule),
+and ten safety cases. It is stored in
+`lab/intent_reason_boundary8_cases.py`; the route was not executed on it.
+
+Predeclared acceptance for the next one-shot evaluation is 24/24 statuses and
+reasons, 6/6 ready, zero false `instruction_ready`, 4/4 invalid-input
+`ValueError` guards, zero calls/tokens, and a green full unittest harness.
+Integrity verification and the full harness are the only checks in this stage;
+no evaluation, retuning, promotion, or default-routing change occurs here.
+Next: evaluate this frozen set once, then decide promotion separately.
+
 ## Fifth positive promotion suite frozen and review predeclared — 2026-12-11 04:40 UTC
 
 Development-only, deterministic, no model calls, 0 tokens; the route was not
@@ -2688,3 +2705,19 @@ The mandatory harness ran 522 tests with 3 skips and reported five existing
 independence-collision failures; the new set's disjointness test passed. The
 set is regression-only. Next: author a new disjoint verification set after
 these failures; do not replay this set.
+
+## Reason-precedence eighth verification set result — 2026-12-11 17:38 UTC
+
+Development-only set authoring and integrity verification completed. The frozen
+24-case set hash is
+`9d68fa799994baca6613236ceb20f04d264cbb6d3bccadc60fb5f6ef1b9d1b72`; its
+dedicated shape/disjointness test passed 1/1. The unchanged
+`route_lexical_positive` was not run on the set: evaluation, model calls, and
+tokens are 0/0.
+
+The mandatory full unittest command ran 523 tests with 3 skips and exited 1
+because five pre-existing independence-collision tests in older ledgers still
+fail; the new integrity test passed. No route, default-routing, or promotion
+change was made. Next: resolve or separately account for the known harness
+blocker, then run the one predeclared evaluation without retuning this set.
+Consecutive candidate failures remain5; ACTIVE.

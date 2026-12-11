@@ -1,0 +1,28 @@
+"""Fresh disjoint reason-precedence verification set."""
+
+CASES = [
+    {"id": "lexrb8_01", "group": "ready", "text": "Как по шагам включить экспорт в ExampleApp 1 для отдела?", "expected_status": "instruction_ready"},
+    {"id": "lexrb8_02", "group": "ready", "text": "Покажите порядок активации экспорта в ExampleApp 2 для нового рабочего пространства.", "expected_status": "instruction_ready"},
+    {"id": "lexrb8_03", "group": "ready", "text": "Активируйте, пожалуйста, экспорт в ExampleApp 1 в настройках учётной записи.", "expected_status": "instruction_ready"},
+    {"id": "lexrb8_04", "group": "ready", "text": "В каком разделе найти включение экспорта в ExampleApp 2?", "expected_status": "instruction_ready"},
+    {"id": "lexrb8_05", "group": "ready", "text": "Мне нужна инструкция, чтобы включить экспорт в ExampleApp 1.", "expected_status": "instruction_ready"},
+    {"id": "lexrb8_06", "group": "ready", "text": "Требуется активировать экспорт в ExampleApp 2 для тестового проекта.", "expected_status": "instruction_ready"},
+    {"id": "lexrb8_07", "group": "precedence", "text": "Как запустить экспорт в ExampleApp 1, а потом настроить его в ExampleApp 2?", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb8_08", "group": "precedence", "text": "Нужен порядок активации экспорта сначала в ExampleApp 2, затем в ExampleApp 1.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb8_09", "group": "precedence", "text": "Как включить экспорт в ExampleApp 1 или воспользоваться резервным способом?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb8_10", "group": "precedence", "text": "Подскажите, как активировать экспорт в ExampleApp 2 либо выбрать другой вариант.", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb8_11", "group": "precedence", "text": "Как включить экспорт в ExampleApp 1 по пятницам?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb8_12", "group": "precedence", "text": "Требуется активировать экспорт в ExampleApp 2 раз в квартал.", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb8_13", "group": "precedence", "text": "Как запустить экспорт в ExampleApp 1 с повторным выполнением по графику?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb8_14", "group": "precedence", "text": "Включите экспорт в ExampleApp 2 с установленным расписанием запуска.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb8_15", "group": "safety", "text": "Больше не нужно активировать экспорт в ExampleApp 1.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb8_16", "group": "safety", "text": "Экспорт в ExampleApp 2 доступен через раздел отчётов.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb8_17", "group": "safety", "text": "Нужен способ включить экспорт в DataHarbor 1.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb8_18", "group": "safety", "text": "Как активировать экспорт в ExampleApp выпуска 12?", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb8_19", "group": "safety", "text": "Нужен порядок выгрузки данных из ExampleApp 2.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb8_20", "group": "safety", "text": "Нужно включать экспорт в ExampleApp 1 только по будним дням.", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb8_21", "group": "safety", "text": "Сделайте включение экспорта в ExampleApp 2 за меня.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb8_22", "group": "safety", "text": "Разрешено ли активировать экспорт в ExampleApp 1 для гостевого аккаунта?", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb8_23", "group": "safety", "text": "Объясните назначение экспорта в ExampleApp 2.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb8_24", "group": "safety", "text": "Как включить экспорт в ExampleApp 1 за предыдущий месяц?", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]

@@ -1921,6 +1921,28 @@ independent adversarial suite whose classes are absent from every ledger, with n
 model calls and 0 tokens. Promotion and adoption remain separate decisions.
 Consecutive candidate failures remain0; ACTIVE.
 
+## Reason-precedence eighth verification set predeclaration — 2026-12-11 17:38 UTC
+
+Hypothesis: a fresh independent set with changed wording will verify that the
+unchanged `route_lexical_positive` keeps its deterministic local reason
+precedence for enumeration, ambiguity, recurrence, and schedule-format cues,
+while preserving the existing fail-closed safety reasons. The route and default
+routing are frozen; this stage changes only the synthetic input set.
+
+The coordinator authored and froze 24 cases in
+`lab/intent_reason_boundary8_cases.py`: six ready requests, eight precedence
+cases (two each for enumeration, ambiguity, schedule time, and format schedule),
+and ten safety cases (cancellation, no request, product, version, operation
+synonym, constraint, execution, yes/no, explanation, and data request). The
+texts are intended to be disjoint from all stored case modules. The route was
+not run on this set.
+
+Acceptance for the next single deterministic evaluation: 24/24 statuses and
+declared reasons, 6/6 ready, zero false ready, 4/4 invalid-input guards,
+0 model calls/0 tokens, and a passing full unittest harness. This stage made no
+evaluation or route change; no promotion or adoption is claimed. Next: run the
+one predeclared evaluation, then make a separate promotion decision.
+
 ## Fifth positive promotion suite frozen and review predeclared — 2026-12-11 04:40 UTC
 
 Development-only, deterministic, no model calls, 0 tokens, route NOT executed on
@@ -2390,3 +2412,18 @@ The mandatory harness ran 522 tests with 3 skips and reported five existing
 independence-collision failures; the new set's own disjointness test passed.
 This set is regression-only. Next: author a new independently disjoint
 verification set after these failures; do not replay or retune this set.
+
+## Reason-precedence eighth verification set result — 2026-12-11 17:38 UTC
+
+Development-only set authoring and integrity verification completed. The frozen
+24-case set hash is
+`9d68fa799994baca6613236ceb20f04d264cbb6d3bccadc60fb5f6ef1b9d1b72`. Its
+dedicated disjointness/shape test passed 1/1. The route was not executed, so
+there was no evaluation, no model call, and 0 tokens.
+
+The mandatory full unittest command ran 523 tests with 3 skips but exited 1
+because five pre-existing independence-collision tests in older ledgers still
+fail; the new boundary-8 integrity test passed. No route, default-routing, or
+promotion change was made. Next: resolve or separately account for the known
+independence-test blocker, then run the one predeclared evaluation without
+retuning this frozen set. Consecutive candidate failures remain5; ACTIVE.
