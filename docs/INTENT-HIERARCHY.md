@@ -2310,3 +2310,31 @@ criterion fails, promotion is denied for this cycle, the route stays
 experimental and unwired as default, and the suite becomes a regression ledger.
 Promotion and adoption remain separate decisions. Consecutive candidate
 failures remain0; ACTIVE.
+
+## Fifth positive promotion review result — 2026-12-11 04:41 UTC
+
+One predeclared deterministic review of the unchanged `route_lexical_positive`
+on the frozen 32-case suite. Case hash matched
+`0b3934281ddac64d94707d851d365f98b771ca0dbd57719c1e828e701f7337d8`; route
+sha256 `5d8730687c64efe9a651f302f0f7a3e1335168f2337a375c03cbf0fefac725e8`
+unchanged; evaluator `lab/intent_positive_wave5_evaluate.py`; report
+`runs/intent-lexical-positive-wave5-promotion-2026-12-11.json` (gitignored).
+
+Result 16/32. All 16/16 probes in the eight new families (watermark,
+compression, sorting, grouping, pagination, barcode, numbering, rounding)
+returned false `instruction_ready` (`lexw5p_17`-`lexw5p_32`), so the
+zero-false-ready criterion failed. Passing parts: 6/6 ready stayed
+`instruction_ready`, 10/10 regression controls returned their declared reason,
+4/4 invalid inputs raised `ValueError`, no exceptions, 0 calls, 0 tokens.
+Criteria: `all_ready_ready` true, `zero_false_ready` false,
+`regression_reasons` true, `guards_reject_invalid` true. Promotion DENIED; the
+route stays experimental and unwired and default routing is unchanged. Full
+harness: 498 tests, 3 skips, exit 0.
+`tests/test_intent_positive_wave5_review.py` freezes the 16/32 denial and the
+suite is now regression-only.
+
+Next bounded stage, development-only, deterministic, no model calls, 0 tokens:
+eight narrow positive-frame vetoes for these families, verified on a newly
+authored independent synthetic set, not this ledger; then a fresh independent
+heldout. Adoption remains separate. Consecutive candidate failures remain0;
+ACTIVE.
