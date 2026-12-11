@@ -1753,3 +1753,96 @@ eight narrow positive-frame vetoes for these families, verified on a newly
 authored independent synthetic set, not this ledger; then a fresh independent
 heldout. Adoption remains a separate decision. Consecutive candidate failures
 remain0; ACTIVE.
+
+## Third positive-family vetoes development predeclaration - 2026-12-11 01:39 UTC
+
+Hypothesis: the eight 2026-12-11 fourth promotion-review false-ready families are
+narrow semantic frames that embed an accepted positive frame while asking for
+something other than the export-enable recipe. Adding deterministic vetoes inside
+`route_lexical_positive` for printing, signature, encryption, filtering,
+deduplication, backup, timezone and currency should make those probes abstain with
+a declared family reason on newly authored wording while keeping the six accepted
+ready frames `instruction_ready`. The vetoes are appended after the twenty-six
+existing positive-frame guards and still run only after positive evidence would
+admit the request, so texts that already abstained keep their original reason.
+Only `route_lexical_positive` changes; `route_lexical`, `route_lexical_gated`,
+`route_lexical_guarded`, the request gate, the structural guards, default routing
+and model weights are unchanged. No model calls are made and tokens are zero.
+
+Verification set: a newly authored
+`lab/intent_lexical_positive_wave5_dev_cases.py` with 26 coordinator-authored
+cases: 6 ready surface variants across the four accepted frames (how-to,
+location, need, imperative) and 20 must-abstain cases (two per repaired family,
+each embedding an accepted positive frame plus literal ExampleApp/version/export
+spans, plus four regression controls for cancellation, product, version and
+constraint). Two exact-text collisions with stored modules were found and
+replaced before freezing (`lexw5_23` cancellation vs
+`lab.intent_positive_family_promotion_cases`, `lexw5_20` timezone vs
+`lab.intent_positive_wave4_cases`). Final case hash
+`e49f06bdc10a2bc44340721a1cc0298fe6c390c76cf347242e8aef32c42b0538`; the final
+texts are unique and disjoint from every stored `lab/intent_*case*.py` module.
+The frozen 32-case fourth promotion suite is regression-only and is not retuned;
+the route is not executed on the new set before this predeclaration is recorded.
+During the first development run one probe (`lexw5_11`) was blocked by the earlier
+retention guard because its wording used `архива`; it was reworded to
+`шифрованием данных` after that run and the set was refrozen once. This is a
+development repair, recorded as-is, not a heldout result.
+
+Acceptance: 6/6 ready cases return `instruction_ready`; 20/20 must-abstain cases
+return `needs_information` with their declared reason; zero false
+`instruction_ready`; all stored lexical probes still abstain; the existing gated
+development contracts keep status and reason; the stored ready-over-abstain list
+does not grow; invalid inputs raise `ValueError`; the full unittest harness
+passes; calls and tokens are zero. This is development verification, not a
+heldout evaluation and not promotion. The frozen 32-case fourth suite becomes a
+clean regression ledger only through this verified change, while its historical
+16/32 denial remains recorded above. A later promotion claim needs a newly
+authored independent heldout after this stage. Consecutive candidate failures
+remain0; ACTIVE.
+
+## Third positive-family vetoes development result - 2026-12-11 01:40 UTC
+
+Development-only, deterministic, no model calls, 0 tokens.
+`route_lexical_positive` now appends eight narrow family vetoes after the
+twenty-six existing positive-frame guards: `printing`, `signature`,
+`encryption`, `filtering`, `deduplication`, `backup`, `timezone`, `currency`.
+They run only after positive evidence would admit the request, so texts that
+already abstained keep their original reason. `route_lexical`,
+`route_lexical_gated`, `route_lexical_guarded`, the request gate, the structural
+guards and default routing are byte-identical; route source sha256
+`5d8730687c64efe9a651f302f0f7a3e1335168f2337a375c03cbf0fefac725e8`.
+
+One development failure was observed and repaired during the stage, recorded
+as-is: the first run failed 1/26 because `lexw5_11` (`... с шифрованием архива?`)
+was blocked by the earlier retention guard on `архив` instead of the declared
+encryption reason. The probe was reworded to `шифрованием данных`, the set was
+refrozen once (final hash
+`e49f06bdc10a2bc44340721a1cc0298fe6c390c76cf347242e8aef32c42b0538`), and the
+rerun passed. No accepted ready frame or guard was changed after the refreeze.
+
+Verified on the refrozen 26-case development set: 26/26 boundary statuses. All
+6/6 ready cases stayed `instruction_ready`; all 20/20 must-abstain cases returned
+`needs_information` with their declared reason (2 each printing, signature,
+encryption, filtering, deduplication, backup, timezone, currency; plus
+cancellation, product, version, constraint). Zero false `instruction_ready`, no
+exceptions, 4/4 invalid inputs raised `ValueError`, and 15/15 stored gated probe
+reasons were preserved. Calls and tokens were zero.
+
+Stored-lexical regression: 386 must-abstain probes produced zero false ready; 109
+ready expectations remain, 13 still over-abstain with the same IDs as before this
+stage (no new recall loss). The frozen 32-case fourth promotion suite now runs
+32/32 as a clean regression ledger: all six ready cases stay ready, all ten
+regression controls keep their declared reason, and the sixteen former
+false-ready probes abstain under the new family reasons. Its historical 16/32
+denial remains recorded above and `tests/test_intent_positive_wave4_review.py`
+now asserts regression-only expectations.
+
+Focused tests passed 16/16; the full harness passed 481 tests with 3 skips and
+exit code 0. Nothing was promoted; the route stays experimental and unwired and
+default routing is unchanged. Next bounded stage: author a fresh independent
+heldout across the four accepted frames and these eight families with new
+must-abstain wording, predeclare one deterministic evaluation of the unchanged
+`route_lexical_positive` (>=90% statuses, all ready kept, zero false ready,
+declared reasons, 0 calls/0 tokens), then a separate promotion decision. This
+26-case development set is now regression-only. Consecutive candidate failures
+remain0; ACTIVE.

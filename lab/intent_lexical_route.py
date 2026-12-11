@@ -339,6 +339,34 @@ _SIMULATION = re.compile(
     re.I,
 )
 
+# Additional positive-frame vetoes from the 2026-12-11 fourth promotion review.
+# Printing, signature, encryption, filtering, deduplication, backup, timezone and
+# currency probes embed an accepted positive frame plus literal catalog spans
+# while asking for something other than the built-in export-enable recipe. They
+# are appended after the earlier guards and run only after positive evidence
+# would admit the request, so texts that already abstained keep their reason.
+_PRINTING = re.compile(
+    r"\bпечат\w*|\bраспечат\w*|\bраспечата\w*|\bна\s+печат\w*", re.I)
+_SIGNATURE = re.compile(
+    r"\bподпис(?:ь|ью|и|ей|ани\w*)\b|\bзаверени\w*\s+\w*\s*подпис\w*", re.I)
+_ENCRYPTION = re.compile(
+    r"\bшифр\w*|\bзашифров\w*|\bрасшифров\w*|\bпарол\w*", re.I)
+_FILTERING = re.compile(r"\bфильтр\w*|\bотбор\w*", re.I)
+_DEDUPLICATION = re.compile(
+    r"\bдубл\w*|\bповторя\w*\s+(?:строк|запис)\w*"
+    r"|\bобъединени\w*\s+повтор\w*",
+    re.I,
+)
+_BACKUP = re.compile(
+    r"\bрезервн\w*\s+копи\w*|\bбэкап\w*|\bbackup\b", re.I)
+_TIMEZONE = re.compile(
+    r"\bчасов\w*\s+пояс\w*|\bчасовой\s+пояс\b|\btimezone\b", re.I)
+_CURRENCY = re.compile(
+    r"\bвалют\w*|\bкурс\w*\s+(?:валют|пересч)\w*"
+    r"|\bпересч[её]т\w*\s+валют\w*",
+    re.I,
+)
+
 POSITIVE_FRAME_GUARDS = (
     (_POLICY_TIMING, "policy_timing"),
     (_FREQUENCY, "frequency"),
@@ -366,6 +394,14 @@ POSITIVE_FRAME_GUARDS = (
     (_INTEGRATION_ENDPOINT, "integration_endpoint"),
     (_OFFLINE_MODE, "offline_mode"),
     (_SIMULATION, "simulation"),
+    (_PRINTING, "printing"),
+    (_SIGNATURE, "signature"),
+    (_ENCRYPTION, "encryption"),
+    (_FILTERING, "filtering"),
+    (_DEDUPLICATION, "deduplication"),
+    (_BACKUP, "backup"),
+    (_TIMEZONE, "timezone"),
+    (_CURRENCY, "currency"),
 )
 
 # The literal route's negation cue covers `не нужна/нужно/нужны` via `не нужн`
