@@ -2093,3 +2093,29 @@ this suite and the observed errors are recorded without retuning; a new
 independent suite would then be required for any later claim. Promotion and
 adoption remain separate decisions. Consecutive candidate failures remain0;
 ACTIVE.
+
+## Fourth promotion review result - 2026-12-11 00:43 UTC
+
+One deterministic review of the unchanged `route_lexical_positive` was run on
+the frozen 32-case fourth promotion suite. The case hash matched the
+predeclaration `ee2bdb9c575cd08258ed9801fa37b136bc6947d3a34c0518b4146900c5248df2`;
+route sha256 `842fb7f378e99b61352e2a4527b9c5a51460b0d3ad04e2d953674f75efc1a380`
+was unchanged during the run; report
+`runs/intent-lexical-positive-wave4-promotion-2026-12-11.json` (gitignored).
+
+Result: 16/32. All 6/6 ready cases stayed `instruction_ready`, all 10/10
+regression controls returned their declared reason, and 4/4 invalid inputs
+raised `ValueError`; no exceptions, 0 calls, 0 tokens. However, all 16/16 probes
+in the eight new families returned false `instruction_ready` (`lexw4_17` through
+`lexw4_32`): printing, signature, encryption, filtering, deduplication, backup,
+timezone and currency. Criteria: `all_ready_ready` true, `zero_false_ready`
+false, `regression_reasons` true, `guards_reject_invalid` true. Promotion is
+DENIED; the route stays experimental and unwired and default routing is
+unchanged. The full unittest harness passed 468 tests with 3 skips and exit code
+0. `tests/test_intent_positive_wave4_review.py` freezes the 16/32 denial and this
+suite is now regression-only.
+
+Next bounded stage, development-only, deterministic, no model calls, 0 tokens:
+eight narrow positive-frame vetoes for these families, verified on a newly
+authored independent synthetic set, then a fresh independent heldout; adoption
+remains a separate decision. Consecutive candidate failures remain0; ACTIVE.
