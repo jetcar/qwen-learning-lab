@@ -2275,3 +2275,44 @@ The mandatory harness reported 521 tests, 3 skips, and 4 existing independence
 collision failures. This set is regression-only. Next: author a new
 independently disjoint verification set after the observed failures; do not
 retune or rerun this set. Promotion/adoption remain separate.
+
+## Reason-precedence fifth verification predeclaration — 2026-12-11 14:39 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` preserves the explicit
+precedence boundary on new wording: two literal targets return `enumeration`,
+single-target alternatives return `ambiguity`, recurrence returns
+`schedule_time`, and explicit schedule/periodicity/interval wording returns
+`format_schedule`; clear accepted frames remain ready and safety controls
+abstain.
+
+The coordinator authored and froze
+`lab/intent_reason_boundary5_cases.py`: 24 disjoint synthetic cases (six ready
+controls, eight precedence probes, and ten safety controls). Frozen case hash:
+`d94dc112e74846f56350e5e9caa12c19466636cca149c83cfb7e12c8541c3b74`. The route
+source and default routing are unchanged, the route has not been run on this set, and
+calls/tokens are predeclared at zero. The prior four reason-boundary sets remain
+regression-only and are not replayed.
+
+Acceptance for the single deterministic evaluation: 24/24 status/reason
+matches, zero false `instruction_ready`, 4/4 invalid-input guards raise
+`ValueError`, no exceptions, full unittest harness green, and 0/0 calls/tokens.
+No tuning or rerun follows observation; failure closes this verification claim
+and the set becomes regression-only. Promotion and adoption remain separate.
+
+## Reason-precedence fifth verification result — 2026-12-11 14:40 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` ran on
+the frozen 24-case set. The case hash matched
+`d94dc112e74846f56350e5e9caa12c19466636cca149c83cfb7e12c8541c3b74`; route
+sha256 was `848c6f146b8aacf764d7c50a1b5dcd0da6596a01a605c65ff4c9522acd9e48e0`.
+Result: 22/24 statuses, zero false `instruction_ready`, and 4/4 invalid-input
+guards passed. Ready cases `lexrb5_05` and `lexrb5_06` over-abstained, producing
+the two declared-reason mismatches. Calls/tokens were 0/0; no rerun or tuning
+followed. Acceptance is denied; no route or default change was made.
+
+The mandatory unittest harness ran 521 tests with 3 skips and reported four
+existing independence-collision failures in older ledgers; no new route
+failure was inferred from those unrelated collisions. The new set is
+regression-only. Next: author a new disjoint verification set after the
+observed over-abstention, without replaying or retuning this set. Consecutive
+candidate failures: 5; ACTIVE.
