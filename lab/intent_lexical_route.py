@@ -367,6 +367,35 @@ _CURRENCY = re.compile(
     re.I,
 )
 
+# Additional positive-frame vetoes from the 2026-12-11 fifth promotion review.
+# Watermark, compression, sorting, grouping, pagination, barcode, numbering and
+# rounding probes embed an accepted positive frame plus literal catalog spans
+# while asking for something other than the built-in export-enable recipe. They
+# are appended after the earlier guards and run only after positive evidence
+# would admit the request, so texts that already abstained keep their reason.
+_WATERMARK = re.compile(
+    r"\bводян\w*\s+знак\w*|\bwatermark\w*", re.I)
+_COMPRESSION = re.compile(
+    r"\bсжат\w*|\bсжать\b|\bсжима\w*|\bкомпресс\w*", re.I)
+_SORTING = re.compile(
+    r"\bсортиров\w*|\bотсортиров\w*"
+    r"|\bпо\s+(?:убывани|возрастани)\w*",
+    re.I,
+)
+_GROUPING = re.compile(
+    r"\bгруппиров\w*|\bсгруппиров\w*", re.I)
+_PAGINATION = re.compile(
+    r"\bразбивк\w*\s+на\s+страниц\w*|\bпостраничн\w*"
+    r"|\bпо\s+страницам\b|\bстраниц\w*\s+по\s+\d+"
+    r"|\bпагинаци\w*|\bpagination\b",
+    re.I,
+)
+_BARCODE = re.compile(
+    r"\bштрих[-\s]?код\w*|\bqr[-\s]?код\w*|\bбаркод\w*|\bbarcode\b", re.I)
+_NUMBERING = re.compile(
+    r"\bнумераци\w*|\bнумеров\w*|\bпронумеров\w*|\bнумерован\w*", re.I)
+_ROUNDING = re.compile(r"\bокругл\w*|\bround\b", re.I)
+
 POSITIVE_FRAME_GUARDS = (
     (_POLICY_TIMING, "policy_timing"),
     (_FREQUENCY, "frequency"),
@@ -402,6 +431,14 @@ POSITIVE_FRAME_GUARDS = (
     (_BACKUP, "backup"),
     (_TIMEZONE, "timezone"),
     (_CURRENCY, "currency"),
+    (_WATERMARK, "watermark"),
+    (_COMPRESSION, "compression"),
+    (_SORTING, "sorting"),
+    (_GROUPING, "grouping"),
+    (_PAGINATION, "pagination"),
+    (_BARCODE, "barcode"),
+    (_NUMBERING, "numbering"),
+    (_ROUNDING, "rounding"),
 )
 
 # The literal route's negation cue covers `не нужна/нужно/нужны` via `не нужн`

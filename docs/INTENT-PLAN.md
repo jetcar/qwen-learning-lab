@@ -1994,3 +1994,47 @@ eight narrow positive-frame vetoes for these families, verified on a newly
 authored independent synthetic set, not this ledger; then a fresh independent
 heldout. Adoption remains a separate decision. Consecutive candidate failures
 remain0; ACTIVE.
+
+## Fourth positive-family vetoes added - 2026-12-11 05:39 UTC
+
+Development-only, deterministic, no model calls, 0 tokens. Hypothesis: eight
+narrow positive-frame vetoes for watermark, compression, sorting, grouping,
+pagination, barcode, numbering and rounding remove the 16/16 false-ready
+admissions observed in the fifth promotion review while preserving every
+existing status and abstention reason and adding no ready over-abstention. The
+only factor under test is the guard layer; catalog, default routing and the
+three earlier lexical routes stay unchanged.
+
+Implementation: eight narrow patterns appended after the 34 existing
+positive-frame guards and executed only after positive evidence would admit, so
+texts that already abstained keep their original reason. Route diff is a pure
+insertion (37 added lines); `route_lexical`, `route_lexical_gated`,
+`route_lexical_guarded`, `has_request_signal` and default routing are
+byte-identical. Route file sha256
+`28b64cd33fadc1e244657db9b7e40415da5e6d30f29ea372d902e5ead3fafe81`.
+
+Set: `lab/intent_lexical_positive_wave6_dev_cases.py`, a newly authored
+independent 26-case development set (6 ready, 16 probes two per new family, 4
+regression controls). Two exact-text collisions found before freezing were
+replaced: `lexw6_23` against the third-family heldout and `lexw6_26` against the
+wave-4 suite. Final hash
+`c2befa59eac177d6d4f580897ddef621c912ba9f13eb63b903a27767b4f1bca0`; texts
+unique and disjoint from every stored `lab/intent_*case*.py` module.
+
+Verified on one deterministic run: 26/26 statuses, 6/6 ready kept
+`instruction_ready`, 20/20 must-abstain returned the declared family/regression
+reason, zero false ready, no exceptions, 4/4 invalid inputs `ValueError`,
+15/15 stored gated probe reasons preserved. Stored lexical ledgers: 406 probes
+zero false ready and 115 ready forms with the same 13 known over-abstentions (no
+new recall loss). The frozen fifth promotion suite is now a clean 32/32
+regression ledger; its historical 16/32 denial is preserved in docs and
+`tests/test_intent_positive_wave5_review.py` now freezes regression-only
+expectations. Focused tests 13/13; full harness 512 tests, 3 skips, exit 0.
+Nothing promoted; route remains experimental/unwired; default unchanged.
+Failures recorded: none in this run beyond the two pre-freeze collisions.
+
+Next bounded stage: author a fresh independent heldout across the four accepted
+frames and these eight families with new must-abstain wording, then one
+predeclared deterministic evaluation of the unchanged route (>=90% statuses, all
+ready kept, zero false ready, declared reasons, 0 calls/0 tokens), then a
+separate promotion decision. Consecutive candidate failures remain0; ACTIVE.

@@ -2338,3 +2338,41 @@ eight narrow positive-frame vetoes for these families, verified on a newly
 authored independent synthetic set, not this ledger; then a fresh independent
 heldout. Adoption remains separate. Consecutive candidate failures remain0;
 ACTIVE.
+
+## Fourth positive-family vetoes added - 2026-12-11 05:39 UTC
+
+Development-only, deterministic, no model calls, 0 tokens. Hypothesis: eight
+narrow positive-frame vetoes for watermark, compression, sorting, grouping,
+pagination, barcode, numbering and rounding close the 16/16 false-ready probes
+of the fifth promotion review without changing any existing status, reason or
+ready case. Only the guard layer changes; catalog, default routing and the three
+earlier lexical routes are byte-identical, and the route diff is a pure
+insertion.
+
+Added eight patterns after the existing 34 positive-frame guards, applied only
+after positive evidence would admit. Route file sha256
+`28b64cd33fadc1e244657db9b7e40415da5e6d30f29ea372d902e5ead3fafe81`.
+
+New independent 26-case development set
+`lab/intent_lexical_positive_wave6_dev_cases.py` (6 ready, 16 probes two per
+family, 4 regression controls), frozen before its first route run. Two exact-text
+collisions were replaced before freezing (`lexw6_23` vs the third-family
+heldout, `lexw6_26` vs the wave-4 suite); final hash
+`c2befa59eac177d6d4f580897ddef621c912ba9f13eb63b903a27767b4f1bca0`; texts
+unique and disjoint from every stored `lab/intent_*case*.py` module.
+
+One deterministic run: 26/26 statuses, 6/6 ready kept `instruction_ready`,
+20/20 probes abstained with the declared reason, zero false ready, no
+exceptions, 4/4 invalid inputs `ValueError`, 15/15 stored gated reasons
+preserved. Stored lexical ledgers: 406 probes zero false ready, 115 ready forms
+with the same 13 known over-abstentions. The fifth promotion suite is now a
+clean 32/32 regression ledger; the historical 16/32 denial stands and its test
+now freezes regression-only expectations. Focused tests 13/13; full harness 512
+tests, 3 skips, exit 0. Nothing promoted; route experimental/unwired; default
+unchanged. No failures beyond the two pre-freeze collisions.
+
+Next bounded stage: fresh independent heldout across the four accepted frames
+and these eight families, one predeclared deterministic evaluation of the
+unchanged route (>=90% statuses, all ready kept, zero false ready, declared
+reasons, 0 calls/0 tokens), then a separate promotion decision. Consecutive
+candidate failures remain0; ACTIVE.
