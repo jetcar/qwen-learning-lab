@@ -2448,3 +2448,40 @@ fail; the new boundary-8 integrity test passed. No route, default-routing, or
 promotion change was made. Next: resolve or separately account for the known
 independence-test blocker, then run the one predeclared evaluation without
 retuning this frozen set. Consecutive candidate failures remain5; ACTIVE.
+
+## Reason-precedence ninth verification predeclaration — 2026-12-11 20:39 UTC
+
+Development-only, deterministic, with no model calls. Hypothesis: the unchanged
+`route_lexical_positive` keeps the explicit reason-precedence boundary on a new
+independently disjoint set: two literal ExampleApp targets return `enumeration`,
+single-target alternatives return `ambiguity`, pure recurrence returns
+`schedule_time`, and explicit schedule/periodicity/interval wording returns
+`format_schedule`; clear accepted frames remain ready and safety controls abstain.
+
+The coordinator authored and froze 24 synthetic cases in
+`lab/intent_reason_boundary9_cases.py`: six ready controls, eight precedence
+probes, and ten safety controls. The route was not executed on this set. The
+case module is checked disjoint from every stored case module; prior
+reason-boundary sets are regression-only and are not replayed. Calls and tokens
+are predeclared at zero; route, catalog, default routing and model weights are
+unchanged.
+
+Acceptance for the later single evaluation: 24/24 status/reason matches, zero
+false `instruction_ready`, 4/4 invalid-input guards, no exceptions, and a green
+full unittest harness. No retuning or rerun follows observation; promotion and
+adoption remain separate.
+
+## Reason-precedence ninth verification set frozen — 2026-12-11 20:39 UTC
+
+The new 24-case set was frozen after replacing two exact-text collisions found
+by its integrity check. Final case hash:
+`132ca94be1b54856b160149e848f3f22849cb64fca73211d3261cdba99e2da68`.
+The focused integrity test passed 1/1; the route was not executed, so calls and
+tokens are 0/0. The full mandatory harness ran 524 tests with 3 skips and
+failed five pre-existing independence-collision checks in older ledgers; no
+new failure came from the boundary-9 integrity test. No route, default-routing,
+or promotion change was made.
+
+Next: run the single predeclared evaluation on this frozen set only after the
+known harness independence blocker is separately accounted for; do not replay
+or retune any prior set.

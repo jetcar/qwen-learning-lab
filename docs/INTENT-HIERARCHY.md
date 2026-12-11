@@ -2739,3 +2739,37 @@ fail; the new integrity test passed. No route, default-routing, or promotion
 change was made. Next: resolve or separately account for the known harness
 blocker, then run the one predeclared evaluation without retuning this set.
 Consecutive candidate failures remain5; ACTIVE.
+
+## Reason-precedence ninth verification predeclaration — 2026-12-11 20:39 UTC
+
+Development-only, deterministic, and without model calls. Hypothesis: the
+unchanged `route_lexical_positive` preserves the explicit precedence boundary on
+new wording: two targets are `enumeration`, single-target alternatives are
+`ambiguity`, recurrence is `schedule_time`, and explicit
+schedule/periodicity/interval wording is `format_schedule`; ready controls stay
+ready and safety controls abstain.
+
+The coordinator froze 24 new cases in
+`lab/intent_reason_boundary9_cases.py`: six ready controls, eight
+reason-boundary probes, and ten safety controls. The set is checked disjoint
+from every stored case module and all earlier reason-boundary ledgers; the route
+was not run on it. Route, catalog and default routing are unchanged; calls and
+tokens are zero.
+
+Acceptance for one later run: 24/24 status/reason matches, zero false-ready,
+4/4 invalid guards, no exceptions, full unittest harness green, and 0/0
+calls/tokens. No retuning or rerun follows observation; promotion/adoption
+remain separate. This stage only freezes the verification set.
+
+## Reason-precedence ninth verification set frozen — 2026-12-11 20:39 UTC
+
+The new 24-case set was frozen after its integrity check found and replaced two
+exact-text collisions with older synthetic ledgers. Final case hash:
+`132ca94be1b54856b160149e848f3f22849cb64fca73211d3261cdba99e2da68`.
+The focused disjointness/hash test passed 1/1; the route was not executed,
+calls/tokens were 0/0. The mandatory harness ran 524 tests with 3 skips and
+failed five pre-existing independence-collision checks in older ledgers. No
+route, default-routing, or promotion change was made.
+
+Next: run the one predeclared evaluation on this frozen set after separately
+accounting for the known harness blocker; prior sets remain regression-only.
