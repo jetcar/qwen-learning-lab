@@ -1943,6 +1943,27 @@ declared reasons, 6/6 ready, zero false ready, 4/4 invalid-input guards,
 evaluation or route change; no promotion or adoption is claimed. Next: run the
 one predeclared evaluation, then make a separate promotion decision.
 
+## Reason-precedence eighth verification result — 2026-12-11 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` ran on
+the frozen 24-case set. Case hash matched
+`9d68fa799994baca6613236ceb20f04d264cbb6d3bccadc60fb5f6ef1b9d1b72`; route
+sha256 remained
+`848c6f146b8aacf764d7c50a1b5dcd0da6596a01a605c65ff4c9522acd9e48e0`.
+Result: 19/24 statuses and 17/24 declared reasons matched. Two ready cases
+over-abstained (`lexrb8_02`, `lexrb8_04`); three probes were false-ready
+(`lexrb8_12`, `lexrb8_20`, `lexrb8_24`). Reason mismatches were recorded for
+`lexrb8_02`, `lexrb8_04`, `lexrb8_12`, `lexrb8_13`, `lexrb8_16`,
+`lexrb8_20`, and `lexrb8_24`. Invalid-input guards passed 4/4; no exceptions,
+0 calls and 0 tokens. Acceptance is denied; no route/default change or
+promotion occurred, and the set is regression-only.
+
+The mandatory harness ran 523 tests with 3 skips and failed 5 pre-existing
+independence-collision checks; this blocker was not repaired or used for
+retuning. Next: record the blocker and author a new independently disjoint
+verification set after these observed failures; do not replay this set.
+Consecutive candidate failures: 6.
+
 ## Fifth positive promotion suite frozen and review predeclared — 2026-12-11 04:40 UTC
 
 Development-only, deterministic, no model calls, 0 tokens, route NOT executed on

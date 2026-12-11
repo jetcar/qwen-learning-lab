@@ -2289,6 +2289,24 @@ Integrity verification and the full harness are the only checks in this stage;
 no evaluation, retuning, promotion, or default-routing change occurs here.
 Next: evaluate this frozen set once, then decide promotion separately.
 
+## Reason-precedence eighth verification result — 2026-12-11 UTC
+
+One deterministic run of unchanged `route_lexical_positive` on the frozen
+24-case set matched case hash
+`9d68fa799994baca6613236ceb20f04d264cbb6d3bccadc60fb5f6ef1b9d1b72` and route
+sha256 `848c6f146b8aacf764d7c50a1b5dcd0da6596a01a605c65ff4c9522acd9e48e0`.
+It reached 19/24 statuses and 17/24 declared reasons: `lexrb8_02` and
+`lexrb8_04` over-abstained; `lexrb8_12`, `lexrb8_20`, and `lexrb8_24` were
+false-ready; reason mismatches were `lexrb8_02`, `lexrb8_04`, `lexrb8_12`,
+`lexrb8_13`, `lexrb8_16`, `lexrb8_20`, and `lexrb8_24`. Invalid guards passed
+4/4, with no exceptions, 0 calls and 0 tokens. Acceptance is denied; the
+route remains experimental/unwired and default routing is unchanged.
+
+The mandatory harness ran 523 tests with 3 skips and failed 5 pre-existing
+independence-collision checks. No repair, rerun, or retuning followed. Next:
+author a new independently disjoint verification set after the observed
+failures; this set is regression-only. Consecutive candidate failures: 6.
+
 ## Fifth positive promotion suite frozen and review predeclared — 2026-12-11 04:40 UTC
 
 Development-only, deterministic, no model calls, 0 tokens; the route was not
