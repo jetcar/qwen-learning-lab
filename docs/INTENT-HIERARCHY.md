@@ -2416,3 +2416,37 @@ tests, 3 skips, exit 0. Raw report:
 The frozen set is now regression-only and was not retuned or rerun. Next:
 author a new independent verification set focused on reason-boundary coverage
 before any promotion decision. Consecutive candidate failures: 1.
+## Reason-boundary fresh verification predeclaration — 2026-12-11 07:40 UTC
+
+Hypothesis: the unchanged deterministic lexical boundary consistently separates
+the two observed reason collisions on new wording: single-target alternatives
+are `ambiguity`, two literal `ExampleApp` targets are `enumeration`, pure
+recurrence is `schedule_time`, and explicit schedule/periodicity/interval
+requests are `format_schedule`.
+
+Frozen before evaluation: 24 coordinator-authored synthetic cases, hash
+`54a36a14681a3976d00c2f7118450e73165260ad3f77bacaf0c84f7a0666050f`, with six
+ready controls, sixteen reason-boundary probes, and two safety controls. The
+route was not executed on this set; no model calls or tokens; default routing
+is unchanged.
+
+Acceptance: 24/24 statuses and reasons, zero false ready, 4/4 invalid-input
+guards, no exceptions, and the full unittest harness. This is one evaluation
+only; no retuning follows observation and promotion/adoption remain separate.
+## Reason-boundary fresh verification result — 2026-12-11 07:41 UTC
+
+One deterministic run of unchanged `route_lexical_positive` on the frozen
+24-case reason-boundary set matched case hash
+`54a36a14681a3976d00c2f7118450e73165260ad3f77bacaf0c84f7a0666050f` and route
+sha256 `28b64cd33fadc1e244657db9b7e40415da5e6d30f29ea372d902e5ead3fafe81`.
+It reached 22/24 statuses: `lexrb_04` over-abstained, `lexrb_10` was
+false-ready, and declared reasons mismatched for `lexrb_10`, `lexrb_11` and
+`lexrb_13`. Invalid guards were 4/4, calls/tokens 0/0, and no route code or
+default routing changed. Acceptance is denied; the set is regression-only.
+
+The final required harness run passed 516 tests with 3 skips, exit 0. An
+initial harness run exposed two independence collisions from the module name;
+renaming the case module fixed discovery without changing the frozen texts or
+rerunning the route. Next: development-only reason-precedence decision or a
+new independent verification set; no promotion or adoption.
+Consecutive candidate failures: 2.

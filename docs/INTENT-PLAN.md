@@ -2084,3 +2084,44 @@ No tuning or rerun follows observation. The set is a regression ledger. Next
 bounded stage: author a new independent verification set for the reason-boundary
 failure before any promotion decision; adoption remains separate. Consecutive
 candidate failures: 1.
+## Reason-boundary fresh verification predeclaration — 2026-12-11 07:40 UTC
+
+Hypothesis: after the wave-6 reason mismatches, the unchanged
+`route_lexical_positive` has stable precedence on independently worded boundary
+cases: a two-target `ExampleApp` request returns `enumeration`, a single-target
+request with an alternative returns `ambiguity`, recurrence wording without an
+explicit schedule-format term returns `schedule_time`, and explicit
+schedule/periodicity/interval wording returns `format_schedule`.
+
+The coordinator authored and froze 24 new synthetic cases before route
+evaluation: six ready controls, eight ambiguity/enumeration boundary cases,
+eight schedule-time/format-schedule boundary cases, and two independent safety
+controls. Case hash:
+`54a36a14681a3976d00c2f7118450e73165260ad3f77bacaf0c84f7a0666050f`.
+The route source and default routing are unchanged; calls and tokens are
+predeclared at zero, and the route has not been run on this set.
+
+Acceptance for one deterministic evaluation: 24/24 statuses and declared
+reasons match, zero false `instruction_ready`, 4/4 invalid inputs raise
+`ValueError`, no exceptions, full unittest harness passes, and calls/tokens are
+zero. No tuning or rerun follows observation. Failure closes this verification
+claim; the set becomes regression-only and promotion/adoption remain separate.
+## Reason-boundary fresh verification result — 2026-12-11 07:41 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` ran on
+the frozen 24-case set. The case hash matched
+`54a36a14681a3976d00c2f7118450e73165260ad3f77bacaf0c84f7a0666050f`; route
+sha256 was `28b64cd33fadc1e244657db9b7e40415da5e6d30f29ea372d902e5ead3fafe81`.
+Result: 22/24 statuses, with one ready case over-abstaining (`lexrb_04`), one
+false-ready case (`lexrb_10`), and reason mismatches on `lexrb_10`, `lexrb_11`
+and `lexrb_13`. The run made 0 calls and used 0 tokens; invalid-input guards
+passed 4/4. Acceptance is denied; no route or default change was made and the
+set is regression-only.
+
+The mandatory full harness passed 516 tests with 3 skips and exit code 0 after
+the case module was kept outside the stored-case discovery glob; the first
+harness attempt exposed two text overlaps and was not used as evidence. No
+route evaluation was rerun and no case was retuned. Next bounded stage:
+development-only decision on explicit reason precedence (or a new independent
+verification set), with promotion/adoption still separate. Consecutive
+candidate failures: 2.

@@ -9,7 +9,7 @@
 С 1 декабря 2026 основное направление — понимание намерения пользователя: Qwen только извлекает структуру запроса, а решение о следующем шаге принимает отдельная детерминированная логика. План: [docs/INTENT-PLAN.md](docs/INTENT-PLAN.md); журнал результатов: [docs/INTENT-HIERARCHY.md](docs/INTENT-HIERARCHY.md).
 
 <!-- CYCLE-STATUS:START -->
-**Последний цикл — 2026-12-11 06:40 UTC.** Этап: one-shot fresh heldout, детерминированный, **0 calls/0 tokens**. Новый независимый 39-кейсовый набор (hash `8a3ce08...`) для `route_lexical_positive`: **39/39** статусов, 6/6 ready, 0 false ready, 4/4 invalid `ValueError`; две причины не совпали (`ambiguity`→`enumeration`, `schedule_time`→`format_schedule`), поэтому acceptance denied. Полный harness — **516 тестов, 3 skip, exit 0**. Маршрут experimental/unwired, default не изменён. Следующий шаг — новый независимый набор для проверки границ причин; promotion/adoption не выполнялись. Коммит `a897119`.
+**Последний цикл — 2026-12-11 07:41 UTC.** Этап: reason-boundary fresh heldout, детерминированный, **0 calls/0 tokens**. Новый 24-кейсовый набор: **22/24** статусов, 1 over-abstain, 1 false-ready, 3 расхождения причин; 4/4 invalid `ValueError`. Acceptance denied. Полный harness — **516 тестов, 3 skip, exit 0**. Маршрут experimental/unwired, default не изменён; promotion/adoption не выполнялись. Следующий шаг — development-only решение о приоритете причин или новый независимый набор. Коммит `pending-stage`.
 <!-- CYCLE-STATUS:END -->
 
 Этот блок обновляется автоматически после каждого часового цикла. Результаты: `runs/` (локально, вне Git), сводка последнего цикла — `runs/LATEST-CYCLE.md` и `%LOCALAPPDATA%\qwen-agent\cycle-logs\LATEST.md`. Каждый часовой прогон — отдельная сессия OpenCode `qwen-cycle ...`.
