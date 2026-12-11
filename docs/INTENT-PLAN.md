@@ -2316,3 +2316,41 @@ failure was inferred from those unrelated collisions. The new set is
 regression-only. Next: author a new disjoint verification set after the
 observed over-abstention, without replaying or retuning this set. Consecutive
 candidate failures: 5; ACTIVE.
+
+## Reason-precedence sixth verification predeclaration — 2026-12-11 15:39 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` preserves the explicit
+precedence boundary on a newly authored, independently worded set when ready
+controls use unambiguous request frames: two literal targets return
+`enumeration`, single-target alternatives return `ambiguity`, recurrence returns
+`schedule_time`, and explicit schedule/periodicity/interval wording returns
+`format_schedule`; safety controls abstain.
+
+The coordinator authored and froze `lab/intent_reason_boundary6_cases.py`: 24
+disjoint synthetic cases (six ready, eight precedence probes, ten safety
+controls). Prior reason-boundary sets are regression-only and are not replayed
+or retuned. The route and default routing are unchanged; the route has not been
+run on this set, and calls/tokens are predeclared at 0/0.
+
+Acceptance for the single deterministic evaluation: 24/24 statuses and declared
+reasons, zero false `instruction_ready`, 4/4 invalid-input guards raise
+`ValueError`, no exceptions, full unittest harness passes, and 0/0 calls/tokens.
+No tuning or rerun follows observation; failure closes this verification claim.
+
+## Reason-precedence sixth verification result — 2026-12-11 15:40 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` ran on
+the frozen 24-case set. Case hash:
+`bf43920e9e806d21da7445688eca3a238ce14f17614cddaabe272f99fbbeb5c8`; route
+sha256:
+`848c6f146b8aacf764d7c50a1b5dcd0da6596a01a605c65ff4c9522acd9e48e0`.
+Result: 24/24 statuses, zero false `instruction_ready`, zero over-abstentions,
+but declared reasons mismatched for `lexrb6_22` and `lexrb6_23`; 4/4 invalid
+guards raised `ValueError`. Calls/tokens were 0/0. Acceptance is denied; no
+rerun, retuning, promotion, route change, or default-routing change occurred.
+
+The mandatory unittest harness ran 521 tests with 3 skips and failed 5
+independence checks: four pre-existing ledger collisions and one new collision
+reported between `lab.intent_reason_boundary6_cases` and an older ledger. This
+set is regression-only. Next: author a new disjoint verification set after both
+the reason mismatches and the collision; do not rerun this set.

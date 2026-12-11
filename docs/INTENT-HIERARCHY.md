@@ -2631,3 +2631,30 @@ existing independence-collision failures in older ledgers. The set is
 regression-only. Next: author a new disjoint verification set after the
 observed over-abstention, without replaying or retuning this set. Consecutive
 candidate failures: 5; ACTIVE.
+
+## Reason-precedence sixth verification predeclaration — 2026-12-11 15:39 UTC
+
+Hypothesis: the unchanged positive lexical route keeps the explicit reason
+precedence on fresh wording while clear accepted frames remain ready and safety
+controls abstain. The new set contains six ready controls, eight precedence
+probes, and ten safety controls, disjoint from all prior case modules and
+ledgers. No route run has occurred before this predeclaration; model calls and
+tokens are 0/0.
+
+Acceptance for one deterministic run: 24/24 status/reason matches, zero
+false-ready, 4/4 invalid guards raise `ValueError`, no exceptions, full
+unittest harness passes, and 0/0 calls/tokens. No rerun or tuning follows.
+
+## Reason-precedence sixth verification result — 2026-12-11 15:40 UTC
+
+One deterministic run of unchanged `route_lexical_positive` on the frozen
+24-case set (hash
+`bf43920e9e806d21da7445688eca3a238ce14f17614cddaabe272f99fbbeb5c8`) produced
+24/24 statuses and zero false-ready, but declared reasons mismatched on
+`lexrb6_22` and `lexrb6_23`. Invalid guards passed 4/4; calls/tokens were 0/0.
+Acceptance is denied. No rerun, retuning, promotion, or routing change occurred.
+
+The required harness ran 521 tests with 3 skips and failed 5 independence
+checks: four existing ledger collisions and one new collision involving this
+set. Next: a newly authored disjoint verification set; this set is
+regression-only.
