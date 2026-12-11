@@ -2125,3 +2125,45 @@ route evaluation was rerun and no case was retuned. Next bounded stage:
 development-only decision on explicit reason precedence (or a new independent
 verification set), with promotion/adoption still separate. Consecutive
 candidate failures: 2.
+
+## Reason-precedence independent verification predeclaration — 2026-12-11 08:xx UTC
+
+Hypothesis: the unchanged `route_lexical_positive` has stable precedence on a
+new independent boundary set: two-target requests return `enumeration`,
+single-target alternatives return `ambiguity`, recurrence wording returns
+`schedule_time`, and explicit schedule/periodicity/interval wording returns
+`format_schedule`; clear accepted frames remain ready and safety controls
+abstain.
+
+The coordinator authored and froze 24 synthetic cases before route evaluation:
+six ready controls, eight reason-boundary probes, and ten safety controls.
+Case hash: `a2944d0852b3def4e59655913a371242012c6b719a018ae8407f38427c0d9a56`.
+The set is disjoint from prior case modules and the earlier failed
+reason-boundary ledger. The route source and default routing are unchanged;
+calls and tokens are zero; the route has not been run on this set.
+
+Acceptance for one deterministic evaluation: 24/24 statuses and declared
+reasons match, zero false `instruction_ready`, 4/4 invalid inputs raise
+`ValueError`, no exceptions, full unittest harness passes, and calls/tokens are
+zero. No tuning or rerun follows observation; failure closes this verification
+claim and the set becomes regression-only. Promotion and adoption remain
+separate. Consecutive candidate failures: 2; ACTIVE.
+
+## Reason-precedence independent verification result — 2026-12-11 08:41 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` ran on
+the frozen 24-case set. Case hash matched
+`a2944d0852b3def4e59655913a371242012c6b719a018ae8407f38427c0d9a56`; route
+sha256 remained `28b64cd33fadc1e244657db9b7e40415da5e6d30f29ea372d902e5ead3fafe81`.
+Result: 24/24 statuses, 0 false-ready, 0 over-abstentions, and 4/4 invalid
+guards, but one declared reason mismatched (`lexrb2_09`), so acceptance is
+denied. No exceptions, 0 calls, 0 tokens. The route and default routing are
+unchanged; no promotion or adoption occurred. Full harness: 518 tests, 3
+skips, exit 0.
+
+The set is now regression-only and was not rerun or retuned. The observed
+failure is a precedence distinction: the two-target text was labeled
+`ambiguity` but the unchanged route returned `enumeration`. Next bounded stage:
+development-only explicit reason-precedence decision, or another independent
+verification set; promotion/adoption remain separate. Consecutive candidate
+failures: 3; ACTIVE.
