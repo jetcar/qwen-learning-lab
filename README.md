@@ -9,7 +9,7 @@
 С 1 декабря 2026 основное направление — понимание намерения пользователя: Qwen только извлекает структуру запроса, а решение о следующем шаге принимает отдельная детерминированная логика. План: [docs/INTENT-PLAN.md](docs/INTENT-PLAN.md); журнал результатов: [docs/INTENT-HIERARCHY.md](docs/INTENT-HIERARCHY.md).
 
 <!-- CYCLE-STATUS:START -->
-**Последний цикл — 2026-12-11 13:43 UTC.** Этап: reason-precedence verification, детерминированный, **0 calls/0 tokens**. Новый disjoint 24-кейсовый набор: **22/24** статусов, 0 false-ready, 2 over-abstain, 4 reason mismatch, 4/4 invalid `ValueError`. Harness — **521 тест, 3 skip, 4 existing independence failures**. Acceptance denied; маршрут experimental/unwired, default не изменён. Следующий шаг — новый disjoint set, без rerun. Коммит — `351c974`.
+**Последний цикл — 2026-12-11 14:40 UTC.** Этап: fifth reason-precedence verification, детерминированный, **0 calls/0 tokens**. Новый disjoint 24-кейсовый набор: **22/24** статусов, 0 false-ready, 2 over-abstain/reason mismatch, 4/4 invalid `ValueError`. Harness — **521 тест, 3 skip, 4 existing independence failures**. Acceptance denied; маршрут experimental/unwired, default не изменён. Следующий шаг — новый disjoint set, без rerun. Коммит — `1697f13`.
 <!-- CYCLE-STATUS:END -->
 
 Этот блок обновляется автоматически после каждого часового цикла. Результаты: `runs/` (локально, вне Git), сводка последнего цикла — `runs/LATEST-CYCLE.md` и `%LOCALAPPDATA%\qwen-agent\cycle-logs\LATEST.md`. Каждый часовой прогон — отдельная сессия OpenCode `qwen-cycle ...`.
