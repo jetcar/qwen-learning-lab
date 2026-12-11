@@ -2354,3 +2354,39 @@ independence checks: four pre-existing ledger collisions and one new collision
 reported between `lab.intent_reason_boundary6_cases` and an older ledger. This
 set is regression-only. Next: author a new disjoint verification set after both
 the reason mismatches and the collision; do not rerun this set.
+## Reason-precedence seventh verification predeclaration — 2026-12-11 16:39 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` preserves explicit reason
+precedence on a newly authored disjoint set: two literal targets return
+`enumeration`, single-target alternatives return `ambiguity`, recurrence returns
+`schedule_time`, and explicit schedule/periodicity/interval wording returns
+`format_schedule`; safety controls abstain.
+
+The coordinator authored and froze
+`lab/intent_reason_boundary7_cases.py`: 24 cases (six ready, eight precedence,
+ten safety), checked disjoint from all stored case modules and ledgers. The
+route/default routing are unchanged; the route has not run on this set and
+calls/tokens are predeclared at 0/0.
+
+Acceptance for one deterministic evaluation: 24/24 status/reason matches, zero
+false `instruction_ready`, 4/4 invalid guards raise `ValueError`, no exceptions,
+full unittest harness passes, and 0/0 calls/tokens. No rerun or tuning follows.
+
+## Reason-precedence seventh verification result — 2026-12-11 16:40 UTC
+
+One deterministic evaluation of the unchanged `route_lexical_positive` ran on
+the frozen set. Case hash:
+`8867a0ddb900c3702c7a36e2974ed3655db57f9aef4ee80f0910adc3fcce83bc`; route
+sha256:
+`848c6f146b8aacf764d7c50a1b5dcd0da6596a01a605c65ff4c9522acd9e48e0`.
+Result: 20/24 statuses, zero false-ready was not achieved: `lexrb7_12` and
+`lexrb7_20` were false-ready. `lexrb7_02` and `lexrb7_04` over-abstained.
+Declared reasons mismatched on those four plus `lexrb7_21` and `lexrb7_23`.
+Invalid guards passed 4/4; calls/tokens were 0/0. Acceptance is denied; no
+route, promotion, or default-routing change occurred, and no rerun or tuning
+followed.
+
+The mandatory harness ran 522 tests with 3 skips and reported five existing
+independence-collision failures; the new set's own disjointness test passed.
+This set is regression-only. Next: author a new independently disjoint
+verification set after these failures; do not replay or retune this set.

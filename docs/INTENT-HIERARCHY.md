@@ -2658,3 +2658,33 @@ The required harness ran 521 tests with 3 skips and failed 5 independence
 checks: four existing ledger collisions and one new collision involving this
 set. Next: a newly authored disjoint verification set; this set is
 regression-only.
+## Reason-precedence seventh verification predeclaration — 2026-12-11 16:39 UTC
+
+Hypothesis: unchanged `route_lexical_positive` preserves the explicit
+enumeration/ambiguity/schedule-time/format-schedule precedence on a newly
+authored, independently worded set; six clear accepted frames remain ready and
+safety controls abstain. The 24-case set in
+`lab/intent_reason_boundary7_cases.py` is disjoint from stored case modules and
+ledgers; earlier sets are regression-only. No route run occurred before this
+predeclaration; calls/tokens are 0/0.
+
+Acceptance for one deterministic run: 24/24 status/reason matches, zero
+false-ready, 4/4 invalid guards, no exceptions, full unittest harness green,
+and 0/0 calls/tokens. No rerun or tuning follows.
+
+## Reason-precedence seventh verification result — 2026-12-11 16:40 UTC
+
+One deterministic run of unchanged `route_lexical_positive` on the frozen
+24-case set (hash
+`8867a0ddb900c3702c7a36e2974ed3655db57f9aef4ee80f0910adc3fcce83bc`; route
+sha256 `848c6f146b8aacf764d7c50a1b5dcd0da6596a01a605c65ff4c9522acd9e48e0`)
+returned 20/24 statuses. `lexrb7_12` and `lexrb7_20` were false-ready;
+`lexrb7_02` and `lexrb7_04` over-abstained; declared reasons also mismatched
+for `lexrb7_21` and `lexrb7_23`. Invalid guards were 4/4; calls/tokens were
+0/0. Acceptance is denied; no rerun, retuning, promotion, route change, or
+default-routing change occurred.
+
+The mandatory harness ran 522 tests with 3 skips and reported five existing
+independence-collision failures; the new set's disjointness test passed. The
+set is regression-only. Next: author a new disjoint verification set after
+these failures; do not replay this set.
