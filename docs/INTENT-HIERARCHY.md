@@ -2560,3 +2560,34 @@ The mandatory harness ran 521 tests with 3 skips but failed four independence
 checks because the new case texts collided with stored ledgers. The set is
 regression-only; no route/default change or promotion occurred. Next: author a
 new independently disjoint verification set in a later bounded stage.
+
+## Reason-precedence fourth verification predeclaration — 2026-12-11 13:42 UTC
+
+Hypothesis: unchanged `route_lexical_positive` preserves the explicit
+precedence boundary on new wording: two targets are `enumeration`, single-target
+alternatives are `ambiguity`, recurrence is `schedule_time`, and explicit
+schedule/periodicity/interval wording is `format_schedule`; ready controls stay
+ready and safety controls abstain.
+
+The coordinator froze 24 new synthetic cases before evaluation: six ready
+controls, eight reason-boundary probes, and ten safety controls. The set is
+checked disjoint from every stored case module and ledger; the route and
+default routing are unchanged and no model calls or tokens are used.
+
+Acceptance for the single run: 24/24 status/reason matches, zero false-ready,
+4/4 invalid guards, no exceptions, full unittest harness green, and 0/0
+calls/tokens. No retuning or rerun follows observation; promotion/adoption
+remain separate.
+
+## Reason-precedence fourth verification result — 2026-12-11 13:43 UTC
+
+The single allowed deterministic run on the frozen 24-case set reached 22/24
+statuses. Zero false-ready cases occurred and 4/4 invalid guards passed, but
+`lexrb4_03` and `lexrb4_04` over-abstained; declared reasons mismatched for
+`lexrb4_03`, `lexrb4_04`, `lexrb4_21`, and `lexrb4_23`. Calls/tokens were 0/0.
+Acceptance is denied; no route/default change or rerun followed.
+
+The mandatory harness reported 521 tests with 3 skips and 4 existing
+independence-collision failures. The set is regression-only. Next: author a
+new independently disjoint verification set after the observed failures;
+promotion/adoption remain separate.

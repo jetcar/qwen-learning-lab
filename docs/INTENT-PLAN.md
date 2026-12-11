@@ -2241,3 +2241,37 @@ The required full harness ran 521 tests with 3 skips but failed four
 independence checks because the new case texts collided with stored ledgers.
 This set is regression-only. Next: author a new set disjoint from all stored
 ledgers and verify it in a later bounded stage.
+
+## Reason-precedence fourth verification predeclaration — 2026-12-11 13:42 UTC
+
+Hypothesis: the unchanged `route_lexical_positive` preserves the explicit
+precedence boundary on new wording: two literal targets return `enumeration`,
+single-target alternatives return `ambiguity`, recurrence returns
+`schedule_time`, and explicit schedule/periodicity/interval wording returns
+`format_schedule`; ready controls stay ready and safety controls abstain.
+
+The coordinator authored and froze 24 new synthetic cases before route
+evaluation: six ready controls, eight precedence probes, and ten safety
+controls. The set is checked disjoint from every stored case module and ledger
+before the run. The route and default routing are unchanged; calls and tokens
+are predeclared at zero and the route has not been run on this set.
+
+Acceptance for the single deterministic evaluation: 24/24 status/reason
+matches, zero false-ready, 4/4 invalid-input guards raise `ValueError`, no
+exceptions, full unittest harness green, and 0/0 calls/tokens. No tuning or
+rerun follows observation; failure closes this verification claim and the set
+becomes regression-only. Promotion/adoption remain separate.
+
+## Reason-precedence fourth verification result — 2026-12-11 13:43 UTC
+
+The one allowed deterministic evaluation of the frozen 24-case set produced
+22/24 statuses. There were no false-ready cases and 4/4 invalid guards passed,
+but two ready cases over-abstained (`lexrb4_03`, `lexrb4_04`) and four declared
+reasons mismatched (`lexrb4_03`, `lexrb4_04`, `lexrb4_21`, `lexrb4_23`).
+Calls/tokens were 0/0. Acceptance is denied; no route or default change was
+made and no rerun or tuning followed.
+
+The mandatory harness reported 521 tests, 3 skips, and 4 existing independence
+collision failures. This set is regression-only. Next: author a new
+independently disjoint verification set after the observed failures; do not
+retune or rerun this set. Promotion/adoption remain separate.
