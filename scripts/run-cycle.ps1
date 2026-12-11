@@ -61,7 +61,7 @@ Rules:
     }
 
     Log 'starting cycle'
-    & $oc run --auto --model deepseek/deepseek-flash --title "qwen-cycle $stamp" $prompt *>> $log
+    & $oc run --auto --model openai/gpt-5.6-luna --title "qwen-cycle $stamp" $prompt *>> $log
     $code = $LASTEXITCODE
     Log "cycle finished exit=$code"
 
