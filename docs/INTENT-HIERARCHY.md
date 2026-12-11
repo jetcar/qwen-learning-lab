@@ -2271,3 +2271,42 @@ and the 39-case set is now regression-only. Next bounded stage: a separate expli
 promotion decision on a newly authored independent adversarial suite absent from
 every ledger, deterministic, no model calls, 0 tokens; adoption separate.
 Consecutive candidate failures remain0; ACTIVE.
+
+## Fifth positive promotion suite frozen and review predeclared — 2026-12-11 04:40 UTC
+
+Development-only, deterministic, no model calls, 0 tokens; the route was not
+executed on the new suite. Hypothesis: the unchanged `route_lexical_positive`
+(route sha256
+`5d8730687c64efe9a651f302f0f7a3e1335168f2337a375c03cbf0fefac725e8`) generalizes
+to promotion on an independent adversarial suite whose probes cover eight
+semantic families absent from every stored ledger - watermark, compression,
+sorting, grouping, pagination, barcode, numbering and rounding - while the four
+accepted positive frames stay `instruction_ready` and ten regression controls
+keep their declared reasons. The factor under test is the input suite only; the
+route code is frozen for the run.
+
+Set: `lab/intent_positive_wave5_cases.py`, 32 coordinator-authored cases (6
+ready, 10 regression controls, 16 probes with two per new family), frozen before
+the first route run. Five exact-text collisions with stored modules were replaced
+before freezing (`lexw5p_07` against the wave5 development set; `lexw5p_11`,
+`lexw5p_13`, `lexw5p_14`, `lexw5p_16` against earlier promotion ledgers), and
+two further collisions (`lexw5p_14`, `lexw5p_13`) were reworded once more after
+the first replacements. Final hash
+`0b3934281ddac64d94707d851d365f98b771ca0dbd57719c1e828e701f7337d8`; final texts
+are unique and disjoint from every stored `lab/intent_*case*.py` module; the
+filename omits `lexical` so stored-lexical development globs do not consume it.
+`tests/test_intent_positive_wave5_cases.py` verifies structure, labels, reason
+coverage, frozen hash and disjointness without executing the route: 7/7 passed.
+Full harness: 495 tests, 3 skips, exit 0. All routes and default routing
+unchanged; nothing promoted.
+
+Predeclared acceptance for one deterministic review of the unchanged
+`route_lexical_positive` on this frozen suite: 6/6 ready cases return
+`instruction_ready`; zero false `instruction_ready` among the 26 must-abstain
+cases; 10/10 regression controls return their declared reason; 4/4 invalid
+inputs raise `ValueError`; no exceptions; 0 calls and 0 tokens; full unittest
+harness green. One run only; no case is retuned before the review. If any
+criterion fails, promotion is denied for this cycle, the route stays
+experimental and unwired as default, and the suite becomes a regression ledger.
+Promotion and adoption remain separate decisions. Consecutive candidate
+failures remain0; ACTIVE.

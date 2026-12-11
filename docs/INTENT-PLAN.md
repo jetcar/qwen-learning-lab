@@ -1920,3 +1920,46 @@ Next bounded stage: a separate explicit promotion decision on a newly authored
 independent adversarial suite whose classes are absent from every ledger, with no
 model calls and 0 tokens. Promotion and adoption remain separate decisions.
 Consecutive candidate failures remain0; ACTIVE.
+
+## Fifth positive promotion suite frozen and review predeclared — 2026-12-11 04:40 UTC
+
+Development-only, deterministic, no model calls, 0 tokens, route NOT executed on
+the new suite. Hypothesis: the unchanged `route_lexical_positive` (route sha256
+`5d8730687c64efe9a651f302f0f7a3e1335168f2337a375c03cbf0fefac725e8`, already
+confirmed on three independent family heldouts) generalizes to promotion on a
+newly authored independent adversarial suite whose probes cover eight semantic
+families absent from every stored ledger - watermark, compression, sorting,
+grouping, pagination, barcode, numbering and rounding - while the six ready cases
+keep `instruction_ready` and ten regression controls keep their declared reasons.
+The factor under test is the input suite only; no route, catalog or default
+routing change occurs during the review.
+
+The coordinator authored and froze `lab/intent_positive_wave5_cases.py`: 32 cases
+(6 ready, 10 regression controls, 16 probes, two per new family). Five exact-text
+collisions with stored modules were replaced with independent wording before
+freezing: `lexw5p_07` against the 2026-12-11 wave5 development set, and
+`lexw5p_11`, `lexw5p_13`, `lexw5p_14`, `lexw5p_16` against earlier promotion
+ledgers; two further collisions were found after the first replacements
+(`lexw5p_14` and `lexw5p_13`) and reworded once more before the final freeze.
+Final case hash
+`0b3934281ddac64d94707d851d365f98b771ca0dbd57719c1e828e701f7337d8` (sha256 over
+canonical `json.dumps(CASES, sort_keys=True, ensure_ascii=False)`); the final
+texts are unique and disjoint from every stored `lab/intent_*case*.py` module.
+The filename omits `lexical` so stored-lexical development globs do not consume
+the suite. `tests/test_intent_positive_wave5_cases.py` checks structure, labels,
+reason coverage, frozen hash and disjointness only; it never executes the route
+on the suite. Integrity tests passed 7/7; the full unittest harness passed 495
+tests with 3 skips and exit code 0.
+
+Predeclared acceptance for one deterministic review of the unchanged
+`route_lexical_positive` on this frozen suite: 6/6 ready cases return
+`instruction_ready`; zero false `instruction_ready` among the 26 must-abstain
+cases; 10/10 regression controls return their declared reason; 4/4 invalid
+inputs raise `ValueError`; no exceptions; 0 calls and 0 tokens; full unittest
+harness green. Promotion is granted only if all criteria hold; adoption remains
+a separate decision and no route, catalog or default routing change occurs
+during the review. No case is retuned before that review. If any criterion
+fails, promotion is denied for this cycle, the route stays experimental and
+unwired as default, the findings become the input to the next bounded stage, and
+this suite becomes a regression ledger. Consecutive candidate failures remain0;
+ACTIVE.
