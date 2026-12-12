@@ -2523,3 +2523,24 @@ test passed and no new blocker was inferred. No evaluation, retuning,
 promotion or adoption occurred. Next: account for the known harness blocker,
 then run exactly one predeclared evaluation on this frozen set. Consecutive
 candidate failures: 7; ACTIVE.
+
+## Reason-precedence tenth verification result — 2026-12-12 01:39 UTC
+
+The known harness blocker was accounted for before the run: the mandatory
+command still reports the five documented legacy independence-collision
+failures, while the boundary-10 integrity test passes; no new blocker was
+inferred. One deterministic evaluation of the unchanged
+`route_lexical_positive` then ran on the frozen 24-case set. The case hash
+matched `0617f08ef80cffd81a1ac840da3792207c0ce8e17e6b85e21f296b5a17a4ffde`,
+and the route hash remained
+`848c6f146b8aacf764d7c50a1b5dcd0da6596a01a605c65ff4c9522acd9e48e0`.
+
+Result: 22/24 statuses, zero false `instruction_ready`, two over-abstentions
+(`lexrb10_02`, `lexrb10_04`), and reason mismatches on
+`lexrb10_02`, `lexrb10_04`, `lexrb10_21`, and `lexrb10_23`. All 4/4 invalid
+inputs raised `ValueError`; calls/tokens were 0/0. Acceptance is denied; no
+rerun, retuning, promotion, route change, or default-routing change occurred.
+The full harness ran 527 tests with 3 skips and exited 1 on the five known
+legacy collisions. Next: author a new independently disjoint verification set
+after these failures; do not replay or retune this set. Consecutive candidate
+failures: 8; ACTIVE.
