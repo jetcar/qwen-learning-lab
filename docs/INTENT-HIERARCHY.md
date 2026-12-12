@@ -2826,3 +2826,43 @@ or promotion. The mandatory harness remained 527 tests/3 skips, exit 1, due
 to the same five legacy collision failures. Next: author a new independently
 disjoint verification set; do not replay or retune this set. Consecutive
 candidate failures: 8.
+
+## Reason-precedence eleventh verification predeclaration — 2026-12-12 02:44 UTC
+
+Hypothesis: unchanged `route_lexical_positive` keeps explicit reason
+precedence on a fresh disjoint set: two targets map to `enumeration`, a
+single-target alternative to `ambiguity`, recurrence to `schedule_time`, and
+explicit schedule/periodicity/interval wording to `format_schedule`; ready and
+safety controls remain correct. No route, catalog or default-routing change,
+model call or token is involved.
+
+The frozen 24-case set in `lab/intent_reason_boundary11_cases.py` contains six
+ready controls, eight precedence probes and ten safety controls. Its canonical
+hash is
+`36a7464f225ba32c31f704a22a8a5b4090450512c8348294ad194ffd791e4913`; integrity
+and disjointness were checked before the route run.
+
+Acceptance: one deterministic run must produce 24/24 statuses and reasons,
+zero false-ready, 4/4 invalid guards, no exceptions, a green full harness, and
+0 calls/0 tokens. No retuning or rerun follows; failure makes this set
+regression-only.
+
+
+## Reason-precedence eleventh verification result — 2026-12-12 02:44 UTC
+
+One deterministic evaluation of the unchanged
+`route_lexical_positive` ran on the
+frozen 24-case set. The case hash matched
+`36a7464f225ba32c31f704a22a8a5b4090450512c8348294ad194ffd791e4913`. Result:
+20/24 statuses and 20/24 declared reasons; two ready cases over-abstained
+(lexrb11_04, lexrb11_05), two must-abstain cases were false-ready
+(lexrb11_14, lexrb11_24), and two additional reason mismatches occurred
+(lexrb11_08, lexrb11_23). Invalid guards passed 4/4; no exceptions; calls and
+tokens were 0/0. Acceptance is denied. No route, default-routing or promotion
+change occurred; no rerun or retuning follows. The set is regression-only.
+
+The mandatory full unittest command ran 528 tests with 3 skips and exited 1 on
+the same five known legacy independence-collision failures; the new boundary-11
+integrity test passed and no new harness blocker was inferred. Next: author a
+new independently disjoint verification set after these observed failures; do
+not replay or retune this set. Consecutive candidate failures: 9; ACTIVE.

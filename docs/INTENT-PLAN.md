@@ -2544,3 +2544,43 @@ The full harness ran 527 tests with 3 skips and exited 1 on the five known
 legacy collisions. Next: author a new independently disjoint verification set
 after these failures; do not replay or retune this set. Consecutive candidate
 failures: 8; ACTIVE.
+
+## Reason-precedence eleventh verification predeclaration — 2026-12-12 02:44 UTC
+
+Hypothesis: unchanged `route_lexical_positive` preserves explicit precedence on a
+new independently worded set: two literal targets return `enumeration`,
+single-target alternatives return `ambiguity`, recurrence returns
+`schedule_time`, and explicit schedule/periodicity/interval wording returns
+`format_schedule`; ready controls stay ready and safety controls abstain.
+Route, catalog, default routing and model weights are frozen.
+
+The coordinator authored and froze 24 cases in
+`lab/intent_reason_boundary11_cases.py`; canonical case hash:
+`36a7464f225ba32c31f704a22a8a5b4090450512c8348294ad194ffd791e4913`.
+Texts are disjoint from prior stored case modules and failed ledgers, and the
+route was not run on this set before this predeclaration.
+
+Acceptance: one deterministic run must produce 24/24 status and reason matches,
+zero false `instruction_ready`, 4/4 invalid guards, no exceptions, a passing
+full unittest harness, and 0 calls/0 tokens. No retuning or rerun follows;
+failure makes this set regression-only.
+
+
+## Reason-precedence eleventh verification result — 2026-12-12 02:44 UTC
+
+One deterministic evaluation of the unchanged
+`route_lexical_positive` ran on the
+frozen 24-case set. The case hash matched
+`36a7464f225ba32c31f704a22a8a5b4090450512c8348294ad194ffd791e4913`. Result:
+20/24 statuses and 20/24 declared reasons; two ready cases over-abstained
+(lexrb11_04, lexrb11_05), two must-abstain cases were false-ready
+(lexrb11_14, lexrb11_24), and two additional reason mismatches occurred
+(lexrb11_08, lexrb11_23). Invalid guards passed 4/4; no exceptions; calls and
+tokens were 0/0. Acceptance is denied. No route, default-routing or promotion
+change occurred; no rerun or retuning follows. The set is regression-only.
+
+The mandatory full unittest command ran 528 tests with 3 skips and exited 1 on
+the same five known legacy independence-collision failures; the new boundary-11
+integrity test passed and no new harness blocker was inferred. Next: author a
+new independently disjoint verification set after these observed failures; do
+not replay or retune this set. Consecutive candidate failures: 9; ACTIVE.
