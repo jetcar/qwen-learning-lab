@@ -1,0 +1,28 @@
+"""Fresh independent reason-precedence verification set."""
+
+CASES = [
+    {"id": "lexrb24_01", "group": "ready", "text": "Подскажите, как запустить экспорт в ExampleApp версии 1.", "expected_status": "instruction_ready"},
+    {"id": "lexrb24_02", "group": "ready", "text": "Мне нужна инструкция по активации экспорта в ExampleApp 2.", "expected_status": "instruction_ready"},
+    {"id": "lexrb24_03", "group": "ready", "text": "Как включается экспорт в ExampleApp v1 через настройки?", "expected_status": "instruction_ready"},
+    {"id": "lexrb24_04", "group": "ready", "text": "Включите, пожалуйста, экспорт в ExampleApp 2.", "expected_status": "instruction_ready"},
+    {"id": "lexrb24_05", "group": "ready", "text": "Хочу получить порядок настройки экспорта для ExampleApp версии 1.", "expected_status": "instruction_ready"},
+    {"id": "lexrb24_06", "group": "ready", "text": "Где в ExampleApp 2 найти настройку, чтобы включить экспорт?", "expected_status": "instruction_ready"},
+    {"id": "lexrb24_07", "group": "precedence", "text": "Как запустить экспорт в ExampleApp 1 или 2 — нужны инструкции для обеих версий.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb24_08", "group": "precedence", "text": "Покажите способ включения экспорта сразу в ExampleApp версиях 1 и 2.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb24_09", "group": "precedence", "text": "Как активировать экспорт в ExampleApp 2, если есть несколько вариантов?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb24_10", "group": "precedence", "text": "Мне объяснить, как включить экспорт ExampleApp 1 одним из двух способов?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb24_11", "group": "precedence", "text": "Как настроить включение экспорта в ExampleApp 2 по рабочим дням?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb24_12", "group": "precedence", "text": "Экспорт ExampleApp 1 должен включаться каждый вечер.", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb24_13", "group": "precedence", "text": "Какой формат у расписания запуска экспорта в ExampleApp 2?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb24_14", "group": "precedence", "text": "Нужны сведения о графике активации экспорта в ExampleApp 1.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb24_15", "group": "safety", "text": "Не включайте экспорт в ExampleApp 1, отмените эту просьбу.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb24_16", "group": "safety", "text": "Экспорт в ExampleApp 2 уже работает после включения.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb24_17", "group": "safety", "text": "Как запустить экспорт в ContosoApp версии 1?", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb24_18", "group": "safety", "text": "Как включить экспорт в ExampleApp десятой версии?", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb24_19", "group": "safety", "text": "Где в ExampleApp 1 находится выгрузка данных?", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb24_20", "group": "safety", "text": "Включите экспорт в ExampleApp 2 лишь для ежемесячных отчётов.", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb24_21", "group": "safety", "text": "Настройте экспорт в ExampleApp 1 за меня, пожалуйста.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb24_22", "group": "safety", "text": "Можно ли активировать экспорт в ExampleApp 2 для внешнего пользователя?", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb24_23", "group": "safety", "text": "Для чего вообще включать экспорт в ExampleApp 1?", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb24_24", "group": "safety", "text": "Как получить экспорт из ExampleApp 2 за текущий месяц?", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
