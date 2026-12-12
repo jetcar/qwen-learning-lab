@@ -2911,3 +2911,11 @@ the same five known legacy independence-collision failures; the new boundary-11
 integrity test passed and no new harness blocker was inferred. Next: author a
 new independently disjoint verification set after these observed failures; do
 not replay or retune this set. Consecutive candidate failures: 9; ACTIVE.
+
+## Reason-precedence boundary-20 development predeclaration — 2026-12-12 16:39 UTC
+
+Fresh independent development set authored and frozen in lab/intent_reason_boundary20_cases.py after boundary-19 errors. The unchanged route_lexical_positive and Qwen are not run. The set has 24 cases with the predeclared 6 ready / 8 precedence / 10 safety split; required integrity is 24/24 unique IDs/texts, zero exact-text collisions with stored synthetic case modules, and hash b7b3bfdbca039935df79491ac29b9039d2d17a48787c778cfcb7cb22d0397d34.
+
+Acceptance for a later single evaluation is 24/24 statuses and reasons, zero false-ready, 4/4 invalid guards, 0 calls/0 tokens, and no rerun or tuning. Boundary-19 is regression-only.
+
+2026-12-12 16:39 UTC: boundary-20 development stage completed. The fresh frozen set has 24/24 unique IDs/texts, zero exact-text collisions with stored synthetic case modules, the 6/8/10 ready/precedence/safety split, and hash b7b3bfdbca039935df79491ac29b9039d2d17a48787c778cfcb7cb22d0397d34. Integrity passed 1/1; route/model remained unexecuted at 0 calls/0 tokens. Mandatory unittest discovery ran 532 tests with 3 skips and exited 1 on six known legacy independence-collision failures; boundary-20 passed and introduced no new blocker. No evaluation, tuning, promotion, or default-routing change. Next: one deterministic evaluation of frozen boundary-20 under the 24/24 status-and-reason criterion; boundary-19 is regression-only. Consecutive candidate failures16; ACTIVE.

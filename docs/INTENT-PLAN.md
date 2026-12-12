@@ -2628,3 +2628,11 @@ the same five known legacy independence-collision failures; the new boundary-11
 integrity test passed and no new harness blocker was inferred. Next: author a
 new independently disjoint verification set after these observed failures; do
 not replay or retune this set. Consecutive candidate failures: 9; ACTIVE.
+
+## Reason-precedence boundary-20 development predeclaration — 2026-12-12 16:39 UTC
+
+Hypothesis: a fresh set with materially changed wording and signal placement will independently test the unchanged route_lexical_positive status and blocked-reason precedence after boundary-19 errors, without replaying that regression ledger. The coordinator authored and froze 24 synthetic cases in lab/intent_reason_boundary20_cases.py: 6 ready, 8 precedence, and 10 safety. Integrity requires 24/24 unique IDs/texts, zero exact-text collisions with stored synthetic case modules, and canonical hash b7b3bfdbca039935df79491ac29b9039d2d17a48787c778cfcb7cb22d0397d34.
+
+This is development-only: route/model execution is forbidden (0 calls, 0 tokens), with no code or default-routing change. The next single deterministic evaluation, if authorized, must match 24/24 statuses and declared reasons, produce zero false-ready decisions and 4/4 invalid guards; any failure denies the claim without rerun or retuning. Mandatory unittest discovery is run for this stage. Boundary-19 remains regression-only.
+
+2026-12-12 16:39 UTC: boundary-20 development stage completed. The coordinator authored and froze 24 fresh synthetic cases with 24/24 unique IDs/texts, zero exact-text collisions with stored synthetic case modules, the 6/8/10 ready/precedence/safety split, and hash b7b3bfdbca039935df79491ac29b9039d2d17a48787c778cfcb7cb22d0397d34. Integrity test passed 1/1; route/model execution remained 0 calls/0 tokens. Mandatory unittest discovery ran 532 tests with 3 skips and exited 1 on six known legacy independence-collision failures; boundary-20 integrity passed and introduced no new blocker. No evaluation, tuning, promotion, or default-routing change. Next: one deterministic evaluation of frozen boundary-20 under the predeclared 24/24 status-and-reason criterion; boundary-19 remains regression-only. Consecutive candidate failures16; ACTIVE.
