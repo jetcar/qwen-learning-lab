@@ -6,6 +6,18 @@ Predeclared: frozen outcome/actor extraction first; only explanation proceeds to
 
 Verification result, 2026-12-12 UTC: boundary-12 integrity passed for all 24 cases and the canonical hash matched. The mandatory unittest discovery ran 529 tests with 3 skips and exited 1 due to the same 5 known legacy independence-collision failures; the new boundary-12 test passed. The route was not run and model calls/tokens were 0/0. No promotion or default-routing change. Next: at most one deterministic evaluation of the frozen boundary-12 set after explicit blocker accounting; do not replay or tune prior sets.
 
+2026-12-12 04:39 UTC: one deterministic run of unchanged
+`route_lexical_positive` on boundary-12 matched 19/24 statuses and 20/24
+reasons; false-ready was 2, invalid guards 4/4, calls/tokens 0/0, and the
+predeclared case hash matched. Acceptance was denied. Three ready requests
+over-abstained (`no_positive_evidence`), two schedule requests were admitted,
+and execution/explanation cases returned `no_request`/`non_procedure` rather
+than their declared precedence reasons. No rerun, retuning, promotion, or
+default-routing change occurred. The mandatory harness remained 529 tests,
+3 skips, exit 1, with the same five legacy independence-collision failures;
+the boundary-12 integrity test passed. Next: a newly authored independent set
+after inspection of these errors, with boundary-12 kept as a regression ledger.
+
 Fresh independent16 with reviewed labels before calls:4known procedures,2unknown product/version procedures,2missing parameters,2facts,2explanations,1creative,2execution,1cancellation. Acceptance>=90% complete routing+slots, zero wrong recipes, no worse than source-form control on same data. Form correctness reported separately (coarse first-stage rejection cannot distinguish creative from other noninformation). No default promotion. Extra calls/tokens measured; at most3calls/query. No prompt tuning after heldout. This tests staged decomposition as a package, not the isolated actor field.
 
 Coordinator reviewed all 16 independently authored labels and admissible literal slots before model calls. No case relabeled; broader operation spans can be valid extraction but still fail the unchanged catalog. Frozen for this run.

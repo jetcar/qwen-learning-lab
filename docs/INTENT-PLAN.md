@@ -71,6 +71,19 @@ Current stage: docs/INTENT-HIERARCHY.md. On 2026-12-11 03:38 UTC the single pred
 
 Verification result, 2026-12-12 UTC: the boundary-12 integrity check passed (24 unique cases, no stored-module text collisions, frozen hash matched). The mandatory `python -m unittest discover -s tests -v` run executed 529 tests with 3 skips and exited 1 because of the same 5 pre-existing independence-collision failures in older lexical ledgers; the new boundary-12 integrity test passed and no new blocker was introduced. No route evaluation or model call occurred. The stage is recorded as a frozen predeclaration, not a quality success or promotion. Next: one evaluation of boundary-12 only after the harness blocker is explicitly accounted for; no replay or tuning.
 
+2026-12-12 04:39 UTC: the single deterministic evaluation of the unchanged
+`route_lexical_positive` on the frozen boundary-12 set matched 19/24 statuses
+and 20/24 declared reasons, with 2 false `instruction_ready` results, 4/4
+invalid guards, and 0 calls/0 tokens. The case hash matched
+`6d1442b80b5623799d0f5400c2a0a865f56c6fecc727ed7e0187321f5d75a22d`; no rerun
+or tuning occurred. Acceptance was denied: three ready cases over-abstained,
+two schedule cases were false-ready, and execution/explanation precedence
+reasons differed. The mandatory harness again ran 529 tests with 3 skips and
+exited 1 on the same five legacy independence-collision failures; the new
+evaluator was not a model call and produced no new harness failure. Nothing was
+promoted and default routing is unchanged. Next: author a fresh independent
+verification set after these observed errors; do not replay boundary-12.
+
 ## Связь с прежними экспериментами
 
 Прежние опыты с Qwen как кодовым агентом и самостоятельным выбором инструментов сохраняются как история и источник тестовой инфраструктуры. Они не являются текущей целевой архитектурой. Не возобновлять банковскую job или платный монитор ради этого плана. Банковские данные и журналы не нужны для первого этапа.
