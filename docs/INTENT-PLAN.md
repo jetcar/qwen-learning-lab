@@ -1,5 +1,9 @@
 # Постоянный план: понимание намерения и отдельная логика
 
+2026-12-13 00:38 UTC predeclaration: development-only boundary-25 authoring/freeze. Hypothesis: unchanged `route_lexical_positive` will preserve statuses and blocked-reason precedence on a fresh materially reworded 24-case set after boundary-24 errors. Acceptance for the next single deterministic evaluation: 24/24 statuses and declared reasons, zero false-ready, 4/4 invalid guards, 0 calls/0 tokens, and matching canonical hash; this stage runs no route/model evaluation, rerun, tuning, promotion, or default-routing change.
+
+2026-12-13 00:39 UTC: authored and froze `lab/intent_reason_boundary25_cases.py` with 24/24 unique IDs/texts, the declared 6/8/10 ready/precedence/safety split, zero exact-text collisions with stored synthetic case modules, and canonical hash `95f71780d6611d2703e84944a14d45486c953db467f4a4948010fd2656b13510`. No route or model call occurred; calls/tokens 0/0. Mandatory unittest discovery ran 535 tests with 3 skips and exited 1 on 9 pre-existing legacy integrity-collision failures; no new boundary-25 test was exercised. No evaluation, tuning, promotion, or default-routing change. Next: one deterministic evaluation of the frozen boundary-25 set, then stop; boundary-24 is regression-only. Consecutive candidate failures remain21; ACTIVE.
+
 Дата решения: 2026-12-01. Статус: реализован ограниченный Intent v1 с локальной Qwen и синтетическим каталогом; качество модели не прошло критерий приёмки. Результаты: docs/INTENT-V1.md, docs/INTENT-V2.md docs/INTENT-SPLIT.md docs/INTENT-CLASSIFICATION.md и docs/INTENT-SEMANTIC.md.
 
 ## Цель и обязательная граница
