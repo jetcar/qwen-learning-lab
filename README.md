@@ -9,7 +9,7 @@
 С 1 декабря 2026 основное направление — понимание намерения пользователя: Qwen только извлекает структуру запроса, а решение о следующем шаге принимает отдельная детерминированная логика. План: [docs/INTENT-PLAN.md](docs/INTENT-PLAN.md); журнал результатов: [docs/INTENT-HIERARCHY.md](docs/INTENT-HIERARCHY.md).
 
 <!-- CYCLE-STATUS:START -->
-**Последний цикл — 2026-12-15 12:40 UTC.** Boundary-44 evaluation denied: 18/24 statuses, 7/18 reasons, false-ready 1, guards 4/4; reported hash mismatched frozen hash. Unittest 557/3, same 9 known legacy failures. Далее — resolve evaluator hash serialization, then author a fresh set; no replay. Latest commit `a339a7c`.
+**Последний цикл — 2026-12-15 13:39 UTC.** Boundary-44 serialization resolved: 24 cases byte-identical to `5f28f3a`; canonical hash `8b7e0319…`, compact evaluator hash `6570087e…`, route/model calls 0/0. Unittest 557/3, same 9 known legacy failures. Далее — author a fresh independent set; no boundary-44 replay. Latest commit `467770b`.
 <!-- CYCLE-STATUS:END -->
 
 Этот блок обновляется автоматически после каждого часового цикла. Результаты: `runs/` (локально, вне Git), сводка последнего цикла — `runs/LATEST-CYCLE.md` и `%LOCALAPPDATA%\qwen-agent\cycle-logs\LATEST.md`. Каждый часовой прогон — отдельная сессия OpenCode `qwen-cycle ...`.
