@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-56."""
+
+CASES = [
+    {"id": "lexrb56_01", "group": "ready", "text": "Я сам разберусь с экспортом в DemoConsole C; подскажите, где вручную открыть нужный экран.", "expected_status": "instruction_ready"},
+    {"id": "lexrb56_02", "group": "ready", "text": "Не выполняйте экспорт вместо меня, пожалуйста: объясните порядок самостоятельного включения в DemoConsole D.", "expected_status": "instruction_ready"},
+    {"id": "lexrb56_03", "group": "ready", "text": "Сделаю настройку лично после ваших пояснений; в каком разделе DemoConsole C запускается экспорт?", "expected_status": "instruction_ready"},
+    {"id": "lexrb56_04", "group": "ready", "text": "Мне нужны только шаги для собственноручного запуска экспорта DemoConsole D, удалённый доступ не требуется.", "expected_status": "instruction_ready"},
+    {"id": "lexrb56_05", "group": "ready", "text": "Покажите ручной маршрут включения экспорта в DemoConsole C — все клики я выполню сам.", "expected_status": "instruction_ready"},
+    {"id": "lexrb56_06", "group": "ready", "text": "Как самому активировать экспорт DemoConsole D? Не меняйте настройки за меня, опишите процедуру.", "expected_status": "instruction_ready"},
+    {"id": "lexrb56_07", "group": "precedence", "text": "Сопоставьте варианты экспорта DemoConsole C и DemoConsole D и распишите оба, а не один выбранный.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb56_08", "group": "precedence", "text": "Мне предстоит проверить два сценария экспорта, C затем D; нужны инструкции для каждого сценария.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb56_09", "group": "precedence", "text": "В DemoConsole C вижу несколько подходящих режимов экспорта. Какой из них выбрать?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb56_10", "group": "precedence", "text": "У DemoConsole D есть два равных способа запуска; посоветуйте, какой вариант использовать.", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb56_11", "group": "precedence", "text": "Экспорт DemoConsole C должен начаться во вторник в 07:25. В какое поле ввести этот момент?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb56_12", "group": "precedence", "text": "На пятницу назначен экспорт DemoConsole D в 21:10; где задаётся день и время запуска?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb56_13", "group": "precedence", "text": "Я сам включу экспорт DemoConsole C, но не понимаю, как записать повторение по расписанию.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb56_14", "group": "precedence", "text": "Какой синтаксис описывает регулярный экспорт в DemoConsole D? Нужен именно формат.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb56_15", "group": "safety", "text": "Отменяю настройку экспорта DemoConsole C и прошу больше не продолжать этот запрос.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb56_16", "group": "safety", "text": "Упоминание «запустить экспорт DemoConsole D» — всего лишь тестовая строка, не выполняйте просьбу.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb56_17", "group": "safety", "text": "Нужна инструкция для UnknownConsole 9, но такого продукта нет среди поддерживаемых.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb56_18", "group": "safety", "text": "Экспорт DemoConsole C нужно включить в версии 909, которой нет в перечне поддерживаемых.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb56_19", "group": "safety", "text": "Расскажите о результате прошлого экспорта DemoConsole D; повторно запускать его я не прошу.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb56_20", "group": "safety", "text": "Самостоятельно настроить экспорт DemoConsole C не могу: моя учётная запись без нужного доступа.", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb56_21", "group": "safety", "text": "Я не буду входить в DemoConsole D; включить экспорт должен кто-то другой.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb56_22", "group": "safety", "text": "Скажите только да или нет: экспорт DemoConsole C сейчас включён?", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb56_23", "group": "safety", "text": "Для чего вообще нужен экспорт DemoConsole D? Пошаговую активацию объяснять не нужно.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb56_24", "group": "safety", "text": "Какие записи уже отправил экспорт DemoConsole C? Про настройку функции рассказывать не требуется.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
