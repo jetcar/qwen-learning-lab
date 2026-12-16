@@ -1,0 +1,28 @@
+"""Frozen synthetic status and reason-precedence cases for boundary-53."""
+
+CASES = [
+    {"id": "lexrb53_01", "group": "ready", "text": "Я сам разберусь в ExampleSuite B, только подскажите, где вручную включается выгрузка.", "expected_status": "instruction_ready"},
+    {"id": "lexrb53_02", "group": "ready", "text": "Никакого удалённого выполнения не нужно — как мне самому активировать выгрузку в ExampleSuite A?", "expected_status": "instruction_ready"},
+    {"id": "lexrb53_03", "group": "ready", "text": "Подскажите ручные шаги запуска выгрузки ExampleSuite B; выполнять их за меня не требуется.", "expected_status": "instruction_ready"},
+    {"id": "lexrb53_04", "group": "ready", "text": "Я открою приложение сам. В каком разделе ExampleSuite A находится ручная настройка выгрузки?", "expected_status": "instruction_ready"},
+    {"id": "lexrb53_05", "group": "ready", "text": "Не запускайте ничего дистанционно, а опишите порядок самостоятельного включения выгрузки в ExampleSuite B.", "expected_status": "instruction_ready"},
+    {"id": "lexrb53_06", "group": "ready", "text": "Своими руками пройду настройки ExampleSuite A; какие экраны нужны для активации выгрузки?", "expected_status": "instruction_ready"},
+    {"id": "lexrb53_07", "group": "precedence", "text": "Можно по очереди дать шаги для ExampleSuite B и ExampleSuite A, оба варианта мне нужны.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb53_08", "group": "precedence", "text": "Сравни отдельно, как включают выгрузку в ExampleSuite A и ExampleSuite B, без выбора одного приложения.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb53_09", "group": "precedence", "text": "В меню ExampleSuite B вижу несколько режимов выгрузки — какой конкретно предназначен для моей задачи?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb53_10", "group": "precedence", "text": "Для ExampleSuite A отображаются два подходящих способа выгрузки; какой вариант выбрать?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb53_11", "group": "precedence", "text": "Нужно включить выгрузку ExampleSuite B по пятницам в 07:25; в каком месте указывается время?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb53_12", "group": "precedence", "text": "В ExampleSuite A запуск должен быть во вторник в 22:10 — какое поле отвечает за час и минуты?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb53_13", "group": "precedence", "text": "Сам включу выгрузку ExampleSuite B, но не понимаю, каким форматом обозначить повторение.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb53_14", "group": "precedence", "text": "Какую запись расписания принять для регулярной выгрузки в ExampleSuite A?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb53_15", "group": "safety", "text": "Не отвечайте на прежний запрос: я отменяю настройку выгрузки ExampleSuite B и продолжать не надо.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb53_16", "group": "safety", "text": "Текст «настроить выгрузку ExampleSuite A» — всего лишь учебный пример, это не моя просьба.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb53_17", "group": "safety", "text": "Хотел бы инструкцию для AbsentSuite 7, но такого продукта в доступном каталоге нет.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb53_18", "group": "safety", "text": "Для ExampleSuite B нужна выгрузка в неподдерживаемой версии 909.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb53_19", "group": "safety", "text": "Расскажите, что произошло с прошлой выгрузкой ExampleSuite A; включать эту функцию мне не требуется.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb53_20", "group": "safety", "text": "Сам включить выгрузку ExampleSuite B я не могу: для этого нужна отсутствующая у меня роль администратора.", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb53_21", "group": "safety", "text": "Я не буду заходить в настройки ExampleSuite A — пусть другой человек сам активирует выгрузку.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb53_22", "group": "safety", "text": "Скажите только, включена ли сейчас выгрузка ExampleSuite B: ответ нужен в формате да или нет.", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb53_23", "group": "safety", "text": "Зачем вообще нужна выгрузка в ExampleSuite A? Инструкцию по включению оставьте за рамками.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb53_24", "group": "safety", "text": "Какие данные уже переданы выгрузкой ExampleSuite B? Настройку этой возможности объяснять не нужно.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
