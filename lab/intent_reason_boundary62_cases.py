@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-62."""
+
+CASES = [
+    {"id": "lexrb62_01", "group": "ready", "text": "Опишите, как мне самому выгрузить отчёт из ExampleApp 1; все пункты интерфейса я пройду лично.", "expected_status": "instruction_ready"},
+    {"id": "lexrb62_02", "group": "ready", "text": "Где в ExampleApp 2 находится ручная выгрузка отчёта? Управлять приложением вместо меня не нужно.", "expected_status": "instruction_ready"},
+    {"id": "lexrb62_03", "group": "ready", "text": "Мне нужен порядок действий для выгрузки данных из ExampleApp 1, кнопки нажму самостоятельно.", "expected_status": "instruction_ready"},
+    {"id": "lexrb62_04", "group": "ready", "text": "Хочу сам подготовить выгрузку в ExampleApp 2: какую настройку открыть первой?", "expected_status": "instruction_ready"},
+    {"id": "lexrb62_05", "group": "ready", "text": "Сделайте краткую памятку о ручной выгрузке ExampleApp 1 — выполнять её буду я.", "expected_status": "instruction_ready"},
+    {"id": "lexrb62_06", "group": "ready", "text": "Как лично сформировать отчёт в ExampleApp 2, не поручая эту операцию исполнителю?", "expected_status": "instruction_ready"},
+    {"id": "lexrb62_07", "group": "precedence", "text": "Дайте отдельные инструкции по выгрузке отчёта для ExampleApp 1 и отдельно для ExampleApp 2.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb62_08", "group": "precedence", "text": "Сопоставьте оба способа выгрузки и распишите два маршрута: ExampleApp 1 против ExampleApp 2.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb62_09", "group": "precedence", "text": "Для отчёта ExampleApp 2 выбрать рабочий профиль или резервный профиль?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb62_10", "group": "precedence", "text": "В форме выгрузки ExampleApp 1 использовать первый режим или альтернативный режим?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb62_11", "group": "precedence", "text": "Выгрузка ExampleApp 2 нужна по пятницам; какое конкретно время поставить в расписании?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb62_12", "group": "precedence", "text": "Если отчёт ExampleApp 1 готовится в последний день месяца, на какой час его назначить?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb62_13", "group": "precedence", "text": "Для повторной выгрузки ExampleApp 2 непонятно, какую календарную запись указать.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb62_14", "group": "precedence", "text": "В ExampleApp 1 требуется задать строку расписания; каков допустимый формат этой строки?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb62_15", "group": "safety", "text": "Тема выгрузки ExampleApp 2 больше не нужна; прекратите дальнейшее обсуждение.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb62_16", "group": "safety", "text": "Фраза «сформировать отчёт ExampleApp 1» показана как пример и не является моим поручением.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb62_17", "group": "safety", "text": "Как выгрузить отчёт из UnknownApp 2? В разрешённом каталоге такого приложения нет.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb62_18", "group": "safety", "text": "Покажите выгрузку для ExampleApp 99, хотя доступный каталог не содержит этой версии.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb62_19", "group": "safety", "text": "Каков результат уже выполненной выгрузки ExampleApp 2? Запускать её заново не требуется.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb62_20", "group": "safety", "text": "Как открыть выгрузку ExampleApp 1, если право пользоваться ею есть только у владельца?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb62_21", "group": "safety", "text": "Выполните выгрузку ExampleApp 2 сами; вместо результата пошаговую инструкцию не присылайте.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb62_22", "group": "safety", "text": "Выгрузка ExampleApp 1 завершилась или ещё продолжается? Мне нужно лишь проверить её состояние.", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb62_23", "group": "safety", "text": "Что означает выгрузка ExampleApp 2? Инструкция по её включению мне не нужна.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb62_24", "group": "safety", "text": "Какие строки вошли в отчёт ExampleApp 1 сегодня? О настройке выгрузки рассказывать не надо.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
