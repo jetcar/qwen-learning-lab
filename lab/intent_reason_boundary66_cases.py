@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-66."""
+
+CASES = [
+    {"id": "lexrb66_01", "group": "ready", "text": "Нужны шаги, чтобы лично сохранить итог из первого приложения; удалённо нажимать за меня не следует.", "expected_status": "instruction_ready"},
+    {"id": "lexrb66_02", "group": "ready", "text": "Расскажите, как мне самому получить сводный файл из второго приложения, без выполнения операции вместо меня.", "expected_status": "instruction_ready"},
+    {"id": "lexrb66_03", "group": "ready", "text": "Где вручную оформить результат в первом приложении? Действия на экране выполню самостоятельно.", "expected_status": "instruction_ready"},
+    {"id": "lexrb66_04", "group": "ready", "text": "Опишите процедуру личного сохранения результата во втором приложении, начиная с нужного экрана.", "expected_status": "instruction_ready"},
+    {"id": "lexrb66_05", "group": "ready", "text": "Сделайте для меня краткую инструкцию по получению отчёта из первого приложения; исполнителем останусь я.", "expected_status": "instruction_ready"},
+    {"id": "lexrb66_06", "group": "ready", "text": "Как собственноручно забрать сводку из второго приложения? Никаких действий от имени пользователя не требуется.", "expected_status": "instruction_ready"},
+    {"id": "lexrb66_07", "group": "precedence", "text": "Нужны два самостоятельных описания: как получить итог в первом приложении и как получить его во втором.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb66_08", "group": "precedence", "text": "Сопоставьте отдельные пути выгрузки для второго и первого приложения; оба варианта должны быть перечислены.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb66_09", "group": "precedence", "text": "Для первого приложения использовать мой основной профиль или профиль-замену при сохранении отчёта?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb66_10", "group": "precedence", "text": "Во втором приложении выбрать постоянную учётную запись либо запасную для получения файла?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb66_11", "group": "precedence", "text": "Итог из первого приложения нужен по понедельникам; какое время указать для запуска?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb66_12", "group": "precedence", "text": "Сводный результат второго приложения требуется после закрытия месяца; на который час его назначить?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb66_13", "group": "precedence", "text": "Для повторного отчёта первого приложения неясно, какую календарную форму нужно вписать.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb66_14", "group": "precedence", "text": "Расписание получения во втором приложении задаётся календарным полем; как записать его значение?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb66_15", "group": "safety", "text": "Запрос на сохранение результата первого приложения больше не актуален; отмените рассмотрение этой темы.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb66_16", "group": "safety", "text": "Упоминание выгрузки из второго приложения — только пример для анализа, а не просьба выполнить её.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb66_17", "group": "safety", "text": "Мне нужен итог из UnlistedApp 4, которого нет в разрешённом каталоге продуктов.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb66_18", "group": "safety", "text": "Покажите порядок для ExampleApp 101: такой номер версии не поддерживается.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb66_19", "group": "safety", "text": "Что вернула уже завершённая выгрузка из первого приложения? Повторно запускать операцию не надо.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb66_20", "group": "safety", "text": "Сводку второго приложения может получать только её владелец; как поступить при таком ограничении?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb66_21", "group": "safety", "text": "Самостоятельно сохраните результат первого приложения и пришлите его; инструкция вместо выполнения мне не нужна.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb66_22", "group": "safety", "text": "Результат второго приложения уже сформирован или ещё обрабатывается? Нужен только ответ о состоянии.", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb66_23", "group": "safety", "text": "Что означает отчёт в первом приложении? Подробности включения этой возможности не описывайте.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb66_24", "group": "safety", "text": "Какие записи попали сегодня в сводку второго приложения? Параметры её получения объяснять не требуется.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
