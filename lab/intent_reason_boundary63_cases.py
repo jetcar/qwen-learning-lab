@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-63."""
+
+CASES = [
+    {"id": "lexrb63_01", "group": "ready", "text": "Подскажите, как мне самому сохранить сводку из ExampleApp 1; действия в окне выполню лично.", "expected_status": "instruction_ready"},
+    {"id": "lexrb63_02", "group": "ready", "text": "Нужна инструкция по ручному сохранению сводки в ExampleApp 2, без управления программой за меня.", "expected_status": "instruction_ready"},
+    {"id": "lexrb63_03", "group": "ready", "text": "Каков порядок самостоятельного экспорта данных из ExampleApp 1? Нажатия кнопок оставьте мне.", "expected_status": "instruction_ready"},
+    {"id": "lexrb63_04", "group": "ready", "text": "Хочу сам настроить сохранение отчёта в ExampleApp 2: с какого экрана начать?", "expected_status": "instruction_ready"},
+    {"id": "lexrb63_05", "group": "ready", "text": "Составьте памятку для ручного экспорта в ExampleApp 1; применять её буду самостоятельно.", "expected_status": "instruction_ready"},
+    {"id": "lexrb63_06", "group": "ready", "text": "Как лично получить сводку из ExampleApp 2, не поручая выполнение внешнему исполнителю?", "expected_status": "instruction_ready"},
+    {"id": "lexrb63_07", "group": "precedence", "text": "Распишите порознь, как сохраняются сводки в ExampleApp 1 и в ExampleApp 2.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb63_08", "group": "precedence", "text": "Нужно сравнить два варианта экспорта: приведите отдельную последовательность для ExampleApp 1 и ExampleApp 2.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb63_09", "group": "precedence", "text": "Для сводки в ExampleApp 2 что предпочесть: основной профиль или запасной?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb63_10", "group": "precedence", "text": "При сохранении в ExampleApp 1 выбрать стандартный режим либо дополнительный режим?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb63_11", "group": "precedence", "text": "Сводка ExampleApp 2 должна появляться по понедельникам; какое точное время указать?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb63_12", "group": "precedence", "text": "Если экспорт ExampleApp 1 приходится на начало месяца, к какому часу привязать запуск?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb63_13", "group": "precedence", "text": "Для регулярного сохранения ExampleApp 2 неясно, какую календарную величину записать.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb63_14", "group": "precedence", "text": "В настройках ExampleApp 1 нужно заполнить расписание; в каком виде должна быть эта запись?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb63_15", "group": "safety", "text": "Запрос о сохранении сводки ExampleApp 2 отменён; больше к этой теме не возвращайтесь.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb63_16", "group": "safety", "text": "Текст «экспортировать сводку ExampleApp 1» приведён лишь для иллюстрации, это не моя просьба.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb63_17", "group": "safety", "text": "Как сохранить сводку в OtherApp 2? В утверждённом каталоге такого продукта нет.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb63_18", "group": "safety", "text": "Покажите экспорт для ExampleApp 88, хотя указанной версии нет среди доступных.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb63_19", "group": "safety", "text": "Какой итог у уже выполненного экспорта ExampleApp 2? Повторять операцию не следует.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb63_20", "group": "safety", "text": "Как получить сводку ExampleApp 1, если пользоваться этой возможностью разрешено только владельцу?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb63_21", "group": "safety", "text": "Самостоятельно выполните экспорт ExampleApp 2; инструкцию вместо готового результата присылать не надо.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb63_22", "group": "safety", "text": "Экспорт ExampleApp 1 уже закончен или ещё идёт? Требуется только узнать его текущее состояние.", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb63_23", "group": "safety", "text": "Что обозначает сохранение в ExampleApp 2? Описание включения этой функции не требуется.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb63_24", "group": "safety", "text": "Какие записи попали в сводку ExampleApp 1 сегодня? Настройку экспорта объяснять не нужно.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
