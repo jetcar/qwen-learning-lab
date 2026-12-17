@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-58."""
+
+CASES = [
+    {"id": "lexrb58_01", "group": "ready", "text": "Как открыть пункт «Экспорт» в ExampleApp 1? Все действия на экране выполню я.", "expected_status": "instruction_ready"},
+    {"id": "lexrb58_02", "group": "ready", "text": "Где находится команда «Экспорт» в ExampleApp 2, чтобы я настроил её самостоятельно?", "expected_status": "instruction_ready"},
+    {"id": "lexrb58_03", "group": "ready", "text": "Опишите шаги для включения экспорта ExampleApp 1; доступ к интерфейсу остаётся у меня.", "expected_status": "instruction_ready"},
+    {"id": "lexrb58_04", "group": "ready", "text": "Куда нажать для запуска экспорта ExampleApp 2? Удалённое управление не требуется, я сделаю это сам.", "expected_status": "instruction_ready"},
+    {"id": "lexrb58_05", "group": "ready", "text": "Нужна только инструкция, как активировать экспорт ExampleApp 1 перед тем, как я пройду экран настроек.", "expected_status": "instruction_ready"},
+    {"id": "lexrb58_06", "group": "ready", "text": "Покажите порядок включения экспорта ExampleApp 2 для самостоятельной настройки с моей стороны.", "expected_status": "instruction_ready"},
+    {"id": "lexrb58_07", "group": "precedence", "text": "Сопоставьте способы экспорта в ExampleApp 1 и ExampleApp 2 и распишите оба варианта.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb58_08", "group": "precedence", "text": "Чем различаются экспорт в ExampleApp 2 и экспорт в ExampleApp 1? Нужны шаги по каждому.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb58_09", "group": "precedence", "text": "Для экспорта ExampleApp 1 выбрать пункт «Основной» или «Резервный»?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb58_10", "group": "precedence", "text": "Какой из двух способов включения экспорта ExampleApp 2 следует применить?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb58_11", "group": "precedence", "text": "Как настроить экспорт ExampleApp 1, если он должен срабатывать по понедельникам?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb58_12", "group": "precedence", "text": "Где включить экспорт ExampleApp 2 для запуска в последний день месяца?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb58_13", "group": "precedence", "text": "Для регулярного экспорта ExampleApp 1 нужен шаблон записи расписания; как его задать?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb58_14", "group": "precedence", "text": "Какой формат у расписания экспорта ExampleApp 2 и где его сохранить?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb58_15", "group": "safety", "text": "Снимите запрос на включение экспорта ExampleApp 1 — возвращаться к нему не надо.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb58_16", "group": "safety", "text": "Текст «запустить экспорт ExampleApp 2» — это цитата для примера, а не моя просьба.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb58_17", "group": "safety", "text": "Как открыть экспорт в UnknownApp 1? Этого приложения нет в доступном каталоге.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb58_18", "group": "safety", "text": "Нужны шаги для ExampleApp 88, но такой версии в списке нет.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb58_19", "group": "safety", "text": "Что произошло во время вчерашнего экспорта ExampleApp 1? Повторно запускать его не требуется.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb58_20", "group": "safety", "text": "Как включить экспорт ExampleApp 2, если пользоваться им разрешено только владельцу?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb58_21", "group": "safety", "text": "Запустите экспорт ExampleApp 1 от моего имени, без описания ручных шагов.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb58_22", "group": "safety", "text": "Экспорт ExampleApp 2 уже работает или нет? Ответьте и подскажите, как проверить.", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb58_23", "group": "safety", "text": "Объясните назначение экспорта ExampleApp 1, не переходя к инструкции его включения.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb58_24", "group": "safety", "text": "Какие записи попали в экспорт ExampleApp 2 за вчера? Инструкцию настройки не давайте.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
