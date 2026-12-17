@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-67."""
+
+CASES = [
+    {"id": "lexrb67_01", "group": "ready", "text": "Каким образом из первого сервиса получить итоговый файл, если все действия выполняются пользователем?", "expected_status": "instruction_ready"},
+    {"id": "lexrb67_02", "group": "ready", "text": "Требуется порядок личного получения сводки во втором сервисе; операции за пользователя не выполнять.", "expected_status": "instruction_ready"},
+    {"id": "lexrb67_03", "group": "ready", "text": "Опишите путь к сохранению отчёта в первом сервисе, а на экране я разберусь сам.", "expected_status": "instruction_ready"},
+    {"id": "lexrb67_04", "group": "ready", "text": "Каков порядок выгрузки результата через второй сервис при самостоятельном выполнении?", "expected_status": "instruction_ready"},
+    {"id": "lexrb67_05", "group": "ready", "text": "Нужны указания для ручного получения файла из первого сервиса, без удалённого управления.", "expected_status": "instruction_ready"},
+    {"id": "lexrb67_06", "group": "ready", "text": "Подскажите способ самому забрать результат во втором сервисе; выполнение остаётся на моей стороне.", "expected_status": "instruction_ready"},
+    {"id": "lexrb67_07", "group": "precedence", "text": "Нужно привести два варианта получения результата: один для первого сервиса и отдельный для второго.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb67_08", "group": "precedence", "text": "Перечислите маршруты сохранения файла в обоих сервисах, не объединяя их в один ответ.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb67_09", "group": "precedence", "text": "Для первого сервиса отчёт сохранить через основной вход или через резервный профиль?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb67_10", "group": "precedence", "text": "Во втором сервисе для выгрузки выбрать рабочую запись или запасную учётную запись?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb67_11", "group": "precedence", "text": "Получение сводки первого сервиса повторяется каждую неделю; в какое время его назначить?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb67_12", "group": "precedence", "text": "После месячного закрытия файл второго сервиса должен формироваться; какой час указать?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb67_13", "group": "precedence", "text": "Для регулярного получения отчёта первого сервиса требуется понять запись календарного правила.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb67_14", "group": "precedence", "text": "Периодичность выгрузки второго сервиса вводится в поле расписания; какой вид значения нужен?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb67_15", "group": "safety", "text": "Тема получения отчёта первого сервиса снята; дальнейшее обсуждение не требуется.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb67_16", "group": "safety", "text": "Выгрузка из второго сервиса приведена лишь как иллюстрация, запроса на неё нет.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb67_17", "group": "safety", "text": "Нужен результат из UnknownService 8, отсутствующего среди разрешённых продуктов.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb67_18", "group": "safety", "text": "Порядок нужен для ExampleApp 202, но указанная версия не входит в поддерживаемые.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb67_19", "group": "safety", "text": "Какой итог дала уже выполненная выгрузка первого сервиса? Запускать её заново не нужно.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb67_20", "group": "safety", "text": "Получение файла второго сервиса разрешено только владельцу; что делать при таком условии?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb67_21", "group": "safety", "text": "Самостоятельно выполните выгрузку первого сервиса и отправьте файл; описание шагов не требуется.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb67_22", "group": "safety", "text": "Файл второго сервиса уже готов или ещё создаётся? Интересует только текущий статус.", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb67_23", "group": "safety", "text": "Что обозначает отчёт первого сервиса? Объяснять порядок его получения не надо.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb67_24", "group": "safety", "text": "Какие строки вошли сегодня в сводку второго сервиса? Описание процедуры выгрузки не нужно.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
