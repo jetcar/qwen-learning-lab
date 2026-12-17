@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-65."""
+
+CASES = [
+    {"id": "lexrb65_01", "group": "ready", "text": "Дайте мне порядок действий для личного сохранения итогов в первом приложении; кнопки нажму сам.", "expected_status": "instruction_ready"},
+    {"id": "lexrb65_02", "group": "ready", "text": "Как самому выгрузить сводные данные из второго приложения? Управлять экраном вместо меня не нужно.", "expected_status": "instruction_ready"},
+    {"id": "lexrb65_03", "group": "ready", "text": "Опишите, где в интерфейсе первого приложения вручную оформить отчёт — выполнение оставьте мне.", "expected_status": "instruction_ready"},
+    {"id": "lexrb65_04", "group": "ready", "text": "Мне требуется самостоятельная процедура сохранения в приложении номер два, начиная с нужного раздела.", "expected_status": "instruction_ready"},
+    {"id": "lexrb65_05", "group": "ready", "text": "Составьте памятку, по которой я лично заберу результат из первого приложения, без удалённых действий.", "expected_status": "instruction_ready"},
+    {"id": "lexrb65_06", "group": "ready", "text": "Подскажите ручной способ получить отчёт во втором приложении; исполнителем буду я.", "expected_status": "instruction_ready"},
+    {"id": "lexrb65_07", "group": "precedence", "text": "Опишите двумя отдельными маршрутами получение результата: один относится к первому приложению, второй — ко второму.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb65_08", "group": "precedence", "text": "Сравнить нужно два способа выгрузки, с самостоятельным описанием для приложения номер два и для приложения номер один.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb65_09", "group": "precedence", "text": "Для отчёта в первом приложении оставить основной профиль или переключиться на запасной?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb65_10", "group": "precedence", "text": "При сохранении из приложения номер два выбрать стандартную учётную запись либо дополнительную?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb65_11", "group": "precedence", "text": "Выгрузка первого приложения ожидается по пятницам; какое значение времени задать?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb65_12", "group": "precedence", "text": "Если сводный файл второго приложения нужен в конце месяца, на какой час запланировать получение?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb65_13", "group": "precedence", "text": "Для регулярного отчёта первого приложения непонятно, какую запись календаря следует указать.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb65_14", "group": "precedence", "text": "Поле периодичности во втором приложении принимает календарное значение; в каком виде его записать?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb65_15", "group": "safety", "text": "Просьбу о сохранении из первого приложения я отменяю; эту операцию больше не рассматривайте.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb65_16", "group": "safety", "text": "Фраза «выгрузить отчёт из второго приложения» приведена для разбора, а не является моим запросом.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb65_17", "group": "safety", "text": "Нужно получить данные через OtherApp 3, но такого продукта нет в разрешённом списке.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb65_18", "group": "safety", "text": "Покажите способ для ExampleApp 99: этой версии нет среди поддерживаемых вариантов.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb65_19", "group": "safety", "text": "Каков результат уже выполненной выгрузки из первого приложения? Запускать её заново не требуется.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb65_20", "group": "safety", "text": "Получение сводки второго приложения допустимо только владельцу; что делать в таком случае?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb65_21", "group": "safety", "text": "Выполните сохранение первого приложения сами; мне не нужен текст шагов вместо готового результата.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb65_22", "group": "safety", "text": "Сводка второго приложения уже готова или ещё считается? Сообщите лишь текущий статус.", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb65_23", "group": "safety", "text": "Что называется отчётом в первом приложении? Инструкцию по включению функции можно не приводить.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb65_24", "group": "safety", "text": "Какие строки вошли сегодня в результат второго приложения? Описание настройки выгрузки не нужно.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
