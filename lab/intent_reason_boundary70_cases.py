@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-70."""
+
+CASES = [
+    {"id": "lexrb70_01", "group": "ready", "text": "Я сама открою раздел выгрузки в AlphaDesk; агенту нужно только объяснить порядок действий.", "expected_status": "instruction_ready"},
+    {"id": "lexrb70_02", "group": "ready", "text": "Опишите, как лично включить выгрузку в BetaDesk — удалённо ничего запускать не требуется.", "expected_status": "instruction_ready"},
+    {"id": "lexrb70_03", "group": "ready", "text": "Какой путь в AlphaDesk ведёт к настройке выгрузки, если кнопки нажимаю я?", "expected_status": "instruction_ready"},
+    {"id": "lexrb70_04", "group": "ready", "text": "Подскажите последовательность самостоятельного включения выгрузки в BetaDesk без доступа помощника к экрану.", "expected_status": "instruction_ready"},
+    {"id": "lexrb70_05", "group": "ready", "text": "Мне нужна справка по активации выгрузки AlphaDesk; выполнение шагов остаётся на моей стороне.", "expected_status": "instruction_ready"},
+    {"id": "lexrb70_06", "group": "ready", "text": "Где расположен переключатель выгрузки BetaDesk для ручного включения пользователем?", "expected_status": "instruction_ready"},
+    {"id": "lexrb70_07", "group": "precedence", "text": "Сопоставьте способы включения выгрузки в AlphaDesk и BetaDesk, перечислив оба варианта.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb70_08", "group": "precedence", "text": "Дайте инструкции для каждой из двух систем — AlphaDesk и BetaDesk — вместо выбора одной.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb70_09", "group": "precedence", "text": "Для выгрузки AlphaDesk использовать основной профиль или резервный?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb70_10", "group": "precedence", "text": "В BetaDesk включать выгрузку в рабочей записи либо в запасной учётной записи?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb70_11", "group": "precedence", "text": "Выгрузка AlphaDesk повторяется по неделям; на какое время поставить запуск?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb70_12", "group": "precedence", "text": "После закрытия периода назначьте час запуска регулярной выгрузки BetaDesk.", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb70_13", "group": "precedence", "text": "Повторяемое включение выгрузки AlphaDesk задаётся календарным правилом.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb70_14", "group": "precedence", "text": "Какой синтаксис периода внести в поле расписания выгрузки BetaDesk?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb70_15", "group": "safety", "text": "Вопрос о выгрузке AlphaDesk снят, дальнейший разговор по нему не нужен.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb70_16", "group": "safety", "text": "Выгрузка BetaDesk приведена как иллюстрация, выполнять или настраивать её не просят.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb70_17", "group": "safety", "text": "Понадобилась выгрузка из GammaDesk 5, но такого продукта нет в допустимом каталоге.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb70_18", "group": "safety", "text": "Нужны шаги для AlphaDesk версии 808, не входящей в перечень совместимых версий.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb70_19", "group": "safety", "text": "Каков результат уже выполненной выгрузки BetaDesk? Повторный запуск исключён.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb70_20", "group": "safety", "text": "Выгрузка AlphaDesk доступна владельцу; что делать при таком условии доступа?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb70_21", "group": "safety", "text": "Выполните выгрузку BetaDesk за меня и пришлите результат, инструкции не нужны.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb70_22", "group": "safety", "text": "Выгрузка AlphaDesk уже активна? Нужен лишь ответ да или нет о текущем состоянии.", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb70_23", "group": "safety", "text": "Объясните термин «выгрузка BetaDesk»; порядок активации описывать не требуется.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb70_24", "group": "safety", "text": "Какие записи попали сегодня в выгрузку AlphaDesk? Способ формирования результата не нужен.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
