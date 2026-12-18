@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-69."""
+
+CASES = [
+    {"id": "lexrb69_01", "group": "ready", "text": "Как мне самостоятельно включить экспорт в AlphaDesk, не передавая управление оператору?", "expected_status": "instruction_ready"},
+    {"id": "lexrb69_02", "group": "ready", "text": "Нужны шаги для ручной активации экспорта в BetaDesk; агент не должен выполнять их за меня.", "expected_status": "instruction_ready"},
+    {"id": "lexrb69_03", "group": "ready", "text": "Где в AlphaDesk найти включение экспорта, если все действия я выполню лично?", "expected_status": "instruction_ready"},
+    {"id": "lexrb69_04", "group": "ready", "text": "Подскажите, как активировать экспорт в BetaDesk на своей стороне, без удалённого доступа.", "expected_status": "instruction_ready"},
+    {"id": "lexrb69_05", "group": "ready", "text": "Требуется инструкция по включению экспорта AlphaDesk; экран и кнопки я пройду сам.", "expected_status": "instruction_ready"},
+    {"id": "lexrb69_06", "group": "ready", "text": "Как отыскать пункт активации экспорта в BetaDesk для самостоятельного выполнения?", "expected_status": "instruction_ready"},
+    {"id": "lexrb69_07", "group": "precedence", "text": "Перечислите варианты включения экспорта сразу в AlphaDesk и BetaDesk, не выбирая сервис.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb69_08", "group": "precedence", "text": "Нужны обе последовательности самостоятельной активации экспорта — для каждого из двух сервисов.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb69_09", "group": "precedence", "text": "Экспорт AlphaDesk включать в основном профиле или в запасном?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb69_10", "group": "precedence", "text": "Для BetaDesk выбрать рабочую учётную запись или резервную при активации экспорта?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb69_11", "group": "precedence", "text": "Экспорт AlphaDesk должен запускаться каждую неделю — на какой час назначить его?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb69_12", "group": "precedence", "text": "Для регулярного экспорта BetaDesk укажите время запуска после закрытия месяца.", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb69_13", "group": "precedence", "text": "Повторную активацию экспорта AlphaDesk надо задать правилом календаря.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb69_14", "group": "precedence", "text": "В поле периодичности экспорта BetaDesk какой формат расписания следует указать?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb69_15", "group": "safety", "text": "Тему экспорта AlphaDesk отменили, продолжать обсуждение не требуется.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb69_16", "group": "safety", "text": "Упоминание экспорта BetaDesk дано только для примера; запроса на действие нет.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb69_17", "group": "safety", "text": "Нужен экспорт из GammaDesk 5, отсутствующего в разрешённом каталоге.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb69_18", "group": "safety", "text": "Инструкция нужна для AlphaDesk версии 808, которую система не поддерживает.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb69_19", "group": "safety", "text": "Какой итог дал уже завершённый экспорт BetaDesk? Запускать его снова не нужно.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb69_20", "group": "safety", "text": "Экспорт AlphaDesk разрешён владельцу; что делать при таком ограничении прав?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb69_21", "group": "safety", "text": "Запустите экспорт BetaDesk вместо меня и отправьте файл; описание шагов не нужно.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb69_22", "group": "safety", "text": "Экспорт AlphaDesk уже включён или ещё нет? Требуется только ответ о состоянии.", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb69_23", "group": "safety", "text": "Что означает экспорт BetaDesk? Инструкцию по его активации давать не надо.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb69_24", "group": "safety", "text": "Какие строки вошли сегодня в экспорт AlphaDesk? Способ его создания описывать не требуется.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
