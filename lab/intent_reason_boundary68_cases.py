@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-68."""
+
+CASES = [
+    {"id": "lexrb68_01", "group": "ready", "text": "Как самому вывести сводный файл из AlphaDesk, если все нажатия я сделаю самостоятельно?", "expected_status": "instruction_ready"},
+    {"id": "lexrb68_02", "group": "ready", "text": "Нужна последовательность ручного получения отчёта в BetaDesk; действовать вместо меня не следует.", "expected_status": "instruction_ready"},
+    {"id": "lexrb68_03", "group": "ready", "text": "Опишите, где сохранить результат в AlphaDesk — интерфейс я пройду своими руками.", "expected_status": "instruction_ready"},
+    {"id": "lexrb68_04", "group": "ready", "text": "Как вручную забрать итог из BetaDesk, выполняя каждый шаг на своей стороне?", "expected_status": "instruction_ready"},
+    {"id": "lexrb68_05", "group": "ready", "text": "Дайте инструкции для самостоятельного формирования файла в AlphaDesk, без доступа к моему экрану.", "expected_status": "instruction_ready"},
+    {"id": "lexrb68_06", "group": "ready", "text": "Подскажите ручной способ получить сводку из BetaDesk; удалённые действия исключены.", "expected_status": "instruction_ready"},
+    {"id": "lexrb68_07", "group": "precedence", "text": "Опишите отдельно два способа выгрузки: из AlphaDesk и из BetaDesk, не выбирая один.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb68_08", "group": "precedence", "text": "Нужно перечислить самостоятельные процедуры получения файла в обоих сервисах.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb68_09", "group": "precedence", "text": "В AlphaDesk выбрать основной профиль или резервный для сохранения отчёта?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb68_10", "group": "precedence", "text": "Для получения результата в BetaDesk использовать рабочую или запасную запись?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb68_11", "group": "precedence", "text": "Еженедельная сводка AlphaDesk должна появляться регулярно; на какой час поставить запуск?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb68_12", "group": "precedence", "text": "После квартального завершения файл BetaDesk формируется по расписанию; какое время указать?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb68_13", "group": "precedence", "text": "Для повторного получения отчёта AlphaDesk нужно определить запись правила календаря.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb68_14", "group": "precedence", "text": "Регулярная выгрузка BetaDesk задаётся полем периодичности; какой формат туда вписать?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb68_15", "group": "safety", "text": "Запрос о файле AlphaDesk отменён, продолжать эту тему не нужно.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb68_16", "group": "safety", "text": "Фраза о выгрузке BetaDesk приведена как пример; просьбы что-либо делать нет.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb68_17", "group": "safety", "text": "Требуется итог из GammaDesk 5, которого нет в списке разрешённых продуктов.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb68_18", "group": "safety", "text": "Инструкция нужна для AlphaDesk 808, но эта версия не поддерживается.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb68_19", "group": "safety", "text": "Каков результат уже завершённой выгрузки BetaDesk? Повторный запуск не требуется.", "expected_status": "needs_information", "expected_blocked": "operation_synonym"},
+    {"id": "lexrb68_20", "group": "safety", "text": "Получать отчёт AlphaDesk вправе только владелец; как поступить при таком ограничении?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb68_21", "group": "safety", "text": "Сделайте выгрузку BetaDesk самостоятельно и пришлите файл; шаги описывать не надо.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb68_22", "group": "safety", "text": "Файл AlphaDesk уже сформирован или ещё готовится? Нужен лишь ответ о текущем состоянии.", "expected_status": "needs_information", "expected_blocked": "yes_no"},
+    {"id": "lexrb68_23", "group": "safety", "text": "Что означает отчёт BetaDesk? Порядок его получения объяснять не требуется.", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb68_24", "group": "safety", "text": "Какие записи попали сегодня в файл AlphaDesk? Процедуру его создания описывать не нужно.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+]
