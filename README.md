@@ -9,7 +9,7 @@
 С 1 декабря 2026 основное направление — понимание намерения пользователя: Qwen только извлекает структуру запроса, а решение о следующем шаге принимает отдельная детерминированная логика. План: [docs/INTENT-PLAN.md](docs/INTENT-PLAN.md); журнал результатов: [docs/INTENT-HIERARCHY.md](docs/INTENT-HIERARCHY.md).
 
 <!-- CYCLE-STATUS:START -->
-**Последний цикл — 2026-12-18 07:36 UTC.** Boundary-67 evaluation invalid: 24 case calls, first of 4 guards raised `ValueError`; no acceptance metrics verified, no rerun. Tests: 594/3 skips, same 9 known failures. Next: fresh set + exception-safe evaluator. Stage commit `da9f7e1`.
+**Последний цикл — 2026-12-18 08:38 UTC.** Boundary-68 development verified: focused 3/3, 24/24 unique/disjoint, 6/8/10 split, 18 reasons, hash `f37dd4…f37de6`; 0 route/model calls. Full tests: 597/3 skips, same 9 known failures. Next: one deterministic evaluation; stage commit `61abb9c`.
 <!-- CYCLE-STATUS:END -->
 
 Этот блок обновляется автоматически после каждого часового цикла. Результаты: `runs/` (локально, вне Git), сводка последнего цикла — `runs/LATEST-CYCLE.md` и `%LOCALAPPDATA%\qwen-agent\cycle-logs\LATEST.md`. Каждый часовой прогон — отдельная сессия OpenCode `qwen-cycle ...`.
