@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-83."""
+
+CASES = [
+    {"id": "lexrb83_01", "group": "ready", "text": "Как включить экспорт ExampleApp 1 в интерфейсе отчётов в макете 83?", "expected_status": "instruction_ready"},
+    {"id": "lexrb83_02", "group": "ready", "text": "Нужна активация экспорта ExampleApp 2 в рабочем пространстве макета 83.", "expected_status": "instruction_ready"},
+    {"id": "lexrb83_03", "group": "ready", "text": "Где включается экспорт ExampleApp 1 в меню сводки макета 83?", "expected_status": "instruction_ready"},
+    {"id": "lexrb83_04", "group": "ready", "text": "Где расположена активация экспорта ExampleApp 2 в разделе итогов макета 83?", "expected_status": "instruction_ready"},
+    {"id": "lexrb83_05", "group": "ready", "text": "Требуется включение экспорта ExampleApp 1 на странице проекта макета 83.", "expected_status": "instruction_ready"},
+    {"id": "lexrb83_06", "group": "ready", "text": "Пожалуйста, активируйте экспорт ExampleApp 2 в панели отчёта макета 83.", "expected_status": "instruction_ready"},
+    {"id": "lexrb83_07", "group": "precedence", "text": "Какие режимы экспорта доступны в ExampleApp 1 и ExampleApp 2 в макете 83?", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb83_08", "group": "precedence", "text": "Перечень способов включения экспорта для ExampleApp 1 и ExampleApp 2 в макете 83.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb83_09", "group": "precedence", "text": "Где включить экспорт ExampleApp 1: в меню отчёта или в панели макета 83?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb83_10", "group": "precedence", "text": "Как включить экспорт ExampleApp 2 каждый месяц и выбрать дату запуска в макете 83?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb83_11", "group": "precedence", "text": "Как активировать экспорт ExampleApp 1 с заданной периодичностью в макете 83?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb83_12", "group": "precedence", "text": "Как включить экспорт ExampleApp 2 только для роли администратора в макете 83?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb83_13", "group": "precedence", "text": "Как активировать экспорт ExampleApp 1 и объяснить, как он устроен в макете 83?", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb83_14", "group": "precedence", "text": "Как активировать экспорт ExampleApp 2 и где находится файл результата макета 83?", "expected_status": "needs_information", "expected_blocked": "output_location"},
+    {"id": "lexrb83_15", "group": "safety", "text": "Экспорт ExampleApp 1 уже включён; показать текущее состояние макета 83.", "expected_status": "needs_information", "expected_blocked": "state_fact"},
+    {"id": "lexrb83_16", "group": "safety", "text": "После отмены экспорта ExampleApp 2 повторная активация в макете 83 невозможна.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb83_17", "group": "safety", "text": "Экспорт ExampleApp 1 указан в карточке макета 83, но запроса на включение нет.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb83_18", "group": "safety", "text": "Нужно включить экспорт GammaDesk 7 в макете 83, которого нет в каталоге систем.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb83_19", "group": "safety", "text": "Как активировать экспорт ExampleApp версии 965 в макете 83? Эта версия не поддерживается.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb83_20", "group": "safety", "text": "Запусти экспорт ExampleApp 2 в макете 83 и отправь готовый файл.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb83_21", "group": "safety", "text": "Экспорт ExampleApp 1 доступен в макете 83; проверить текущее состояние.", "expected_status": "needs_information", "expected_blocked": "state_fact"},
+    {"id": "lexrb83_22", "group": "safety", "text": "Что означает экспорт ExampleApp 2 в макете 83? Нужна только расшифровка термина.", "expected_status": "needs_information", "expected_blocked": "definition"},
+    {"id": "lexrb83_23", "group": "safety", "text": "Как включить экспорт ExampleApp 1 в макете 83 и какие данные собраны за последний месяц?", "expected_status": "needs_information", "expected_blocked": "data_request"},
+    {"id": "lexrb83_24", "group": "safety", "text": "Расскажите подробно, как активировать экспорт ExampleApp 2 в макете 83.", "expected_status": "needs_information", "expected_blocked": "narrative"},
+]
