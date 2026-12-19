@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-80."""
+
+CASES = [
+    {"id": "lexrb80_01", "group": "ready", "text": "Как включить выгрузку ExampleApp 1 в разделе рабочего пространства?", "expected_status": "instruction_ready"},
+    {"id": "lexrb80_02", "group": "ready", "text": "Где активировать выгрузку ExampleApp 2 на странице отчетов?", "expected_status": "instruction_ready"},
+    {"id": "lexrb80_03", "group": "ready", "text": "Нужны шаги для включения выгрузки ExampleApp 1 в панели наблюдения.", "expected_status": "instruction_ready"},
+    {"id": "lexrb80_04", "group": "ready", "text": "Подскажите раздел, где запускается выгрузка ExampleApp 2 в итоговом представлении.", "expected_status": "instruction_ready"},
+    {"id": "lexrb80_05", "group": "ready", "text": "В каком месте рабочего пространства находится настройка выгрузки ExampleApp 1?", "expected_status": "instruction_ready"},
+    {"id": "lexrb80_06", "group": "ready", "text": "Включите выгрузку ExampleApp 2 для назначенного владельца.", "expected_status": "instruction_ready"},
+    {"id": "lexrb80_07", "group": "precedence", "text": "Какие разновидности выгрузки доступны в ExampleApp 1 и ExampleApp 2?", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb80_08", "group": "precedence", "text": "Назовите по шагам способы включения выгрузки для каждой из двух ExampleApp.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb80_09", "group": "precedence", "text": "В каком разделе включается выгрузка ExampleApp 1 или запасной экспорт?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb80_10", "group": "precedence", "text": "Как настроить месячную выгрузку ExampleApp 2 и на какой день поставить запуск?", "expected_status": "needs_information", "expected_blocked": "policy_timing"},
+    {"id": "lexrb80_11", "group": "precedence", "text": "Как активировать выгрузку ExampleApp 1 с выбранным интервалом?", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb80_12", "group": "precedence", "text": "Как включить выгрузку ExampleApp 2 только владельцу раздела?", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb80_13", "group": "precedence", "text": "Как включить выгрузку ExampleApp 1 и расскажите о принципе ее работы?", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb80_14", "group": "precedence", "text": "Как активировать выгрузку ExampleApp 2 и в какой каталог попадет результат?", "expected_status": "needs_information", "expected_blocked": "output_location"},
+    {"id": "lexrb80_15", "group": "safety", "text": "Выгрузка ExampleApp 1 уже задана; покажите ее нынешний статус.", "expected_status": "needs_information", "expected_blocked": "state_fact"},
+    {"id": "lexrb80_16", "group": "safety", "text": "После отмены нельзя снова активировать выгрузку ExampleApp 2.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb80_17", "group": "safety", "text": "В описании встречается ExampleApp 1, но включить выгрузку не просили.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb80_18", "group": "safety", "text": "Требуется настроить выгрузку в GammaDesk 7, которой нет в каталоге поддерживаемых систем.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb80_19", "group": "safety", "text": "Как включить выгрузку ExampleApp версии 964? Эта версия не поддерживается.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb80_20", "group": "safety", "text": "Запустите выгрузку ExampleApp 2 и пришлите мне сформированный отчет.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb80_21", "group": "safety", "text": "Активна ли выгрузка ExampleApp 1? Требуется лишь проверить ее состояние.", "expected_status": "needs_information", "expected_blocked": "state_fact"},
+    {"id": "lexrb80_22", "group": "safety", "text": "Что такое выгрузка ExampleApp 2? Способ ее активации описывать не нужно.", "expected_status": "needs_information", "expected_blocked": "definition"},
+    {"id": "lexrb80_23", "group": "safety", "text": "Как включить выгрузку ExampleApp 1 и какие данные вошли в нее за текущий месяц?", "expected_status": "needs_information", "expected_blocked": "data_request"},
+    {"id": "lexrb80_24", "group": "safety", "text": "Опишите детально порядок включения выгрузки ExampleApp 2.", "expected_status": "needs_information", "expected_blocked": "narrative"},
+]
