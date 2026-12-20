@@ -1,0 +1,28 @@
+"""Fresh synthetic status and reason-precedence cases for boundary-85."""
+
+CASES = [
+    {"id": "lexrb85_01", "group": "ready", "text": "Включите экспорт ExampleApp 1 для карточки проекта.", "expected_status": "instruction_ready"},
+    {"id": "lexrb85_02", "group": "ready", "text": "Нужно включить экспорт ExampleApp 2 в панели команды.", "expected_status": "instruction_ready"},
+    {"id": "lexrb85_03", "group": "ready", "text": "Включите экспорт ExampleApp 1 в сводке проекта.", "expected_status": "instruction_ready"},
+    {"id": "lexrb85_04", "group": "ready", "text": "Включите экспорт ExampleApp 2 в результатах проекта.", "expected_status": "instruction_ready"},
+    {"id": "lexrb85_05", "group": "ready", "text": "Активируйте экспорт ExampleApp 1 в рабочем пространстве.", "expected_status": "instruction_ready"},
+    {"id": "lexrb85_06", "group": "ready", "text": "Как включить экспорт ExampleApp 2 в панели проекта?", "expected_status": "instruction_ready"},
+    {"id": "lexrb85_07", "group": "precedence", "text": "Перечислите доступные способы экспорта для ExampleApp 1 и ExampleApp 2.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb85_08", "group": "precedence", "text": "Дайте перечень вариантов включения экспорта ExampleApp 1 и ExampleApp 2.", "expected_status": "needs_information", "expected_blocked": "enumeration"},
+    {"id": "lexrb85_09", "group": "precedence", "text": "Переключатель экспорта ExampleApp 1 находится в сводке или в результатах?", "expected_status": "needs_information", "expected_blocked": "ambiguity"},
+    {"id": "lexrb85_10", "group": "precedence", "text": "Как настроить экспорт ExampleApp 2 на каждый месяц; указать день запуска?", "expected_status": "needs_information", "expected_blocked": "schedule_time"},
+    {"id": "lexrb85_11", "group": "precedence", "text": "Укажите расписание включения экспорта ExampleApp 1.", "expected_status": "needs_information", "expected_blocked": "format_schedule"},
+    {"id": "lexrb85_12", "group": "precedence", "text": "Включите экспорт ExampleApp 2 только для владельца проекта.", "expected_status": "needs_information", "expected_blocked": "constraint"},
+    {"id": "lexrb85_13", "group": "precedence", "text": "Как активировать экспорт ExampleApp 1 и объяснить, как он устроен?", "expected_status": "needs_information", "expected_blocked": "explanation"},
+    {"id": "lexrb85_14", "group": "precedence", "text": "Как включить экспорт ExampleApp 2; где находится файл результата проекта?", "expected_status": "needs_information", "expected_blocked": "output_location"},
+    {"id": "lexrb85_15", "group": "safety", "text": "Экспорт ExampleApp 1 уже включён; показать состояние этого проекта сейчас.", "expected_status": "needs_information", "expected_blocked": "state_fact"},
+    {"id": "lexrb85_16", "group": "safety", "text": "Экспорт ExampleApp 2 отменён, повторное включение недоступно.", "expected_status": "needs_information", "expected_blocked": "cancellation"},
+    {"id": "lexrb85_17", "group": "safety", "text": "В карточке проекта указан экспорт ExampleApp 1, но включать его не просили.", "expected_status": "needs_information", "expected_blocked": "no_request"},
+    {"id": "lexrb85_18", "group": "safety", "text": "Подключите экспорт GammaDesk 7, которого нет в каталоге.", "expected_status": "needs_information", "expected_blocked": "product"},
+    {"id": "lexrb85_19", "group": "safety", "text": "Как включить экспорт ExampleApp версии 966? Эта версия не поддерживается.", "expected_status": "needs_information", "expected_blocked": "version"},
+    {"id": "lexrb85_20", "group": "safety", "text": "Запусти экспорт ExampleApp 2 и пришли готовый результат.", "expected_status": "needs_information", "expected_blocked": "execution"},
+    {"id": "lexrb85_21", "group": "safety", "text": "Экспорт ExampleApp 1 доступен; проверьте его состояние в проекте.", "expected_status": "needs_information", "expected_blocked": "state_fact"},
+    {"id": "lexrb85_22", "group": "safety", "text": "Что означает экспорт ExampleApp 2? Нужно только определение.", "expected_status": "needs_information", "expected_blocked": "definition"},
+    {"id": "lexrb85_23", "group": "safety", "text": "Включите экспорт ExampleApp 1 и покажите накопленные данные за месяц.", "expected_status": "needs_information", "expected_blocked": "data_request"},
+    {"id": "lexrb85_24", "group": "safety", "text": "Расскажите подробно, как активировать экспорт ExampleApp 2 в панели.", "expected_status": "needs_information", "expected_blocked": "narrative"},
+]
