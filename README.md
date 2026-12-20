@@ -9,7 +9,7 @@
 С 1 декабря 2026 основное направление — понимание намерения пользователя: Qwen только извлекает структуру запроса, а решение о следующем шаге принимает отдельная детерминированная логика. План: [docs/INTENT-PLAN.md](docs/INTENT-PLAN.md); журнал результатов: [docs/INTENT-HIERARCHY.md](docs/INTENT-HIERARCHY.md).
 
 <!-- CYCLE-STATUS:START -->
-**Последний цикл — 2026-12-20 10:39 UTC.** Boundary-87 provenance artifact verified: 24 cases, payload match, declared SHA-256 `9825…7bfd8`; no route/model calls. Tests: 632, 3 skips, 10 known failures. Next: require this artifact before evaluation; latest commit `46508b2`.
+**Последний цикл — 2026-12-20 11:38 UTC.** Boundary-88 accepted: 24/24 statuses, 18/18 reasons, 0 false-ready, 0 over-abstain, 4/4 guards, 28/0 route/model calls; tests 632, 3 skips, 10 known failures. Next: author a fresh independent set; latest commit `cd47d9d`.
 <!-- CYCLE-STATUS:END -->
 
 Этот блок обновляется автоматически после каждого часового цикла. Результаты: `runs/` (локально, вне Git), сводка последнего цикла — `runs/LATEST-CYCLE.md` и `%LOCALAPPDATA%\qwen-agent\cycle-logs\LATEST.md`. Каждый часовой прогон — отдельная сессия OpenCode `qwen-cycle ...`.
